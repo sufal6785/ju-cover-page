@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createDefaultCoverDocument } from '../../src/core/defaults';
+import { SITE_LOGO_DATA_URL } from '../../src/core/site-logo';
 import { exportCoverToDocx } from '../../src/exporters/docx-exporter';
 import { exportCoverToPdf } from '../../src/exporters/pdf-exporter';
 import { buildCoverViewModel } from '../../src/templates/registry';
@@ -23,12 +24,12 @@ describe('golden visual & regression fixtures (TC-BUG-01..07)', () => {
       },
     ];
 
-    const pdfRes = await exportCoverToPdf(doc);
+    const pdfRes = await exportCoverToPdf(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
     expect(pdfRes.pageCount).toBe(1);
     expect(pdfRes.overflowed).toBe(false);
     expect(pdfRes.filename).toBe('CSE_CSE_3102_Assignment_01.pdf');
 
-    const docxRes = await exportCoverToDocx(doc);
+    const docxRes = await exportCoverToDocx(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
     // DOCX is a ZIP container starting with PK (0x50, 0x4B)
     expect(docxRes.bytes[0]).toBe(0x50);
     expect(docxRes.bytes[1]).toBe(0x4b);
