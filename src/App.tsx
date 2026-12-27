@@ -49,6 +49,7 @@ import {
   triggerBlobDownload,
   tryShareFile,
 } from './ui/utils';
+import { YearSemesterPicker } from './ui/YearSemesterPicker';
 
 type EditorTab = 'student' | 'course' | 'teacher' | 'options';
 
@@ -575,17 +576,10 @@ export function App() {
                           className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
                         />
                       </label>
-                      <label className="block text-xs font-medium text-slate-700">
-                        Year / Semester
-                        <input
-                          type="text"
-                          maxLength={40}
-                          value={doc.yearSemester}
-                          onChange={(e) => updateDoc('yearSemester', sanitizeText(e.target.value))}
-                          placeholder="e.g. 3rd Year, 1st Sem"
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-                        />
-                      </label>
+                      <YearSemesterPicker
+                        value={doc.yearSemester}
+                        onChange={(combined) => updateDoc('yearSemester', combined)}
+                      />
                     </div>
                   ) : (
                     <div className="space-y-3">
@@ -607,17 +601,10 @@ export function App() {
                           </span>
                         ) : null}
                       </label>
-                      <label className="block text-xs font-medium text-slate-700">
-                        Year / Semester (optional)
-                        <input
-                          type="text"
-                          maxLength={40}
-                          value={doc.yearSemester}
-                          onChange={(e) => updateDoc('yearSemester', sanitizeText(e.target.value))}
-                          placeholder="e.g. 3rd Year, 1st Sem"
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-                        />
-                      </label>
+                      <YearSemesterPicker
+                        value={doc.yearSemester}
+                        onChange={(combined) => updateDoc('yearSemester', combined)}
+                      />
                     </div>
                   )}
 
@@ -816,7 +803,6 @@ export function App() {
                       doc.coverType === 'thesis-project' ? 'Supervisor *' : 'Primary Teacher *'
                     }
                     unitId={doc.unitId}
-                    lockUnit
                     value={
                       doc.teachers[0] ?? {
                         name: '',

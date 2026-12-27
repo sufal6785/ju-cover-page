@@ -1,12 +1,13 @@
-import { useState } from 'react';
-import { formatUnitHeader, JU_UNITS } from '../core/defaults';
+import { useMemo, useState } from 'react';
+import { formatUnitHeader } from '../core/defaults';
 import { DESIGNATIONS, type TeacherInfo, type UnitId } from '../core/schema';
-import { getTeachersByUnit } from '../core/teachers';
+import { getAllFacultyDepartments, getTeachersByDepartment } from '../core/teachers';
+
+const EXTERNAL_DEPT_VALUE = '__external__';
 
 interface TeacherPickerProps {
   label: string;
   unitId: UnitId;
-  lockUnit?: boolean;
   value: TeacherInfo;
   onChange: (next: TeacherInfo) => void;
   onRemove?: () => void;
@@ -14,28 +15,46 @@ interface TeacherPickerProps {
 }
 
 /**
- * Department-filtered faculty dropdown (FR-05) with manual entry option always available.
+ * Department-filtered faculty dropdown (FR-05) with:
+ * - Default: strictly filtered to the student's selected department/institute.
+ * - "Non-Departmental Course" toggle: pick ANY JU department/institute from
+ *   juniv.edu, OR choose "External / Other University" to type manually.
  */
 export function TeacherPicker({
   label,
   unitId,
-  lockUnit = false,
   value,
   onChange,
   onRemove,
   error,
 }: TeacherPickerProps) {
-  const [selectedUnit, setSelectedUnit] = useState<UnitId>(unitId);
+  const allDepartments = useMemo(() => getAllFacultyDepartments(), []);
+  const [nonDepartmental, setNonDepartmental] = useState(false);
+  const [selectedDeptId, setSelectedDeptId] = useState<string>(unitId);
   const [manualMode, setManualMode] = useState(false);
 
-  const effectiveUnit = lockUnit ? unitId : selectedUnit;
-  const facultyList = getTeachersByUnit(effectiveUnit);
+  const effectiveDeptId = nonDepartmental ? selectedDeptId : unitId;
+  const isExternal = nonDepartmental && selectedDeptId === EXTERNAL_DEPT_VALUE;
+  const showManualInputs = manualMode || isExternal;
+
+  const facultyList = useMemo(
+    () => (isExternal ? [] : getTeachersByDepartment(effectiveDeptId)),
+    [effectiveDeptId, isExternal],
+  );
+
+  const activeDeptName = useMemo(() => {
+    if (isExternal) return '';
+    return (
+      allDepartments.find((d) => d.unitId === effectiveDeptId)?.departmentName ??
+      formatUnitHeader(unitId)
+    );
+  }, [allDepartments, effectiveDeptId, isExternal, unitId]);
 
   const matchedTeacher = facultyList.find(
     (t) =>
       t.name === value.name &&
       t.designation === value.designation &&
-      formatUnitHeader(t.unitId) === value.unitName,
+      t.departmentName === value.unitName,
   );
 
   return (
@@ -43,13 +62,15 @@ export function TeacherPicker({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-semibold text-slate-800">{label}</span>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setManualMode((prev) => !prev)}
-            className="text-xs font-medium text-teal-800 underline underline-offset-2 hover:text-teal-950"
-          >
-            {manualMode ? 'Use faculty dropdown' : 'Enter manually'}
-          </button>
+          {!isExternal ? (
+            <button
+              type="button"
+              onClick={() => setManualMode((prev) => !prev)}
+              className="text-xs font-medium text-teal-800 underline underline-offset-2 hover:text-teal-950"
+            >
+              {manualMode ? 'Use faculty dropdown' : 'Enter manually'}
+            </button>
+          ) : null}
           {onRemove ? (
             <button
               type="button"
@@ -62,47 +83,78 @@ export function TeacherPicker({
         </div>
       </div>
 
-      {!lockUnit ? (
+      {/* Non-Departmental / External Faculty toggle */}
+      <label className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700">
+        <input
+          type="checkbox"
+          checked={nonDepartmental}
+          onChange={(e) => {
+            const next = e.target.checked;
+            setNonDepartmental(next);
+            if (!next) {
+              setSelectedDeptId(unitId);
+              setManualMode(false);
+              onChange({ name: '', designation: '', unitName: formatUnitHeader(unitId) });
+            } else {
+              setSelectedDeptId(unitId);
+            }
+          }}
+        />
+        <span>Non-Departmental Course / External Faculty</span>
+      </label>
+
+      {nonDepartmental ? (
         <label className="block text-xs font-medium text-slate-700">
           Teacher&apos;s Department / Institute
           <select
-            value={selectedUnit}
+            value={selectedDeptId}
             onChange={(e) => {
-              const nextUnit = e.target.value as UnitId;
-              setSelectedUnit(nextUnit);
-              onChange({ name: '', designation: '', unitName: formatUnitHeader(nextUnit) });
+              const nextDept = e.target.value;
+              setSelectedDeptId(nextDept);
+              if (nextDept === EXTERNAL_DEPT_VALUE) {
+                setManualMode(true);
+                onChange({ name: '', designation: '', unitName: '' });
+              } else {
+                setManualMode(false);
+                const deptName =
+                  allDepartments.find((d) => d.unitId === nextDept)?.departmentName ?? '';
+                onChange({ name: '', designation: '', unitName: deptName });
+              }
             }}
             className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
           >
-            {JU_UNITS.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.officialName}
+            <optgroup label="Jahangirnagar University (All Departments & Institutes)">
+              {allDepartments.map((d) => (
+                <option key={d.unitId} value={d.unitId}>
+                  {d.departmentName} ({d.count})
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Outside University">
+              <option value={EXTERNAL_DEPT_VALUE}>
+                External / Other University (Type Manually)
               </option>
-            ))}
+            </optgroup>
           </select>
         </label>
       ) : null}
 
-      {!manualMode ? (
+      {!showManualInputs ? (
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-slate-700">
-            Select Faculty ({facultyList.length} in {effectiveUnit.toUpperCase()})
+            Select Faculty ({facultyList.length} in {effectiveDeptId.toUpperCase()})
             <select
               value={matchedTeacher?.id ?? ''}
               onChange={(e) => {
                 const picked = facultyList.find((t) => t.id === e.target.value);
                 if (!picked) {
-                  onChange({
-                    name: '',
-                    designation: '',
-                    unitName: formatUnitHeader(effectiveUnit),
-                  });
+                  onChange({ name: '', designation: '', unitName: activeDeptName });
                   return;
                 }
                 onChange({
                   name: picked.name,
                   designation: picked.designation,
-                  unitName: formatUnitHeader(picked.unitId),
+                  unitName: picked.departmentName,
                 });
               }}
               className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
@@ -151,13 +203,13 @@ export function TeacherPicker({
             </select>
           </label>
           <label className="block text-xs font-medium text-slate-700">
-            Department / Institute
+            {isExternal ? 'Department / University' : 'Department / Institute'}
             <input
               type="text"
               maxLength={140}
               value={value.unitName}
               onChange={(e) => onChange({ ...value, unitName: e.target.value })}
-              placeholder={formatUnitHeader(effectiveUnit)}
+              placeholder={isExternal ? 'e.g. BUET / Dhaka University' : activeDeptName}
               className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
             />
           </label>

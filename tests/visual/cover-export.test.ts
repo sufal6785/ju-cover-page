@@ -211,7 +211,7 @@ describe('golden visual & regression fixtures (TC-BUG-01..07)', () => {
     ];
 
     const vm = buildCoverViewModel(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
-    expect(vm.compactItemHeading).toBe('Lab Report# 01');
+    expect(vm.compactItemHeading).toBe('Lab Report #01');
     expect(vm.teachers).toHaveLength(2);
     expect(vm.showRegColumn).toBe(true);
     expect(vm.showSessionColumn).toBe(true);

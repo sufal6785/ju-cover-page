@@ -150,7 +150,7 @@ export function buildCoverViewModel(
   const compactItemHeading =
     doc.coverType === 'thesis-project' || !trimmedItem
       ? compactBase
-      : `${compactBase}# ${trimmedItem}`;
+      : `${compactBase} #${trimmedItem}`;
 
   const courseCode = doc.courseCode.trim();
   const courseTitle = doc.courseTitle.trim();
