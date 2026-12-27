@@ -1,0 +1,2026 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "teachers": [
+    {
+      "id": "cse-asmmr",
+      "name": "Abu Sayed Md. Mostafizur Rahaman",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/asmmr",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-israt",
+      "name": "Dr. Israt Jahan",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/israt",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-cedas",
+      "name": "Dr. Jugal Krishna Das",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/cedas",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-litonrozario",
+      "name": "Dr. Liton Jude Rozario",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/litonrozario",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-makazad",
+      "name": "Dr. Md Abul Kalam Azad",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/makazad",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-ezharul-islam",
+      "name": "Dr. Md. Ezharul Islam",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ezharul.islam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-hkabir",
+      "name": "Dr. Md. Humayun Kabir",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/hkabir",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-imdad",
+      "name": "Dr. Md. Imdadul Islam",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/imdad",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-manwar",
+      "name": "Dr. Md. Musfique Anwar",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/manwar",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-shorifuddin",
+      "name": "Dr. Mohammad Shorif Uddin",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/shorifuddin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-rmzahid",
+      "name": "Dr. Mohammad Zahidur Rahman",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rmzahid",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-morium-akter",
+      "name": "Dr. Morium Akter",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/morium.akter",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-sanjit",
+      "name": "Dr. Sanjit Kumar Saha",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sanjit",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-khokan",
+      "name": "Md. Golam Moazzam",
+      "designation": "Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/khokan",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-amina-bashar",
+      "name": "Amina Khatun",
+      "designation": "Associate Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/amina_bashar",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-rafsan",
+      "name": "Md. Rafsan Jani",
+      "designation": "Associate Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rafsan",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-sabrina-329",
+      "name": "Sabrina Sharmin",
+      "designation": "Associate Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sabrina.329",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-sarnali-cse",
+      "name": "Sarnali Basak",
+      "designation": "Associate Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sarnali.cse",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-anupmajumder",
+      "name": "Anup Majumder",
+      "designation": "Assistant Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/anupmajumder",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-bulbul",
+      "name": "Bulbul Ahammad",
+      "designation": "Assistant Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/bulbul",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-ashraful-islam",
+      "name": "Mohammad Ashraful Islam",
+      "designation": "Assistant Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ashraful.islam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-nadiaritu",
+      "name": "Nadia Afrin Ritu",
+      "designation": "Assistant Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nadiaritu",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-samsunnahar",
+      "name": "Samsun Nahar Khandakar",
+      "designation": "Assistant Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/samsunnahar",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-tahsina-hashem",
+      "name": "Tahsina Hashem",
+      "designation": "Assistant Professor",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tahsina.hashem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-lubnayasmin",
+      "name": "Lubna Yasmin Pinky",
+      "designation": "Lecturer",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/lubnayasmin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-masum-b",
+      "name": "Md. Masum Bhuiyan",
+      "designation": "Lecturer",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/masum.b",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "cse-nishat-tasnim",
+      "name": "Nishat Tasnim",
+      "designation": "Lecturer",
+      "unitId": "cse",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nishat.tasnim",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-morahman",
+      "name": "Dr Md Obaidur Rahman",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/morahman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-mamun-phys",
+      "name": "Dr. A A Mamun",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mamun_phys",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-abdulmannan",
+      "name": "Dr. Abdul Mannan",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/abdulmannan",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-budrunneher",
+      "name": "Dr. Budrun Neher",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/budrunneher",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-fahmed",
+      "name": "Dr. Farid Ahmed",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/fahmed",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-rumy140",
+      "name": "Dr. Humayun Kabir",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rumy140",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-jahir-nanophysics",
+      "name": "Dr. Jahirul Islam Khandaker",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/jahir-nanophysics",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-su-2960",
+      "name": "Dr. M. Salahuddin",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/su_2960",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-kabirsikder",
+      "name": "Dr. Md. Kabir Uddin Sikder",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/kabirsikder",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-bhuiyanphysics",
+      "name": "Dr. Md. Mahbubur Rahman Bhuiyan",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/bhuiyanphysics",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-shafiq1190",
+      "name": "Dr. Md. Shafiqul Islam",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/shafiq1190",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-rrahman",
+      "name": "Dr. Rubina Rahman",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rrahman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-ssultana",
+      "name": "Dr. Sharmin Sultana",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ssultana",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-tahminaferdous1960",
+      "name": "Dr. Tahmina Ferdous",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tahminaferdous1960",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-alamgirjuphy",
+      "name": "Md. Alamgir Kabir",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/alamgirjuphy",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-mm-rahman",
+      "name": "Mohammad Mominur Rahman",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mm_rahman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-m-rahman",
+      "name": "Professor Dr M Mahbubur Rahman",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/m.rahman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-phy-mmr",
+      "name": "Rahman M Moshiur",
+      "designation": "Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/phy_mmr",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-martuza39",
+      "name": "Dr. Kazi Golam Martuza",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/martuza39",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-skdas",
+      "name": "Dr. Sujan Kumar Das",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/skdas",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-khossain",
+      "name": "Md. Kamal Hossain",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/khossain",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-skhanom",
+      "name": "Mst. Shamima Khanom",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/skhanom",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-nusrat",
+      "name": "Nusrat Jahan",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nusrat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-s-islam",
+      "name": "Shariful Islam",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/s_islam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-tirajibphys",
+      "name": "Tanvir Islam Rajib",
+      "designation": "Associate Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tirajibphys",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-dipajuphy-abd",
+      "name": "Badrunnahar Dipa",
+      "designation": "Assistant Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/dipajuphy.abd",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-kamrun-mukta",
+      "name": "Dr. Kamrun Nahar Mukta",
+      "designation": "Assistant Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/kamrun.mukta",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-rasel-hossen",
+      "name": "Dr. Md. Rasel Hossen",
+      "designation": "Assistant Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rasel.hossen",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-soyon",
+      "name": "Md. Sahadat Alam",
+      "designation": "Assistant Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/soyon",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-n-arobi",
+      "name": "Nourin Arobi",
+      "designation": "Assistant Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/n.arobi",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-sazzadphy41",
+      "name": "Sazzad Hossain",
+      "designation": "Assistant Professor",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sazzadphy41",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "phy-orani-phy",
+      "name": "Mehnaz Mostafee Orani",
+      "designation": "Lecturer",
+      "unitId": "phy",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/orani_phy",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-dmshafiqul-islam",
+      "name": "D M Shafiqul Islam",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/dmshafiqul.islam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-khurshida-khayer",
+      "name": "Dr. Khurshida Khayer",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/khurshida_khayer",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-ksaha",
+      "name": "Dr. Koushik Saha",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ksaha",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-mkabir",
+      "name": "Dr. Mahbub Kabir",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mkabir",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-ahoque-ju",
+      "name": "Dr. Md. Anamul Hoque",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ahoque_ju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-mamiah",
+      "name": "Dr. Md. Arzu Miah",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mamiah",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-ataur-ju",
+      "name": "DR. MD. ATAUR RAHMAN",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ataur_ju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-awladchem",
+      "name": "Dr. Md. Awlad Hossain",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/awladchem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-mislamchem",
+      "name": "Dr. Md. Minarul Islam",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mislamchem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-chemamun",
+      "name": "Dr. Mohammad Mamun Hossain",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/chemamun",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-shahed7",
+      "name": "Dr. Mohammed Abdullah Khan",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/shahed7",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-naharn",
+      "name": "Dr. Nurun Nahar",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/naharn",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-shishir-ghosh",
+      "name": "Dr. Shishir Ghosh",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/shishir.ghosh",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-ksubarna-ju",
+      "name": "Dr. Subarna Karmaker",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ksubarna_ju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-tahmina-haque75",
+      "name": "Dr. Tahmina Haque",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tahmina_haque75",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-tksaha-ju",
+      "name": "Dr. Tapan Kumar Saha",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tksaha_ju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-sabur",
+      "name": "Md Abdus Sabur",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sabur",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-k-hossain-ju",
+      "name": "Md Kamal Hossain",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/k_hossain_ju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-mtrchem",
+      "name": "Mir Tamzid Rahman",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mtrchem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-mrahman",
+      "name": "Mohammad Aminur Rahman",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mrahman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-enamullah",
+      "name": "Mohammed Enamullah",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/enamullah",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-abser",
+      "name": "Mohammed Nurul Abser",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/abser",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-nasrin28ju",
+      "name": "Prof. Dr. Nasrin Jewena",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nasrin28ju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-subas",
+      "name": "Professor Dr. Subas Rajbangshi",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/subas",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-smtareque",
+      "name": "S. M. Tareque Abedin",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/smtareque",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-srana-chem",
+      "name": "Shahed Rana",
+      "designation": "Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/srana_chem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-chem-shafik",
+      "name": "Shafikul Islam",
+      "designation": "Associate Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/chem.shafik",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-aimanliza",
+      "name": "Umme Aiman Liza",
+      "designation": "Associate Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/aimanliza",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-abdullahalmamun",
+      "name": "Md. Abdullah Al Mamun",
+      "designation": "Assistant Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/abdullahalmamun",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-malam-chem",
+      "name": "Md. Mahbub Alam",
+      "designation": "Assistant Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/malam.chem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-rokonchemju",
+      "name": "Roknuzzaman",
+      "designation": "Assistant Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rokonchemju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-sumaiya9",
+      "name": "Sumaiya khan",
+      "designation": "Assistant Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sumaiya9",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-tamanna-chemju",
+      "name": "Tamanna-Binte-Mahmud Chowdhury",
+      "designation": "Assistant Professor",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tamanna_chemju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "chem-fariduddin44",
+      "name": "Md. Farid Uddin",
+      "designation": "Lecturer",
+      "unitId": "chem",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/fariduddin44",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-rashid",
+      "name": "Dr. Abdur Rashid",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rashid",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-abedamathju",
+      "name": "Dr. Abeda Sultana",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/abedamathju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-aminur",
+      "name": "Dr. Aminur Rahman Khan",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/aminur",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-faruque-ju13",
+      "name": "Dr. Faruque Ahmed",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/faruque.ju13",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-jasmin",
+      "name": "Dr. Jasmin Akhter",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/jasmin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-nrab-math",
+      "name": "Dr. M Abdur Rab",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nrab_math",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-mahtab-ahmmed",
+      "name": "Dr. Mahtab U. Ahmmed",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mahtab_ahmmed",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-andallah",
+      "name": "Dr. Md. Laek Sazzad Andallah",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/andallah",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-ju-sabbir",
+      "name": "Dr. Md. Sabbir Alam",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ju_sabbir",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-islamju",
+      "name": "Dr. Mohammad Nazrul Islam",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/islamju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-osmangani2",
+      "name": "Dr. Mohammad Osman Gani",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/osmangani2",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-hkabirju",
+      "name": "Dr. Muhammad Humayun Kabir",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/hkabirju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-rhemel",
+      "name": "Dr. Rokhsan-Ara-Hemel",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rhemel",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-marahmanju",
+      "name": "Md Abdur Rahman",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/marahmanju",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-ashraf-math20",
+      "name": "Md. Ashraful Alam",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ashraf_math20",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-mkpandit",
+      "name": "Mrityunjoy Kumar Pandit",
+      "designation": "Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mkpandit",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-mandira",
+      "name": "Dr. Mandira Samadder",
+      "designation": "Associate Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mandira",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-alaminkhan",
+      "name": "Dr. Md. Al-Amin Khan",
+      "designation": "Associate Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/alaminkhan",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-tauhed",
+      "name": "Dr. Md. Tauhedul Azam",
+      "designation": "Associate Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tauhed",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-murshada",
+      "name": "Dr. Murshada Begum",
+      "designation": "Associate Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/murshada",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-sushi-math14819",
+      "name": "Dr. Sushanta Kumer Roy",
+      "designation": "Associate Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sushi.math14819",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-smmhasan",
+      "name": "S M Mahmudul Hasan",
+      "designation": "Associate Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/smmhasan",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-kh-eusha",
+      "name": "Khandaker Md. Eusha-Bin-Hafiz",
+      "designation": "Assistant Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/kh.eusha",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-prokritimath42",
+      "name": "Prokriti Biswas",
+      "designation": "Assistant Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/prokritimath42",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "math-sahidul-sohag",
+      "name": "Sahidul Islam",
+      "designation": "Assistant Professor",
+      "unitId": "math",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sahidul.sohag",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-shossain",
+      "name": "Dr. A.T.M. Shakhawat Hossain",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/shossain",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-sayem8282",
+      "name": "Dr. Abu Sadat Md. Sayem",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sayem8282",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-sayem",
+      "name": "Dr. Hossain Md. Sayem",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sayem",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-bashar",
+      "name": "Dr. Khairul Bashar",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/bashar",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-mahmuda",
+      "name": "Dr. Mahmuda Khatun",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mahmuda",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-mazeda",
+      "name": "Dr. Mazeda Islam",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mazeda",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-himam",
+      "name": "Dr. Md. Hasan Imam",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/himam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-rahman65",
+      "name": "Dr. Md. Julleh Jalalur Rahman",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rahman65",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-mizan",
+      "name": "Dr. Md. Mizanur R. Sarker",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mizan",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-sha",
+      "name": "Dr. Md. Sharif Hossain Khan",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sha",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-rashed13",
+      "name": "Dr. Rashed Abdullah",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rashed13",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-rychumki",
+      "name": "Dr. Rumana Yeasmin",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rychumki",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-fahliza",
+      "name": "Dr. Syeda Fahliza Begum",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/fahliza",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-bari",
+      "name": "Dr. Zahidul Bari",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/bari",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-mahfuz",
+      "name": "Md Mahfuzul Haque",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mahfuz",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-emdad",
+      "name": "MD. Emdadul Haque",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/emdad",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-sakawat",
+      "name": "Md. Sakawat Hossain",
+      "designation": "Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sakawat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "geosc-sakaouth",
+      "name": "Md Sakaouth Hossain",
+      "designation": "Associate Professor",
+      "unitId": "geosc",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sakaouth",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-salam",
+      "name": "Dr. Md. Abdus Salam",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/salam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-rezaul",
+      "name": "Dr. Md. Rezaul Karim",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rezaul",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-alamgir",
+      "name": "Dr. Mohammad Alamgir Kabir",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/alamgir",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-nhuq",
+      "name": "Dr. Mohammed Nazmul Huq",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nhuq",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-muzib378",
+      "name": "Dr. Mohd. Muzibur Rahman",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/muzib378",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-rois",
+      "name": "Dr. Rumana Rois",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rois",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-sshuq",
+      "name": "Dr. Syeda Shahanara Huq",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sshuq",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-tapati-basak",
+      "name": "Dr. Tapati Basak",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tapati.basak",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-hossainmm",
+      "name": "Md. Moyazzem Hossain",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/hossainmm",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-asraf",
+      "name": "Prof. Md. Asraful Alam",
+      "designation": "Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/asraf",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-farhana-duti",
+      "name": "Farhana Afrin Duty",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/farhana_duti",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-farhanabina",
+      "name": "Farhana Akter Bina",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/farhanabina",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-arahman",
+      "name": "Md. Atikur Rahman",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/arahman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-habib-drj",
+      "name": "Md. Habibur Rahman",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/habib.drj",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-sifat",
+      "name": "Md. Sifat Ar Salan",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sifat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-nahidsalma",
+      "name": "Nahid Salma",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nahidsalma",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-nasrin",
+      "name": "Nasrin Khatun",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nasrin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-bsultana",
+      "name": "Sultana Begum",
+      "designation": "Associate Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/bsultana",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-imran-stat",
+      "name": "Imran Hossain Sumon",
+      "designation": "Assistant Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/imran.stat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-sabina-stat",
+      "name": "Sabina Yasmin",
+      "designation": "Assistant Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sabina.stat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-sabina-yeasmin",
+      "name": "Sabina Yeasmin",
+      "designation": "Assistant Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sabina.yeasmin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-sanjidatasnim",
+      "name": "Sanjida Tasnim",
+      "designation": "Assistant Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sanjidatasnim",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-sohaniafroja",
+      "name": "Sohani Afroja",
+      "designation": "Assistant Professor",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sohaniafroja",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-akher",
+      "name": "Akher Ali",
+      "designation": "Lecturer",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/akher",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-nilufar",
+      "name": "Mst. Nilufar Yasmin",
+      "designation": "Lecturer",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nilufar",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "sds-alamstat",
+      "name": "Muhammad Khairul Alam",
+      "designation": "Lecturer",
+      "unitId": "sds",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/alamstat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-abdulkadir",
+      "name": "Abdul Kadir Ibne Kamal",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/abdulkadir",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-ahmsaadat",
+      "name": "Dr. A H M Saadat",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/ahmsaadat",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-rashidul",
+      "name": "Dr. A. K. M. Rashidul Alam",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rashidul",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-fakhruddin",
+      "name": "Dr. A. N. M. Fakhruddin",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/fakhruddin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-khabir88",
+      "name": "Dr. Md. Khabir Uddin",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/khabir88",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-tanvir497",
+      "name": "Dr. Mirza A. T. M. Tanvir Rahman",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/tanvir497",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-amir",
+      "name": "Dr. Mohammad Amir Hossain Bhuiyan",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/amir",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-mdemadul",
+      "name": "Dr. Mohammad Emadul Huda",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mdemadul",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-smtareq",
+      "name": "Dr. Shafi Mohammad Tareq",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/smtareq",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-fahmidaprvn497",
+      "name": "Fahmida Parvin",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/fahmidaprvn497",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-mashura926",
+      "name": "Mashura Shammi",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mashura926",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-jamaluddinrunu",
+      "name": "Md. jamal Uddin",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/jamaluddinrunu",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-rahmanmm",
+      "name": "Md. Mostafizur Rahman",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rahmanmm",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-majibur",
+      "name": "Mohammad Majibur Rahman",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/majibur",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-hafizsr",
+      "name": "Syed Hafizur Rahman",
+      "designation": "Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/hafizsr",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-rikta",
+      "name": "Sharmin Yousuf Rikta",
+      "designation": "Associate Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rikta",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-beautyakter43",
+      "name": "Beauty Akter",
+      "designation": "Assistant Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/beautyakter43",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-simusharmine",
+      "name": "Dr. Sharmine Akter Simu",
+      "designation": "Assistant Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/simusharmine",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-sarkernandita",
+      "name": "Nandita Sarker",
+      "designation": "Assistant Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sarkernandita",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "env-eshita",
+      "name": "Nishat Rayhana Eshita",
+      "designation": "Assistant Professor",
+      "unitId": "env",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/eshita",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-jesmin",
+      "name": "Dr. Jesmin Akhter",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/jesmin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-sarker",
+      "name": "Dr. M. Mesbahuddin Sarker",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sarker",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-mskaiser",
+      "name": "Dr. M. Shamim Kaiser",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mskaiser",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-wzaman",
+      "name": "Dr. Md Whaiduzzaman",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/wzaman",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-sazzad",
+      "name": "Dr. Md. Sazzadur Rahman",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sazzad",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-sislam",
+      "name": "Dr. Mohammad Shahidul Islam",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/sislam",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-risala",
+      "name": "Dr. Risala Tasin Khan",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/risala",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-shamim",
+      "name": "Dr. Shamim Al Mamun",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/shamim",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-fahima",
+      "name": "Fahima Tabassum",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/fahima",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-patwary",
+      "name": "Md. Fazlul Karim Patwary",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/patwary",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-yousuf",
+      "name": "Mohammad Abu Yousuf",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/yousuf",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-akkas",
+      "name": "Professor K M Akkas Ali",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/akkas",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-rmiit",
+      "name": "RASHED MAZUMDER",
+      "designation": "Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/rmiit",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-manan-noor",
+      "name": "Manan Binth Taj Noor",
+      "designation": "Assistant Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/manan.noor",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-biplob-hosen",
+      "name": "Md. Biplob Hosen",
+      "designation": "Assistant Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/biplob.hosen",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-mahmud",
+      "name": "Md. Mahmudur Rahman",
+      "designation": "Assistant Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mahmud",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-mehrin-anannya",
+      "name": "Mehrin Anannya",
+      "designation": "Assistant Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/mehrin.anannya",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-nusratzenia",
+      "name": "Nusrat Zerin Zenia",
+      "designation": "Assistant Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/nusratzenia",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-zic",
+      "name": "Zamshed Iqbal Chowdhury",
+      "designation": "Assistant Professor",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/zic",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    },
+    {
+      "id": "iit-afrin",
+      "name": "Afrin Ahmed",
+      "designation": "Lecturer",
+      "unitId": "iit",
+      "aliases": [],
+      "sourceUrl": "https://juniv.edu/teachers/afrin",
+      "lastVerifiedAt": "2026-12-28",
+      "active": true
+    }
+  ]
+}
