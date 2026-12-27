@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JU Cover Page Generator icon">
+  <rect width="64" height="64" rx="14" fill="#0f4c5c" />
+  <rect x="14" y="10" width="36" height="44" rx="3" fill="#ffffff" />
+  <rect x="20" y="18" width="24" height="4" rx="1" fill="#0f4c5c" />
+  <rect x="20" y="26" width="24" height="2.5" rx="1" fill="#64748b" />
+  <rect x="24" y="32" width="16" height="2.5" rx="1" fill="#94a3b8" />
+  <line x1="20" y1="42" x2="44" y2="42" stroke="#cbd5e1" stroke-width="2" />
+  <rect x="20" y="46" width="10" height="3" rx="1" fill="#0f4c5c" />
+  <rect x="34" y="46" width="10" height="3" rx="1" fill="#64748b" />
+</svg>

@@ -1,0 +1,29 @@
+name: Template or Layout Feedback
+description: Report a cover-page layout issue or share accepted format notes for a JU unit
+title: "[Template] "
+labels: ["template"]
+body:
+  - type: input
+    id: unit
+    attributes:
+      label: Department / Institute
+    validations:
+      required: true
+  - type: dropdown
+    id: cover_type
+    attributes:
+      label: Cover Type
+      options:
+        - Assignment
+        - Lab Report
+        - Report
+        - Thesis / Project
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change?
+      placeholder: Describe spacing, labels, borders, or optional fields needed. Do not paste personal student IDs.
+    validations:
+      required: true

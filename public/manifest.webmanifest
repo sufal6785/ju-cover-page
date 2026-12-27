@@ -1,0 +1,18 @@
+{
+  "name": "JU Cover Page Generator",
+  "short_name": "JU Cover",
+  "description": "Free, offline-capable A4 cover page generator (PDF & DOCX) for Jahangirnagar University students.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f4c5c",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

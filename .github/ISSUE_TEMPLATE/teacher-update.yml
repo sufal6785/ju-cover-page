@@ -1,0 +1,46 @@
+name: Update or Add JU Teacher
+description: Request adding or updating a faculty member in data/teachers.json
+title: "[Teacher] "
+labels: ["data", "teachers"]
+body:
+  - type: dropdown
+    id: unit
+    attributes:
+      label: Department or Institute
+      options:
+        - cse (Department of Computer Science and Engineering)
+        - phy (Department of Physics)
+        - chem (Department of Chemistry)
+        - math (Department of Mathematics)
+        - geosc (Department of Geological Sciences)
+        - sds (Department of Statistics and Data Science)
+        - env (Department of Environmental Sciences)
+        - iit (Institute of Information Technology)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Clean English Display Name
+      placeholder: e.g. Dr. Example Professor (omit degree suffixes like B.Sc, PhD)
+    validations:
+      required: true
+  - type: dropdown
+    id: designation
+    attributes:
+      label: Designation
+      options:
+        - Lecturer
+        - Assistant Professor
+        - Associate Professor
+        - Professor
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official juniv.edu Faculty Page URL
+      placeholder: https://juniv.edu/department/...
+    validations:
+      required: true
