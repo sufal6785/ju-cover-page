@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "institution": {
+    "name": "Jahangirnagar University",
+    "location": "Savar, Dhaka-1342, Bangladesh"
+  },
+  "units": [
+    {
+      "id": "cse",
+      "shortName": "CSE",
+      "officialName": "Department of Computer Science and Engineering",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Computer Science and Engineering",
+      "officialUrl": "https://juniv.edu/department/cse",
+      "active": true
+    },
+    {
+      "id": "phy",
+      "shortName": "PHY",
+      "officialName": "Department of Physics",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Physics",
+      "officialUrl": "https://juniv.edu/department/phy",
+      "active": true
+    },
+    {
+      "id": "chem",
+      "shortName": "CHEM",
+      "officialName": "Department of Chemistry",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Chemistry",
+      "officialUrl": "https://juniv.edu/department/chem",
+      "active": true
+    },
+    {
+      "id": "math",
+      "shortName": "MATH",
+      "officialName": "Department of Mathematics",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Mathematics",
+      "officialUrl": "https://juniv.edu/department/math",
+      "active": true
+    },
+    {
+      "id": "geosc",
+      "shortName": "GEOSC",
+      "officialName": "Department of Geological Sciences",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Geological Sciences",
+      "officialUrl": "https://juniv.edu/department/geosc",
+      "active": true
+    },
+    {
+      "id": "sds",
+      "shortName": "SDS",
+      "officialName": "Department of Statistics and Data Science",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Statistics and Data Science",
+      "officialUrl": "https://juniv.edu/department/sds",
+      "active": true
+    },
+    {
+      "id": "env",
+      "shortName": "ENV",
+      "officialName": "Department of Environmental Sciences",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Environmental Sciences",
+      "officialUrl": "https://juniv.edu/department/env",
+      "active": true
+    },
+    {
+      "id": "iit",
+      "shortName": "IIT",
+      "officialName": "Institute of Information Technology",
+      "unitType": "institute",
+      "faculty": null,
+      "headerLine": "Institute of Information Technology",
+      "officialUrl": "https://www.juniv.edu/institute/iit",
+      "active": true
+    }
+  ]
+}
