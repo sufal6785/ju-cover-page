@@ -74,8 +74,8 @@ export function createDefaultCoverDocument(unitId: UnitId = 'cse'): CoverDocumen
   const unit = getUnitById(unitId);
   return {
     unitId: unit.id,
-    coverType: 'assignment',
-    templateId: 'classic-ju',
+    coverType: 'lab-report',
+    templateId: 'ju-accepted',
     itemNumber: '01',
     title: '',
     subtitle: '',
