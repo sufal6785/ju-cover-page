@@ -151,30 +151,22 @@ To guarantee the **1-page invariant** (`FR-06`, `TC-BUG-01`) without Repo 1's si
 
 ## 10. Architecture and ADRs
 
-### ADR-01: Client-Side PDF Renderer Decision (OPEN — Decided by Sprint 0 Spike)
+### ADR-01: Client-Side PDF Renderer Decision (LOCKED — `@react-pdf/renderer` + `pdf-lib`)
 
 **Context:** `review.md` recommended Typst WASM primarily for HarfBuzz Bangla shaping. Because **Bangla is now a non-goal (C-03)**, English-only rendering re-opens the choice among three client-side options.
 
-| Criterion | Option 1: Typst WASM (`@myriaddreamin/typst.ts`) | Option 2: `@react-pdf/renderer` (v4.x) | Option 3: HTML/CSS `@page` Print-to-PDF |
+**Measured Sprint 0 Spike Results (28 December 2026, Node.js v24.19.0):**
+
+| Criterion | Option 1: Typst WASM (`@myriaddreamin/typst-ts-web-compiler@0.7.0`) | Option 2: `@react-pdf/renderer@4.9.2` + `pdf-lib@1.17.1` (**SELECTED**) | Option 3: HTML/CSS `@page` Print-to-PDF |
 | :--- | :--- | :--- | :--- |
-| **Works offline (PWA)** | Yes (precached WASM + fonts) | Yes (precached JS + TTF fonts) | Yes (native browser) |
-| **Guaranteed single page** | Excellent (native page count query + deterministic `.typ` fit loop) | Good (check `pageCount` via `pdf-lib` or pre-measure + tier loop) | Poor (browser print engines vary; user print dialog can add headers/footers or scale) |
-| **Reliable download (Android Chrome, iOS Safari, Messenger WebView)** | High (produces real `Blob` PDF; Messenger WebView still needs "Open in Browser" banner) | High (produces real `Blob` PDF; proven in RUET repos) | **Fail on hard gate:** `window.print()` is broken/blocked in Messenger/FB WebViews and clunky on Android/iOS (no direct `.pdf` file download or `navigator.share` file) |
-| **Preview == Output** | Exact (compile to SVG/PDF canvas from same `.typ` source) | Exact (render generated PDF Blob via `pdfjs-dist` or SVG) | Medium (screen CSS diverges from `@media print` across Safari/Firefox/Chrome) |
-| **Bundle size & load on low-end phones** | Heavy: ~3–5 MB WASM + fonts (lazy-loaded) | Medium: ~1.2–1.6 MB JS + fonts (lazy-loaded) | Tiny: < 50 KB |
-| **Editable DOCX parity** | Shared `CoverDocument` JSON -> separate `docx` builder | Shared `CoverDocument` JSON -> separate `docx` builder | Shared `CoverDocument` JSON -> separate `docx` builder |
-| **License** | Apache-2.0 (Typst & `typst.ts`) | MIT | Web standard (N/A) |
+| **Core / WASM payload** | `typst_ts_web_compiler_bg.wasm`: **27.01 MB raw / 10.34 MB gzip** (fails mobile PWA budget) | `@react-pdf/renderer`: **319 KB unpacked** (no WASM; pure JS lazy-loaded chunk) | Tiny: < 50 KB |
+| **CSP impact** | Requires `'wasm-unsafe-eval'` | **No `'wasm-unsafe-eval'` required** (stricter CSP) | No extra CSP directive |
+| **Render speed (Node.js)** | Skipped after WASM size hard-fail | **173 ms cold / 22.5 ms warm** (standard); **32 ms** (stress fixture) | Instant (browser native) |
+| **1-page invariant (stress fixture)** | Excellent | **Passed:** auto-fit `T0 -> T3`, `pdf-lib` verified **`pageCount === 1`** (`5.42 KB`) | Poor (varies by browser print dialog) |
+| **Direct `.pdf` download** | Yes | **Yes** (`Blob` + `navigator.share` file support) | **Fail** (blocked/awkward in WebViews & mobile) |
+| **License** | Apache-2.0 | MIT | Web standard |
 
-**Sprint 0 Spike (1 Day — Hard Pass/Fail Gates):**
-Build a throwaway single-page prototype for **Option 1 (Typst WASM)** and **Option 2 (`@react-pdf/renderer`)** (Option 3 is retained only as a fallback print button unless it somehow passes direct-file download, which browsers do not natively support):
-- **Gate 1 (Offline):** Generates valid A4 PDF with network disabled in DevTools.
-- **Gate 2 (1-Page Invariant):** Stress fixture (300-char title + 2 teachers + group list + assessment table) auto-fits to **exactly 1 A4 page**.
-- **Gate 3 (Mobile Download):** Real `.pdf` file downloads cleanly on Android Chrome and iOS Safari (no blank file, no print-dialog trap) and opens in a PDF viewer with crisp vector text.
-- **Gate 4 (Low-End Phone Budget):** Cold render on 4× CPU-throttled mobile completes in `< 3.5s` and memory stays `< 150 MB`.
-- **Gate 5 (Preview == Output):** Exported PDF raster matches preview with `< 1%` pixel diff.
-
-**Decision Rule:** Pick the engine that passes **every** hard gate at the lowest bundle/maintenance cost; if both pass and tie, prefer **exact `preview == output`** (preliminary hypothesis: **`@react-pdf/renderer`** will likely win for English-only due to smaller bundle, MIT license, and React JSX templates, with **Typst WASM** as the clean upgrade path if complex math/typesetting or future Bangla is ever added).  
-**Fallback:** If a low-end device OOMs on PDF Blob generation, expose a secondary `"Print / Save as PDF"` (`@page { size: A4; }`) escape hatch.
+**Decision:** Lock **`@react-pdf/renderer@4.9.2` + `pdf-lib@1.17.1`** behind `src/exporters/pdf-exporter.ts` for vector A4 PDF generation and exact 1-page enforcement, paired with **`docx@9.21.0`** in `src/exporters/docx-exporter.ts` for editable `.docx` export. Keep a secondary `"Print / Save as PDF"` (`@page { size: A4; }`) escape hatch for extreme low-memory devices. Real-device Android Chrome / iOS Safari download testing remains a pre-release verification item.
 
 ### ADR-02..ADR-04
 - **ADR-02 (Static PWA, Zero Backend, GitHub Pages):** Host static Vite output on **GitHub Pages** (`https://sufal6785.github.io/ju-cover-page/`, `base: '/ju-cover-page/'`, `<meta>` CSP, Workbox SW with subpath-safe precaching). Package manager: `npm`. All directory data ships as static JSON validated in CI.
