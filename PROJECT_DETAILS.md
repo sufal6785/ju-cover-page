@@ -160,7 +160,7 @@ To guarantee the **1-page invariant** (`FR-06`, `TC-BUG-01`) without Repo 1's si
 | Criterion | Option 1: Typst WASM (`@myriaddreamin/typst-ts-web-compiler@0.7.0`) | Option 2: `@react-pdf/renderer@4.9.2` + `pdf-lib@1.17.1` (**SELECTED**) | Option 3: HTML/CSS `@page` Print-to-PDF |
 | :--- | :--- | :--- | :--- |
 | **Core / WASM payload** | `typst_ts_web_compiler_bg.wasm`: **27.01 MB raw / 10.34 MB gzip** (fails mobile PWA budget) | `@react-pdf/renderer`: **319 KB unpacked** (no WASM; pure JS lazy-loaded chunk) | Tiny: < 50 KB |
-| **CSP impact** | Requires `'wasm-unsafe-eval'` | **No `'wasm-unsafe-eval'` required** (stricter CSP) | No extra CSP directive |
+| **CSP impact** | Requires `'wasm-unsafe-eval'` | Requires `'wasm-unsafe-eval'` (for bundled `yoga-layout` WASM; JS `'unsafe-eval'` stays blocked) | No extra CSP directive |
 | **Render speed (Node.js)** | Skipped after WASM size hard-fail | **173 ms cold / 22.5 ms warm** (standard); **32 ms** (stress fixture) | Instant (browser native) |
 | **1-page invariant (stress fixture)** | Excellent | **Passed:** auto-fit `T0 -> T3`, `pdf-lib` verified **`pageCount === 1`** (`5.42 KB`) | Poor (varies by browser print dialog) |
 | **Direct `.pdf` download** | Yes | **Yes** (`Blob` + `navigator.share` file support) | **Fail** (blocked/awkward in WebViews & mobile) |

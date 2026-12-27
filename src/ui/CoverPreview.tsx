@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { estimateFitTier } from '../core/auto-fit';
 import type { CoverDocument } from '../core/schema';
 import { buildCoverViewModel, getTemplateDefinition } from '../templates/registry';
@@ -7,6 +8,10 @@ interface CoverPreviewProps {
   siteLogoDataUrl: string | null;
   customLogoDataUrl: string | null;
 }
+
+// Canonical A4 size in PDF points (1pt = 1px in the scaled canvas).
+const A4_WIDTH_PX = 595;
+const A4_HEIGHT_PX = 842;
 
 export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverPreviewProps) {
   const vm = buildCoverViewModel(doc, { siteLogoDataUrl, customLogoDataUrl });
@@ -20,6 +25,24 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
     hasLogo: Boolean(vm.resolvedLogoDataUrl),
   });
 
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.5);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      const width = el.clientWidth;
+      if (width > 0) {
+        setScale(Math.min(1.05, width / A4_WIDTH_PX));
+      }
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const accent = template.accentColor;
 
   const submittedByNode = (
@@ -28,17 +51,23 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
       style={{
         border: template.boxedInfoBlocks || vm.showBorder ? `1px solid ${accent}` : undefined,
         borderTop: `1px solid ${template.boxedInfoBlocks || vm.showBorder ? accent : '#94a3b8'}`,
-        padding: template.boxedInfoBlocks || vm.showBorder ? '10px' : '8px 6px',
+        padding:
+          template.boxedInfoBlocks || vm.showBorder
+            ? `${Math.max(7, Math.round(tier.gapPt * 0.7))}px`
+            : '6px',
       }}
     >
       <p
-        className="mb-1.5 font-bold underline"
-        style={{ color: accent, fontSize: `${Math.max(10, tier.baseFontPt)}px` }}
+        className="mb-1 font-bold underline"
+        style={{ color: accent, fontSize: `${Math.max(9.5, tier.baseFontPt)}px` }}
       >
         {vm.submittedByLabel}
       </p>
       {vm.isGroup ? (
-        <div className="space-y-0.5" style={{ fontSize: `${tier.groupFontPt}px` }}>
+        <div
+          className="space-y-0.5"
+          style={{ fontSize: `${tier.groupFontPt}px`, lineHeight: 1.26 }}
+        >
           {vm.groupLines.length === 0 ? (
             <p className="italic text-slate-400">Group members appear here</p>
           ) : (
@@ -56,7 +85,7 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
       ) : (
         <div
           className="space-y-0.5"
-          style={{ fontSize: `${Math.max(9.5, tier.baseFontPt - 0.5)}px` }}
+          style={{ fontSize: `${Math.max(8.5, tier.baseFontPt - 0.5)}px`, lineHeight: 1.32 }}
         >
           {vm.studentRows.length === 0 ? (
             <p className="italic text-slate-400">Student details appear here</p>
@@ -79,12 +108,15 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
       style={{
         border: template.boxedInfoBlocks || vm.showBorder ? `1px solid ${accent}` : undefined,
         borderTop: `1px solid ${template.boxedInfoBlocks || vm.showBorder ? accent : '#94a3b8'}`,
-        padding: template.boxedInfoBlocks || vm.showBorder ? '10px' : '8px 6px',
+        padding:
+          template.boxedInfoBlocks || vm.showBorder
+            ? `${Math.max(7, Math.round(tier.gapPt * 0.7))}px`
+            : '6px',
       }}
     >
       <p
-        className="mb-1.5 font-bold underline"
-        style={{ color: accent, fontSize: `${Math.max(10, tier.baseFontPt)}px` }}
+        className="mb-1 font-bold underline"
+        style={{ color: accent, fontSize: `${Math.max(9.5, tier.baseFontPt)}px` }}
       >
         {vm.submittedToLabel}
       </p>
@@ -94,8 +126,8 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
         </p>
       ) : (
         <div
-          className="space-y-2"
-          style={{ fontSize: `${Math.max(9.5, tier.baseFontPt - 0.5)}px` }}
+          className="space-y-1.5"
+          style={{ fontSize: `${Math.max(8.5, tier.baseFontPt - 0.5)}px`, lineHeight: 1.32 }}
         >
           {vm.teachers.map((t, order) => (
             <div key={`pv-${order === 0 ? 'p' : 's'}-${t.name}-${t.unitName}`}>
@@ -117,179 +149,230 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
         </span>
         <span>210 × 297 mm</span>
       </div>
-      <div
-        className="print-only-sheet relative mx-auto aspect-[210/297] w-full max-w-[620px] overflow-hidden bg-white shadow-lg ring-1 ring-slate-200"
-        style={{
-          fontFamily: '"Times New Roman", Times, Georgia, serif',
-          paddingTop: `${Math.round(tier.marginVerticalPt * 0.72)}px`,
-          paddingBottom: `${Math.round(tier.marginVerticalPt * 0.72)}px`,
-          paddingLeft: `${Math.round(tier.marginLeftPt * 0.72)}px`,
-          paddingRight: `${Math.round(tier.marginRightPt * 0.72)}px`,
-        }}
-      >
-        {vm.showWatermark && vm.resolvedLogoDataUrl ? (
-          <img
-            src={vm.resolvedLogoDataUrl}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/3 left-1/4 w-1/2 select-none opacity-10"
-          />
-        ) : null}
 
+      {/* Responsive outer wrapper matching scaled A4 height — zero clipping at any screen width */}
+      <div
+        ref={frameRef}
+        className="mx-auto w-full max-w-[620px] overflow-hidden bg-white shadow-lg ring-1 ring-slate-200"
+        style={{ height: `${Math.round(A4_HEIGHT_PX * scale)}px` }}
+      >
         <div
-          className="relative flex h-full flex-col justify-between"
+          className="print-only-sheet relative bg-white"
           style={{
-            border: vm.showBorder ? `1.5px solid ${accent}` : undefined,
-            padding: vm.showBorder ? `${Math.max(10, Math.round(tier.gapPt * 0.85))}px` : undefined,
+            width: `${A4_WIDTH_PX}px`,
+            height: `${A4_HEIGHT_PX}px`,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top left',
+            fontFamily: '"Times New Roman", Times, Georgia, serif',
+            paddingTop: `${tier.marginVerticalPt}px`,
+            paddingBottom: `${tier.marginVerticalPt}px`,
+            paddingLeft: `${tier.marginLeftPt}px`,
+            paddingRight: `${tier.marginRightPt}px`,
+            color: '#111827',
           }}
         >
-          <div className="flex flex-col items-center text-center">
-            {vm.resolvedLogoDataUrl ? (
-              <img
-                src={vm.resolvedLogoDataUrl}
-                alt="University emblem"
-                className="mb-1.5 object-contain"
+          {vm.showWatermark && vm.resolvedLogoDataUrl ? (
+            <img
+              src={vm.resolvedLogoDataUrl}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[34%] left-[25%] w-1/2 select-none opacity-[0.08]"
+            />
+          ) : null}
+
+          <div
+            className="relative flex h-full flex-col justify-between"
+            style={{
+              border: vm.showBorder ? `1.5px solid ${accent}` : undefined,
+              padding: vm.showBorder ? `${Math.max(12, tier.gapPt + 6)}px` : undefined,
+            }}
+          >
+            <div className="flex flex-col items-center text-center">
+              {vm.resolvedLogoDataUrl ? (
+                <img
+                  src={vm.resolvedLogoDataUrl}
+                  alt="University emblem"
+                  className="mb-1.5 object-contain"
+                  style={{ width: `${tier.logoSizePt}px`, height: `${tier.logoSizePt}px` }}
+                />
+              ) : doc.options.logoMode !== 'none' ? (
+                <div
+                  className="mb-1.5 flex items-center justify-center rounded-full border-[1.5px] font-bold"
+                  style={{
+                    width: `${Math.round(tier.logoSizePt * 0.72)}px`,
+                    height: `${Math.round(tier.logoSizePt * 0.72)}px`,
+                    borderColor: accent,
+                    color: accent,
+                    fontSize: `${Math.max(12, Math.round(tier.logoSizePt * 0.25))}px`,
+                  }}
+                >
+                  JU
+                </div>
+              ) : null}
+
+              <h2
+                className="font-bold leading-tight"
                 style={{
-                  width: `${Math.round(tier.logoSizePt * 0.78)}px`,
-                  height: `${Math.round(tier.logoSizePt * 0.78)}px`,
+                  color: accent,
+                  fontSize: `${tier.universityFontPt}px`,
+                  letterSpacing: 0.3,
                 }}
-              />
-            ) : doc.options.logoMode !== 'none' ? (
-              <div
-                className="mb-1.5 flex items-center justify-center rounded-full border-2 font-bold"
+              >
+                {vm.universityName}
+              </h2>
+              <p
+                className="text-slate-700"
+                style={{ fontSize: `${Math.max(8.5, tier.baseFontPt - 1)}px` }}
+              >
+                {vm.universityLocation}
+              </p>
+              <p
+                className="mt-1 font-bold text-slate-900"
+                style={{ fontSize: `${tier.headingFontPt}px` }}
+              >
+                {vm.unitHeader}
+              </p>
+              <div className="mt-2.5 w-[72%] border-b" style={{ borderColor: accent }} />
+            </div>
+
+            <div className="flex flex-col items-center gap-1.5 text-center">
+              <span
+                className="inline-block border px-[18px] py-1 font-bold tracking-widest"
                 style={{
-                  width: `${Math.round(tier.logoSizePt * 0.62)}px`,
-                  height: `${Math.round(tier.logoSizePt * 0.62)}px`,
                   borderColor: accent,
                   color: accent,
-                  fontSize: `${Math.max(12, Math.round(tier.logoSizePt * 0.22))}px`,
+                  fontSize: `${tier.headingFontPt}px`,
                 }}
               >
-                JU
-              </div>
-            ) : null}
-
-            <h2
-              className="font-bold leading-tight"
-              style={{ color: accent, fontSize: `${Math.round(tier.universityFontPt * 0.92)}px` }}
-            >
-              {vm.universityName}
-            </h2>
-            <p
-              className="text-slate-700"
-              style={{ fontSize: `${Math.max(9, tier.baseFontPt - 1.5)}px` }}
-            >
-              {vm.universityLocation}
-            </p>
-            <p
-              className="mt-1 font-bold text-slate-900"
-              style={{ fontSize: `${Math.round(tier.headingFontPt * 0.92)}px` }}
-            >
-              {vm.unitHeader}
-            </p>
-            <div className="mt-2 w-3/4 border-b" style={{ borderColor: accent }} />
-          </div>
-
-          <div className="flex flex-col items-center gap-1 text-center">
-            <span
-              className="inline-block border px-4 py-1 font-bold tracking-wider"
-              style={{
-                borderColor: accent,
-                color: accent,
-                fontSize: `${Math.round(tier.headingFontPt * 0.88)}px`,
-              }}
-            >
-              {vm.heading}
-            </span>
-            {vm.itemLine ? (
-              <p className="mt-1 font-bold" style={{ fontSize: `${tier.baseFontPt - 0.5}px` }}>
-                {vm.itemLine}
-              </p>
-            ) : null}
-            {vm.leadLine ? (
-              <p
-                className="italic text-slate-600"
-                style={{ fontSize: `${tier.baseFontPt - 0.5}px` }}
-              >
-                {vm.leadLine}
-              </p>
-            ) : null}
-            {vm.courseCodeLine ? (
-              <p className="font-bold" style={{ fontSize: `${tier.baseFontPt - 0.5}px` }}>
-                {vm.courseCodeLine}
-              </p>
-            ) : null}
-            {vm.courseTitleLine ? (
-              <p style={{ fontSize: `${tier.baseFontPt - 0.5}px` }}>{vm.courseTitleLine}</p>
-            ) : null}
-
-            <div className="mt-1.5 w-full px-1">
-              <p
-                className="font-bold leading-snug text-slate-950"
-                style={{ fontSize: `${Math.round(tier.titleFontPt * 0.92)}px` }}
-              >
-                {vm.title || (
-                  <span className="italic font-normal text-slate-400">Cover page title</span>
-                )}
-              </p>
-              {vm.subtitle ? (
-                <p
-                  className="mt-0.5 italic text-slate-700"
-                  style={{ fontSize: `${tier.baseFontPt - 0.5}px` }}
-                >
-                  {vm.subtitle}
+                {vm.heading}
+              </span>
+              {vm.itemLine ? (
+                <p className="mt-1 font-bold" style={{ fontSize: `${tier.baseFontPt}px` }}>
+                  {vm.itemLine}
                 </p>
               ) : null}
-            </div>
-          </div>
+              {vm.leadLine ? (
+                <p className="italic text-slate-600" style={{ fontSize: `${tier.baseFontPt}px` }}>
+                  {vm.leadLine}
+                </p>
+              ) : null}
+              {vm.courseCodeLine ? (
+                <p className="font-bold" style={{ fontSize: `${tier.baseFontPt}px` }}>
+                  {vm.courseCodeLine}
+                </p>
+              ) : null}
+              {vm.courseTitleLine ? (
+                <p style={{ fontSize: `${tier.baseFontPt}px` }}>{vm.courseTitleLine}</p>
+              ) : null}
 
-          <div className="space-y-2.5">
-            <div className="flex items-stretch gap-3">
-              {vm.isThesis ? (
-                <>
-                  {submittedToNode}
-                  {submittedByNode}
-                </>
-              ) : (
-                <>
-                  {submittedByNode}
-                  {submittedToNode}
-                </>
-              )}
-            </div>
-
-            {vm.showAssessmentTable ? (
-              <table className="w-full border-collapse border border-slate-600 text-center">
-                <thead>
-                  <tr
-                    className="bg-slate-50 font-bold"
-                    style={{ fontSize: `${tier.tableFontPt}px` }}
+              <div className="mt-2 w-full px-1.5">
+                <p
+                  className="font-bold leading-snug text-slate-950"
+                  style={{ fontSize: `${tier.titleFontPt}px` }}
+                >
+                  {vm.title || (
+                    <span className="italic font-normal text-slate-400">Cover page title</span>
+                  )}
+                </p>
+                {vm.subtitle ? (
+                  <p
+                    className="mt-1 italic text-slate-700"
+                    style={{ fontSize: `${tier.baseFontPt}px` }}
                   >
-                    <th className="border border-slate-600 p-1">Criteria / CO</th>
-                    <th className="border border-slate-600 p-1">PO Mapping</th>
-                    <th className="border border-slate-600 p-1">Max Marks</th>
-                    <th className="border border-slate-600 p-1">Obtained</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {['CO1', 'CO2', 'CO3', 'CO4'].map((co, i) => (
-                    <tr key={co} style={{ fontSize: `${tier.tableFontPt}px` }}>
-                      <td className="border border-slate-600 p-1">{co}</td>
-                      <td className="border border-slate-600 p-1">{`PO${i + 1}`}</td>
-                      <td className="border border-slate-600 p-1">&nbsp;</td>
-                      <td className="border border-slate-600 p-1">&nbsp;</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : null}
+                    {vm.subtitle}
+                  </p>
+                ) : null}
+              </div>
+            </div>
 
-            <div
-              className="text-center font-bold text-slate-900"
-              style={{ fontSize: `${Math.max(9.5, tier.baseFontPt - 0.5)}px` }}
-            >
-              {vm.dateOfExperimentLine ? <p>{vm.dateOfExperimentLine}</p> : null}
-              {vm.dateOfSubmissionLine ? <p>{vm.dateOfSubmissionLine}</p> : null}
+            <div className="space-y-3">
+              <div className="flex items-stretch gap-3">
+                {vm.isThesis ? (
+                  <>
+                    {submittedToNode}
+                    {submittedByNode}
+                  </>
+                ) : (
+                  <>
+                    {submittedByNode}
+                    {submittedToNode}
+                  </>
+                )}
+              </div>
+
+              {vm.showAssessmentTable ? (
+                <table className="w-full border-collapse border border-slate-600 text-center">
+                  <thead>
+                    <tr
+                      className="bg-slate-50 font-bold"
+                      style={{ fontSize: `${tier.tableFontPt}px` }}
+                    >
+                      <th
+                        className="border border-slate-600"
+                        style={{ padding: `${tier.tableCellPadPt}px` }}
+                      >
+                        Criteria / CO
+                      </th>
+                      <th
+                        className="border border-slate-600"
+                        style={{ padding: `${tier.tableCellPadPt}px` }}
+                      >
+                        PO Mapping
+                      </th>
+                      <th
+                        className="border border-slate-600"
+                        style={{ padding: `${tier.tableCellPadPt}px` }}
+                      >
+                        Max Marks
+                      </th>
+                      <th
+                        className="border border-slate-600"
+                        style={{ padding: `${tier.tableCellPadPt}px` }}
+                      >
+                        Obtained
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {['CO1', 'CO2', 'CO3', 'CO4'].map((co, i) => (
+                      <tr key={co} style={{ fontSize: `${tier.tableFontPt}px` }}>
+                        <td
+                          className="border border-slate-600"
+                          style={{ padding: `${tier.tableCellPadPt}px` }}
+                        >
+                          {co}
+                        </td>
+                        <td
+                          className="border border-slate-600"
+                          style={{ padding: `${tier.tableCellPadPt}px` }}
+                        >
+                          {`PO${i + 1}`}
+                        </td>
+                        <td
+                          className="border border-slate-600"
+                          style={{ padding: `${tier.tableCellPadPt}px` }}
+                        >
+                          &nbsp;
+                        </td>
+                        <td
+                          className="border border-slate-600"
+                          style={{ padding: `${tier.tableCellPadPt}px` }}
+                        >
+                          &nbsp;
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+
+              <div
+                className="text-center font-bold text-slate-900"
+                style={{ fontSize: `${tier.baseFontPt}px` }}
+              >
+                {vm.dateOfExperimentLine ? <p>{vm.dateOfExperimentLine}</p> : null}
+                {vm.dateOfSubmissionLine ? <p>{vm.dateOfSubmissionLine}</p> : null}
+              </div>
             </div>
           </div>
         </div>

@@ -13,7 +13,12 @@ const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 assert.match(html, /http-equiv="Content-Security-Policy"/i, 'Missing CSP meta tag in index.html');
 assert.match(html, /default-src 'self'/, 'CSP must set default-src self');
 assert.match(html, /connect-src 'self'/, 'CSP must restrict connect-src to self');
-assert.doesNotMatch(html, /wasm-unsafe-eval/, 'CSP should not allow wasm-unsafe-eval');
+assert.match(
+  html,
+  /script-src 'self' 'wasm-unsafe-eval'/,
+  'CSP must allow wasm-unsafe-eval for yoga-layout WASM inside @react-pdf/renderer',
+);
+assert.doesNotMatch(html, /'unsafe-eval'/, 'CSP must NOT allow JS unsafe-eval');
 assert.match(html, /\/ju-cover-page\//, 'Built index.html must use GitHub Pages subpath');
 
 // 2. Verify Workbox SW & manifest exist (NFR-03)

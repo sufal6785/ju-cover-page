@@ -402,7 +402,7 @@ export function App() {
       ) : null}
 
       {toast ? (
-        <div className="no-print fixed right-4 bottom-20 z-40 max-w-sm lg:bottom-6" role="status">
+        <div className="no-print fixed right-4 bottom-20 z-50 max-w-sm lg:bottom-6" role="status">
           <div
             className={`flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium shadow-lg ${
               toast.kind === 'ok'
@@ -1074,7 +1074,7 @@ export function App() {
 
       {/* Mobile full-screen preview modal */}
       {showMobilePreview ? (
-        <div className="fixed inset-0 z-30 flex flex-col bg-slate-900/75 p-3 lg:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col bg-slate-900 p-3 lg:hidden">
           <div className="mb-2 flex items-center justify-between text-white">
             <span className="text-sm font-semibold">Live A4 Preview</span>
             <button
@@ -1093,7 +1093,7 @@ export function App() {
               customLogoDataUrl={workspace.customLogoDataUrl}
             />
           </div>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <div className="mt-2 grid grid-cols-3 gap-2 bg-slate-900 pt-1">
             <button
               type="button"
               onClick={handleCopyShareLink}
