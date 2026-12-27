@@ -15,5 +15,7 @@ JU Cover Page Generator is a clean-room MIT-licensed project. All fonts, assets,
 | `tailwindcss` | MIT | Styling |
 | `vite`, `vite-plugin-pwa` | MIT | Static bundler & offline PWA service worker |
 
+| `src/assets/ju-logo.png` | Institutional mark (user-supplied) | Optional default site emblem slot; not covered by MIT license (see unofficial disclaimer, `C-06`) |
+
 ## Research Inspiration Only
 The RUET cover-page generator repositories documented in `review.md` were studied solely for architectural research and bug prevention. Zero code, templates, logos, or assets were copied from either repository.

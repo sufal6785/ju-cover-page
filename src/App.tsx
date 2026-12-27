@@ -27,6 +27,7 @@ import {
   type UnitId,
 } from './core/schema';
 import { applySharePayload, decodeShareLink, encodeShareLink } from './core/share-link';
+import { SITE_LOGO_DATA_URL } from './core/site-logo';
 import { validateCoverDocument } from './core/validation';
 import {
   deleteProfile,
@@ -210,7 +211,7 @@ export function App() {
     try {
       const { exportCoverToPdf } = await import('./exporters/pdf-exporter');
       const res = await exportCoverToPdf(doc, {
-        siteLogoDataUrl: null,
+        siteLogoDataUrl: SITE_LOGO_DATA_URL,
         customLogoDataUrl: workspace.customLogoDataUrl,
       });
       await recordExportHistory();
@@ -246,7 +247,7 @@ export function App() {
     try {
       const { exportCoverToDocx } = await import('./exporters/docx-exporter');
       const res = await exportCoverToDocx(doc, {
-        siteLogoDataUrl: null,
+        siteLogoDataUrl: SITE_LOGO_DATA_URL,
         customLogoDataUrl: workspace.customLogoDataUrl,
       });
       await recordExportHistory();
@@ -1065,7 +1066,7 @@ export function App() {
           <div className="sticky top-20">
             <CoverPreview
               doc={doc}
-              siteLogoDataUrl={null}
+              siteLogoDataUrl={SITE_LOGO_DATA_URL}
               customLogoDataUrl={workspace.customLogoDataUrl}
             />
           </div>
@@ -1089,7 +1090,7 @@ export function App() {
           <div className="flex-1 overflow-auto rounded-lg bg-slate-100 p-3">
             <CoverPreview
               doc={doc}
-              siteLogoDataUrl={null}
+              siteLogoDataUrl={SITE_LOGO_DATA_URL}
               customLogoDataUrl={workspace.customLogoDataUrl}
             />
           </div>
