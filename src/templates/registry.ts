@@ -17,6 +17,15 @@ export interface TemplateDefinition {
 
 export const TEMPLATE_DEFINITIONS: readonly TemplateDefinition[] = [
   {
+    id: 'ju-accepted',
+    name: 'JU Accepted Style',
+    description:
+      'Matches the accepted JU CSE layout: centered emblem, stacked teachers with &, teal student table, and bottom footer rule.',
+    accentColor: '#007a78',
+    hasPageFrameByDefault: false,
+    boxedInfoBlocks: false,
+  },
+  {
     id: 'classic-ju',
     name: 'Classic JU',
     description: 'Clean academic serif layout with balanced whitespace and two-column blocks.',
@@ -45,15 +54,29 @@ export interface LabeledRow {
   value: string;
 }
 
+export interface StudentTableRow {
+  sl: string;
+  roll: string;
+  name: string;
+  registrationNo: string;
+  session: string;
+}
+
 export interface CoverViewModel {
   universityName: string;
   universityLocation: string;
+  universityAddressLine: string;
   unitHeader: string;
   heading: string;
+  compactItemHeading: string;
   itemLine: string | null;
   leadLine: string | null;
   courseCodeLine: string | null;
   courseTitleLine: string | null;
+  courseCodeValue: string | null;
+  courseTitleValue: string | null;
+  courseLabelMode: CoverDocument['options']['courseLabelMode'];
+  yearSemesterLine: string | null;
   title: string;
   subtitle: string | null;
   submittedByLabel: string;
@@ -61,6 +84,9 @@ export interface CoverViewModel {
   isThesis: boolean;
   isGroup: boolean;
   studentRows: LabeledRow[];
+  studentTableRows: StudentTableRow[];
+  showRegColumn: boolean;
+  showSessionColumn: boolean;
   groupLines: string[];
   teachers: TeacherInfo[];
   dateOfExperimentLine: string | null;
@@ -69,6 +95,24 @@ export interface CoverViewModel {
   showWatermark: boolean;
   showAssessmentTable: boolean;
   resolvedLogoDataUrl: string | null;
+}
+
+function parseGroupLineToRow(line: string, index: number): StudentTableRow {
+  const sl = String(index + 1).padStart(2, '0');
+  // Strip optional leading numbering like "1. " or "01) "
+  const cleaned = line.replace(/^\d+\s*[.):-]\s*/, '').trim();
+  // Try matching "Name (Roll)" or "Roll - Name" without guessing anything else (C-01: no roll parsing!)
+  const parenMatch = cleaned.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+  if (parenMatch?.[1] && parenMatch[2]) {
+    return {
+      sl,
+      name: parenMatch[1].trim(),
+      roll: parenMatch[2].replace(/^roll\s*[:#-]?\s*/i, '').trim(),
+      registrationNo: '',
+      session: '',
+    };
+  }
+  return { sl, roll: '', name: cleaned, registrationNo: '', session: '' };
 }
 
 /**
@@ -94,6 +138,19 @@ export function buildCoverViewModel(
     doc.coverType === 'thesis-project' || !trimmedItem
       ? null
       : `${labels.itemLabel}: ${trimmedItem}`;
+
+  const compactBase =
+    doc.coverType === 'lab-report'
+      ? 'Lab Report'
+      : doc.coverType === 'assignment'
+        ? 'Assignment'
+        : doc.coverType === 'report'
+          ? 'Report'
+          : 'Project & Thesis';
+  const compactItemHeading =
+    doc.coverType === 'thesis-project' || !trimmedItem
+      ? compactBase
+      : `${compactBase}# ${trimmedItem}`;
 
   const courseCode = doc.courseCode.trim();
   const courseTitle = doc.courseTitle.trim();
@@ -127,6 +184,22 @@ export function buildCoverViewModel(
           .filter(Boolean)
       : [];
 
+  const showRegColumn = doc.submissionMode === 'individual' && Boolean(doc.registrationNo.trim());
+  const showSessionColumn = doc.submissionMode === 'individual' && Boolean(doc.session.trim());
+
+  const studentTableRows: StudentTableRow[] =
+    doc.submissionMode === 'group'
+      ? groupLines.map((line, i) => parseGroupLineToRow(line, i))
+      : [
+          {
+            sl: '01',
+            roll: doc.classRoll.trim(),
+            name: doc.studentName.trim(),
+            registrationNo: doc.registrationNo.trim(),
+            session: doc.session.trim(),
+          },
+        ];
+
   const teachers = doc.teachers
     .filter((t) => t.name.trim() || t.designation.trim() || t.unitName.trim())
     .slice(0, 2)
@@ -146,12 +219,18 @@ export function buildCoverViewModel(
   return {
     universityName: INSTITUTION.name,
     universityLocation: INSTITUTION.location,
+    universityAddressLine: 'Savar, Dhaka, Bangladesh',
     unitHeader: formatUnitHeader(doc.unitId),
     heading: labels.heading,
+    compactItemHeading,
     itemLine,
     leadLine: labels.leadLine,
     courseCodeLine: courseCode ? `${doc.options.courseLabelMode}: ${courseCode}` : null,
     courseTitleLine: courseTitle ? `Course Title: ${courseTitle}` : null,
+    courseCodeValue: courseCode || null,
+    courseTitleValue: courseTitle || null,
+    courseLabelMode: doc.options.courseLabelMode,
+    yearSemesterLine: doc.yearSemester.trim() || null,
     title: doc.title.trim(),
     subtitle: doc.subtitle.trim() || null,
     submittedByLabel: 'Submitted By',
@@ -159,6 +238,9 @@ export function buildCoverViewModel(
     isThesis: doc.coverType === 'thesis-project',
     isGroup: doc.submissionMode === 'group',
     studentRows,
+    studentTableRows,
+    showRegColumn,
+    showSessionColumn,
     groupLines,
     teachers,
     dateOfExperimentLine:

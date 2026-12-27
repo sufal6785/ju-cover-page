@@ -8,6 +8,8 @@ import { buildCoverViewModel } from '../../src/templates/registry';
 describe('golden visual & regression fixtures (TC-BUG-01..07)', () => {
   it('1. standard-assignment: exports 1-page A4 PDF and valid DOCX', async () => {
     const doc = createDefaultCoverDocument('cse');
+    doc.coverType = 'assignment';
+    doc.templateId = 'classic-ju';
     doc.title = 'Comparative Analysis of Sorting Algorithms';
     doc.courseCode = 'CSE 3102';
     doc.courseTitle = 'Design and Analysis of Algorithms';
@@ -179,5 +181,49 @@ describe('golden visual & regression fixtures (TC-BUG-01..07)', () => {
     expect(vm.groupLines).toHaveLength(3);
     const pdfRes = await exportCoverToPdf(doc);
     expect(pdfRes.pageCount).toBe(1);
+  });
+
+  it('7. ju-accepted-cse-lab: matches accepted JU CSE cover with 2 teachers and 1-page invariant', async () => {
+    const doc = createDefaultCoverDocument('cse');
+    doc.coverType = 'lab-report';
+    doc.templateId = 'ju-accepted';
+    doc.itemNumber = '01';
+    doc.title = 'Implementation of Singly and Doubly Linked Lists';
+    doc.courseCode = 'CSE-156';
+    doc.courseTitle = 'Data Structures Laboratory';
+    doc.yearSemester = '1st Year 2nd Semester Examination 2026';
+    doc.dateOfSubmission = '2026-12-28';
+    doc.classRoll = '2025-101';
+    doc.studentName = 'Example Student';
+    doc.registrationNo = '2025-90001';
+    doc.session = '2024-25';
+    doc.teachers = [
+      {
+        name: 'Md. Masum Bhuiyan',
+        designation: 'Lecturer',
+        unitName: 'Department of Computer Science and Engineering',
+      },
+      {
+        name: 'Md. Rafsan Jani',
+        designation: 'Associate Professor',
+        unitName: 'Department of Computer Science and Engineering',
+      },
+    ];
+
+    const vm = buildCoverViewModel(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
+    expect(vm.compactItemHeading).toBe('Lab Report# 01');
+    expect(vm.teachers).toHaveLength(2);
+    expect(vm.showRegColumn).toBe(true);
+    expect(vm.showSessionColumn).toBe(true);
+
+    const pdfRes = await exportCoverToPdf(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
+    expect(pdfRes.pageCount).toBe(1);
+    expect(pdfRes.overflowed).toBe(false);
+    expect(pdfRes.filename).toBe('CSE_CSE-156_LabReport_01.pdf');
+
+    const docxRes = await exportCoverToDocx(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
+    expect(docxRes.bytes[0]).toBe(0x50);
+    expect(docxRes.bytes[1]).toBe(0x4b);
+    expect(docxRes.filename).toBe('CSE_CSE-156_LabReport_01.docx');
   });
 });

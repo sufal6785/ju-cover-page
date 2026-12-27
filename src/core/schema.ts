@@ -84,7 +84,7 @@ export const COVER_TYPES = ['assignment', 'lab-report', 'report', 'thesis-projec
 export const coverTypeSchema = z.enum(COVER_TYPES);
 export type CoverType = z.infer<typeof coverTypeSchema>;
 
-export const TEMPLATE_IDS = ['classic-ju', 'bordered-academic'] as const;
+export const TEMPLATE_IDS = ['ju-accepted', 'classic-ju', 'bordered-academic'] as const;
 export const templateIdSchema = z.enum(TEMPLATE_IDS);
 export type TemplateId = z.infer<typeof templateIdSchema>;
 

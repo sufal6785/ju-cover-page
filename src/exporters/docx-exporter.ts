@@ -5,6 +5,7 @@ import {
   ImageRun,
   Packer,
   Paragraph,
+  ShadingType,
   Table,
   TableCell,
   TableRow,
@@ -13,7 +14,11 @@ import {
 } from 'docx';
 import { buildExportFilename } from '../core/filename';
 import type { CoverDocument } from '../core/schema';
-import { buildCoverViewModel, getTemplateDefinition } from '../templates/registry';
+import {
+  buildCoverViewModel,
+  type CoverViewModel,
+  getTemplateDefinition,
+} from '../templates/registry';
 
 export interface DocxExportResult {
   blob: Blob;
@@ -38,6 +43,326 @@ function dataUrlToImageBytes(dataUrl: string): {
   };
 }
 
+function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
+  const children: Array<Paragraph | Table> = [
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 60 },
+      children: [
+        new TextRun({
+          text: vm.compactItemHeading,
+          bold: true,
+          size: 28,
+          font: 'Times New Roman',
+        }),
+      ],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: vm.subtitle ? 80 : 340 },
+      children: [
+        new TextRun({
+          text: vm.title ? `Title: ${vm.title}` : 'Title:',
+          bold: true,
+          size: 30,
+          font: 'Times New Roman',
+        }),
+      ],
+    }),
+  ];
+
+  if (vm.subtitle) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 320 },
+        children: [
+          new TextRun({ text: vm.subtitle, italics: true, size: 24, font: 'Times New Roman' }),
+        ],
+      }),
+    );
+  }
+
+  if (vm.courseTitleValue) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 60 },
+        children: [
+          new TextRun({
+            text: `Course title: ${vm.courseTitleValue}`,
+            italics: true,
+            size: 24,
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+    );
+  }
+
+  if (vm.courseCodeValue) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 60 },
+        children: [
+          new TextRun({
+            text: `${vm.courseLabelMode === 'Course No.' ? 'Course no.' : 'Course code'}: ${vm.courseCodeValue}`,
+            italics: true,
+            size: 24,
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+    );
+  }
+
+  if (vm.yearSemesterLine) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 320 },
+        children: [
+          new TextRun({
+            text: vm.yearSemesterLine,
+            italics: true,
+            size: 24,
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+    );
+  }
+
+  if (vm.dateOfExperimentLine) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 120, after: 40 },
+        children: [
+          new TextRun({
+            text: vm.dateOfExperimentLine,
+            bold: true,
+            size: 24,
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+    );
+  }
+
+  if (vm.dateOfSubmissionLine) {
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: vm.dateOfExperimentLine ? 40 : 180, after: 180 },
+        children: [
+          new TextRun({
+            text: vm.dateOfSubmissionLine,
+            bold: true,
+            size: 24,
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+    );
+  }
+
+  if (vm.resolvedLogoDataUrl) {
+    const img = dataUrlToImageBytes(vm.resolvedLogoDataUrl);
+    if (img) {
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 280 },
+          children: [
+            new ImageRun({
+              type: img.type,
+              data: img.data,
+              transformation: { width: 108, height: 108 },
+            }),
+          ],
+        }),
+      );
+    }
+  }
+
+  children.push(
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 160 },
+      children: [
+        new TextRun({
+          text: vm.isThesis ? 'Supervised by-' : 'Submitted to-',
+          bold: true,
+          size: 26,
+          font: 'Times New Roman',
+        }),
+      ],
+    }),
+  );
+
+  vm.teachers.forEach((teacher, idx) => {
+    if (idx > 0) {
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 100, after: 100 },
+          children: [new TextRun({ text: '&', bold: true, size: 26, font: 'Times New Roman' })],
+        }),
+      );
+    }
+    if (teacher.name) {
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 20 },
+          children: [
+            new TextRun({
+              text: teacher.name,
+              bold: true,
+              size: 25,
+              color: '1E3A5F',
+              font: 'Times New Roman',
+            }),
+          ],
+        }),
+      );
+    }
+    if (teacher.designation) {
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 15 },
+          children: [
+            new TextRun({
+              text: teacher.designation,
+              italics: true,
+              size: 23,
+              color: '1E3A5F',
+              font: 'Times New Roman',
+            }),
+          ],
+        }),
+      );
+    }
+    if (teacher.unitName) {
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 15 },
+          children: [
+            new TextRun({
+              text: teacher.unitName,
+              italics: true,
+              size: 23,
+              color: '1E3A5F',
+              font: 'Times New Roman',
+            }),
+          ],
+        }),
+      );
+    }
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 40 },
+        children: [
+          new TextRun({
+            text: `${vm.universityName}, Savar, Dhaka-1342`,
+            italics: true,
+            size: 23,
+            color: '1E3A5F',
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+    );
+  });
+
+  const cellBorder = { style: BorderStyle.SINGLE, size: 6, color: '1F2937' };
+  const extraCols = (vm.showRegColumn ? 1 : 0) + (vm.showSessionColumn ? 1 : 0);
+  const slW = 8;
+  const rollW = extraCols === 2 ? 18 : extraCols === 1 ? 22 : 26;
+  const regW = extraCols === 2 ? 20 : 22;
+  const sessW = extraCols === 2 ? 16 : 18;
+  const nameW =
+    100 - slW - rollW - (vm.showRegColumn ? regW : 0) - (vm.showSessionColumn ? sessW : 0);
+
+  const mkHead = (text: string, widthPct: number, fill: string, color: string) =>
+    new TableCell({
+      width: { size: widthPct, type: WidthType.PERCENTAGE },
+      shading: { type: ShadingType.CLEAR, color: 'auto', fill },
+      borders: { top: cellBorder, bottom: cellBorder, left: cellBorder, right: cellBorder },
+      margins: { top: 80, bottom: 80, left: 80, right: 80 },
+      children: [
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [new TextRun({ text, bold: true, color, size: 22, font: 'Times New Roman' })],
+        }),
+      ],
+    });
+
+  const mkBody = (text: string, widthPct: number, fill: string, bold = false) =>
+    new TableCell({
+      width: { size: widthPct, type: WidthType.PERCENTAGE },
+      shading: { type: ShadingType.CLEAR, color: 'auto', fill },
+      borders: { top: cellBorder, bottom: cellBorder, left: cellBorder, right: cellBorder },
+      margins: { top: 80, bottom: 80, left: 80, right: 80 },
+      children: [
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [new TextRun({ text: text || ' ', bold, size: 22, font: 'Times New Roman' })],
+        }),
+      ],
+    });
+
+  const headerCells = [
+    mkHead('Sl', slW, '0B1215', 'FFFFFF'),
+    mkHead('Class Roll', rollW, '007A78', '111827'),
+  ];
+  if (vm.showRegColumn) headerCells.push(mkHead('Reg. No.', regW, '007A78', '111827'));
+  if (vm.showSessionColumn) headerCells.push(mkHead('Session', sessW, '007A78', '111827'));
+  headerCells.push(mkHead('Name', nameW, '007A78', '111827'));
+
+  const dataRows = vm.studentTableRows.map((row) => {
+    const cells = [mkBody(row.sl, slW, '0E7470', true), mkBody(row.roll, rollW, 'F3FAFA')];
+    if (vm.showRegColumn) cells.push(mkBody(row.registrationNo, regW, 'F3FAFA'));
+    if (vm.showSessionColumn) cells.push(mkBody(row.session, sessW, 'F3FAFA'));
+    cells.push(mkBody(row.name, nameW, 'F3FAFA'));
+    return new TableRow({ children: cells });
+  });
+
+  children.push(
+    new Paragraph({ spacing: { before: 320 }, children: [] }),
+    new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      rows: [new TableRow({ children: headerCells }), ...dataRows],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { before: 420, after: 20 },
+      border: {
+        top: { color: '3B6EA5', size: 14, style: BorderStyle.SINGLE, space: 8 },
+      },
+      children: [new TextRun({ text: vm.unitHeader, size: 20, font: 'Times New Roman' })],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 20 },
+      children: [new TextRun({ text: vm.universityName, size: 20, font: 'Times New Roman' })],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      children: [
+        new TextRun({ text: vm.universityAddressLine, size: 20, font: 'Times New Roman' }),
+      ],
+    }),
+  );
+
+  return children;
+}
+
 /**
  * Generates an editable A4 `.docx` cover page from the exact same
  * CoverViewModel used by the preview and PDF exporter (FR-14).
@@ -54,340 +379,357 @@ export async function exportCoverToDocx(
   const accentHex = template.accentColor.replace('#', '');
   const filename = buildExportFilename(doc, 'docx');
 
-  const headerChildren: Paragraph[] = [];
+  let bodyChildren: Array<Paragraph | Table>;
 
-  if (vm.resolvedLogoDataUrl) {
-    const img = dataUrlToImageBytes(vm.resolvedLogoDataUrl);
-    if (img) {
-      headerChildren.push(
-        new Paragraph({
-          alignment: AlignmentType.CENTER,
-          spacing: { after: 140 },
-          children: [
-            new ImageRun({
-              type: img.type,
-              data: img.data,
-              transformation: { width: 88, height: 88 },
-            }),
-          ],
-        }),
-      );
+  if (doc.templateId === 'ju-accepted') {
+    bodyChildren = buildAcceptedJuChildren(vm);
+  } else {
+    const headerChildren: Paragraph[] = [];
+
+    if (vm.resolvedLogoDataUrl) {
+      const img = dataUrlToImageBytes(vm.resolvedLogoDataUrl);
+      if (img) {
+        headerChildren.push(
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 140 },
+            children: [
+              new ImageRun({
+                type: img.type,
+                data: img.data,
+                transformation: { width: 88, height: 88 },
+              }),
+            ],
+          }),
+        );
+      }
     }
-  }
 
-  headerChildren.push(
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 60 },
-      children: [
-        new TextRun({
-          text: vm.universityName,
-          bold: true,
-          size: 36,
-          font: 'Times New Roman',
-          color: accentHex,
-        }),
-      ],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 80 },
-      children: [
-        new TextRun({
-          text: vm.universityLocation,
-          size: 22,
-          font: 'Times New Roman',
-          color: '374151',
-        }),
-      ],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 280 },
-      border: {
-        bottom: { color: accentHex, size: 8, style: BorderStyle.SINGLE, space: 12 },
-      },
-      children: [
-        new TextRun({
-          text: vm.unitHeader,
-          bold: true,
-          size: 26,
-          font: 'Times New Roman',
-        }),
-      ],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { before: 240, after: 180 },
-      children: [
-        new TextRun({
-          text: vm.heading,
-          bold: true,
-          size: 28,
-          font: 'Times New Roman',
-          color: accentHex,
-        }),
-      ],
-    }),
-  );
-
-  if (vm.itemLine) {
-    headerChildren.push(
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 100 },
-        children: [
-          new TextRun({ text: vm.itemLine, bold: true, size: 24, font: 'Times New Roman' }),
-        ],
-      }),
-    );
-  }
-
-  if (vm.leadLine) {
-    headerChildren.push(
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 100 },
-        children: [
-          new TextRun({ text: vm.leadLine, italics: true, size: 22, font: 'Times New Roman' }),
-        ],
-      }),
-    );
-  }
-
-  if (vm.courseCodeLine) {
     headerChildren.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 60 },
         children: [
-          new TextRun({ text: vm.courseCodeLine, bold: true, size: 24, font: 'Times New Roman' }),
+          new TextRun({
+            text: vm.universityName,
+            bold: true,
+            size: 36,
+            font: 'Times New Roman',
+            color: accentHex,
+          }),
         ],
       }),
-    );
-  }
-
-  if (vm.courseTitleLine) {
-    headerChildren.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
-        spacing: { after: 220 },
-        children: [new TextRun({ text: vm.courseTitleLine, size: 24, font: 'Times New Roman' })],
-      }),
-    );
-  }
-
-  if (vm.title) {
-    headerChildren.push(
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 120, after: vm.subtitle ? 80 : 320 },
-        children: [new TextRun({ text: vm.title, bold: true, size: 32, font: 'Times New Roman' })],
-      }),
-    );
-  }
-
-  if (vm.subtitle) {
-    headerChildren.push(
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 320 },
+        spacing: { after: 80 },
         children: [
-          new TextRun({ text: vm.subtitle, italics: true, size: 24, font: 'Times New Roman' }),
+          new TextRun({
+            text: vm.universityLocation,
+            size: 22,
+            font: 'Times New Roman',
+            color: '374151',
+          }),
         ],
       }),
-    );
-  }
-
-  const cellBorder =
-    template.boxedInfoBlocks || vm.showBorder
-      ? { style: BorderStyle.SINGLE, size: 6, color: accentHex }
-      : { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
-
-  const tableBorders = {
-    top: { style: BorderStyle.SINGLE, size: 6, color: accentHex },
-    bottom: cellBorder,
-    left: cellBorder,
-    right: cellBorder,
-  };
-
-  const submittedByParas: Paragraph[] = [
-    new Paragraph({
-      spacing: { after: 80 },
-      children: [
-        new TextRun({
-          text: vm.submittedByLabel,
-          bold: true,
-          underline: {},
-          size: 24,
-          font: 'Times New Roman',
-          color: accentHex,
-        }),
-      ],
-    }),
-  ];
-
-  if (vm.isGroup) {
-    for (const line of vm.groupLines) {
-      submittedByParas.push(
-        new Paragraph({
-          spacing: { after: 40 },
-          children: [new TextRun({ text: line, size: 21, font: 'Times New Roman' })],
-        }),
-      );
-    }
-  }
-
-  for (const row of vm.studentRows) {
-    submittedByParas.push(
       new Paragraph({
-        spacing: { after: 50 },
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 280 },
+        border: {
+          bottom: { color: accentHex, size: 8, style: BorderStyle.SINGLE, space: 12 },
+        },
         children: [
-          new TextRun({ text: `${row.label}: `, bold: true, size: 22, font: 'Times New Roman' }),
-          new TextRun({ text: row.value, size: 22, font: 'Times New Roman' }),
+          new TextRun({
+            text: vm.unitHeader,
+            bold: true,
+            size: 26,
+            font: 'Times New Roman',
+          }),
+        ],
+      }),
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 240, after: 180 },
+        children: [
+          new TextRun({
+            text: vm.heading,
+            bold: true,
+            size: 28,
+            font: 'Times New Roman',
+            color: accentHex,
+          }),
         ],
       }),
     );
-  }
 
-  const submittedToParas: Paragraph[] = [
-    new Paragraph({
-      spacing: { after: 80 },
-      children: [
-        new TextRun({
-          text: vm.submittedToLabel,
-          bold: true,
-          underline: {},
-          size: 24,
-          font: 'Times New Roman',
-          color: accentHex,
-        }),
-      ],
-    }),
-  ];
-
-  for (const teacher of vm.teachers) {
-    if (teacher.name) {
-      submittedToParas.push(
+    if (vm.itemLine) {
+      headerChildren.push(
         new Paragraph({
-          spacing: { after: 20 },
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 100 },
           children: [
-            new TextRun({ text: teacher.name, bold: true, size: 22, font: 'Times New Roman' }),
+            new TextRun({ text: vm.itemLine, bold: true, size: 24, font: 'Times New Roman' }),
           ],
         }),
       );
     }
-    if (teacher.designation) {
-      submittedToParas.push(
+
+    if (vm.leadLine) {
+      headerChildren.push(
         new Paragraph({
-          spacing: { after: 20 },
-          children: [new TextRun({ text: teacher.designation, size: 22, font: 'Times New Roman' })],
-        }),
-      );
-    }
-    if (teacher.unitName) {
-      submittedToParas.push(
-        new Paragraph({
+          alignment: AlignmentType.CENTER,
           spacing: { after: 100 },
-          children: [new TextRun({ text: teacher.unitName, size: 22, font: 'Times New Roman' })],
+          children: [
+            new TextRun({ text: vm.leadLine, italics: true, size: 22, font: 'Times New Roman' }),
+          ],
         }),
       );
     }
-  }
 
-  const leftCell = new TableCell({
-    width: { size: 50, type: WidthType.PERCENTAGE },
-    borders: tableBorders,
-    margins: { top: 140, bottom: 140, left: 160, right: 160 },
-    children: vm.isThesis ? submittedToParas : submittedByParas,
-  });
+    if (vm.courseCodeLine) {
+      headerChildren.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 60 },
+          children: [
+            new TextRun({
+              text: vm.courseCodeLine,
+              bold: true,
+              size: 24,
+              font: 'Times New Roman',
+            }),
+          ],
+        }),
+      );
+    }
 
-  const rightCell = new TableCell({
-    width: { size: 50, type: WidthType.PERCENTAGE },
-    borders: tableBorders,
-    margins: { top: 140, bottom: 140, left: 160, right: 160 },
-    children: vm.isThesis ? submittedByParas : submittedToParas,
-  });
+    if (vm.courseTitleLine) {
+      headerChildren.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 220 },
+          children: [new TextRun({ text: vm.courseTitleLine, size: 24, font: 'Times New Roman' })],
+        }),
+      );
+    }
 
-  const children: Array<Paragraph | Table> = [
-    ...headerChildren,
-    new Table({
-      width: { size: 100, type: WidthType.PERCENTAGE },
-      rows: [new TableRow({ children: [leftCell, rightCell] })],
-    }),
-  ];
+    if (vm.title) {
+      headerChildren.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 120, after: vm.subtitle ? 80 : 320 },
+          children: [
+            new TextRun({ text: vm.title, bold: true, size: 32, font: 'Times New Roman' }),
+          ],
+        }),
+      );
+    }
 
-  if (vm.showAssessmentTable) {
-    const borderSpec = { style: BorderStyle.SINGLE, size: 4, color: '475569' };
-    const mkCell = (text: string, bold = false) =>
-      new TableCell({
-        width: { size: 25, type: WidthType.PERCENTAGE },
-        borders: { top: borderSpec, bottom: borderSpec, left: borderSpec, right: borderSpec },
-        margins: { top: 60, bottom: 60, left: 80, right: 80 },
+    if (vm.subtitle) {
+      headerChildren.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 320 },
+          children: [
+            new TextRun({ text: vm.subtitle, italics: true, size: 24, font: 'Times New Roman' }),
+          ],
+        }),
+      );
+    }
+
+    const cellBorder =
+      template.boxedInfoBlocks || vm.showBorder
+        ? { style: BorderStyle.SINGLE, size: 6, color: accentHex }
+        : { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+
+    const tableBorders = {
+      top: { style: BorderStyle.SINGLE, size: 6, color: accentHex },
+      bottom: cellBorder,
+      left: cellBorder,
+      right: cellBorder,
+    };
+
+    const submittedByParas: Paragraph[] = [
+      new Paragraph({
+        spacing: { after: 80 },
         children: [
-          new Paragraph({
-            alignment: AlignmentType.CENTER,
-            children: [new TextRun({ text, bold, size: 19, font: 'Times New Roman' })],
+          new TextRun({
+            text: vm.submittedByLabel,
+            bold: true,
+            underline: {},
+            size: 24,
+            font: 'Times New Roman',
+            color: accentHex,
           }),
         ],
-      });
+      }),
+    ];
 
-    children.push(
-      new Paragraph({ spacing: { before: 220 }, children: [] }),
-      new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        rows: [
-          new TableRow({
+    if (vm.isGroup) {
+      for (const line of vm.groupLines) {
+        submittedByParas.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [new TextRun({ text: line, size: 21, font: 'Times New Roman' })],
+          }),
+        );
+      }
+    }
+
+    for (const row of vm.studentRows) {
+      submittedByParas.push(
+        new Paragraph({
+          spacing: { after: 50 },
+          children: [
+            new TextRun({ text: `${row.label}: `, bold: true, size: 22, font: 'Times New Roman' }),
+            new TextRun({ text: row.value, size: 22, font: 'Times New Roman' }),
+          ],
+        }),
+      );
+    }
+
+    const submittedToParas: Paragraph[] = [
+      new Paragraph({
+        spacing: { after: 80 },
+        children: [
+          new TextRun({
+            text: vm.submittedToLabel,
+            bold: true,
+            underline: {},
+            size: 24,
+            font: 'Times New Roman',
+            color: accentHex,
+          }),
+        ],
+      }),
+    ];
+
+    for (const teacher of vm.teachers) {
+      if (teacher.name) {
+        submittedToParas.push(
+          new Paragraph({
+            spacing: { after: 20 },
             children: [
-              mkCell('Criteria / CO', true),
-              mkCell('PO Mapping', true),
-              mkCell('Max Marks', true),
-              mkCell('Obtained', true),
+              new TextRun({ text: teacher.name, bold: true, size: 22, font: 'Times New Roman' }),
             ],
           }),
-          ...['CO1', 'CO2', 'CO3', 'CO4'].map(
-            (co, idx) =>
-              new TableRow({
-                children: [mkCell(co), mkCell(`PO${idx + 1}`), mkCell(' '), mkCell(' ')],
-              }),
-          ),
-        ],
-      }),
-    );
-  }
+        );
+      }
+      if (teacher.designation) {
+        submittedToParas.push(
+          new Paragraph({
+            spacing: { after: 20 },
+            children: [
+              new TextRun({ text: teacher.designation, size: 22, font: 'Times New Roman' }),
+            ],
+          }),
+        );
+      }
+      if (teacher.unitName) {
+        submittedToParas.push(
+          new Paragraph({
+            spacing: { after: 100 },
+            children: [new TextRun({ text: teacher.unitName, size: 22, font: 'Times New Roman' })],
+          }),
+        );
+      }
+    }
 
-  const dateParas: Paragraph[] = [];
-  if (vm.dateOfExperimentLine) {
-    dateParas.push(
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 280, after: 40 },
-        children: [
-          new TextRun({
-            text: vm.dateOfExperimentLine,
-            bold: true,
-            size: 24,
-            font: 'Times New Roman',
-          }),
-        ],
+    const leftCell = new TableCell({
+      width: { size: 50, type: WidthType.PERCENTAGE },
+      borders: tableBorders,
+      margins: { top: 140, bottom: 140, left: 160, right: 160 },
+      children: vm.isThesis ? submittedToParas : submittedByParas,
+    });
+
+    const rightCell = new TableCell({
+      width: { size: 50, type: WidthType.PERCENTAGE },
+      borders: tableBorders,
+      margins: { top: 140, bottom: 140, left: 160, right: 160 },
+      children: vm.isThesis ? submittedByParas : submittedToParas,
+    });
+
+    const children: Array<Paragraph | Table> = [
+      ...headerChildren,
+      new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [new TableRow({ children: [leftCell, rightCell] })],
       }),
-    );
-  }
-  if (vm.dateOfSubmissionLine) {
-    dateParas.push(
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: vm.dateOfExperimentLine ? 40 : 280 },
-        children: [
-          new TextRun({
-            text: vm.dateOfSubmissionLine,
-            bold: true,
-            size: 24,
-            font: 'Times New Roman',
-          }),
-        ],
-      }),
-    );
+    ];
+
+    if (vm.showAssessmentTable) {
+      const borderSpec = { style: BorderStyle.SINGLE, size: 4, color: '475569' };
+      const mkCell = (text: string, bold = false) =>
+        new TableCell({
+          width: { size: 25, type: WidthType.PERCENTAGE },
+          borders: { top: borderSpec, bottom: borderSpec, left: borderSpec, right: borderSpec },
+          margins: { top: 60, bottom: 60, left: 80, right: 80 },
+          children: [
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              children: [new TextRun({ text, bold, size: 19, font: 'Times New Roman' })],
+            }),
+          ],
+        });
+
+      children.push(
+        new Paragraph({ spacing: { before: 220 }, children: [] }),
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({
+              children: [
+                mkCell('Criteria / CO', true),
+                mkCell('PO Mapping', true),
+                mkCell('Max Marks', true),
+                mkCell('Obtained', true),
+              ],
+            }),
+            ...['CO1', 'CO2', 'CO3', 'CO4'].map(
+              (co, idx) =>
+                new TableRow({
+                  children: [mkCell(co), mkCell(`PO${idx + 1}`), mkCell(' '), mkCell(' ')],
+                }),
+            ),
+          ],
+        }),
+      );
+    }
+
+    const dateParas: Paragraph[] = [];
+    if (vm.dateOfExperimentLine) {
+      dateParas.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 280, after: 40 },
+          children: [
+            new TextRun({
+              text: vm.dateOfExperimentLine,
+              bold: true,
+              size: 24,
+              font: 'Times New Roman',
+            }),
+          ],
+        }),
+      );
+    }
+    if (vm.dateOfSubmissionLine) {
+      dateParas.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { before: vm.dateOfExperimentLine ? 40 : 280 },
+          children: [
+            new TextRun({
+              text: vm.dateOfSubmissionLine,
+              bold: true,
+              size: 24,
+              font: 'Times New Roman',
+            }),
+          ],
+        }),
+      );
+    }
+
+    bodyChildren = [...children, ...dateParas];
   }
 
   const pageBorders = vm.showBorder
@@ -412,14 +754,14 @@ export async function exportCoverToDocx(
             },
             margin: {
               top: 1134, // 20mm
-              bottom: 1134,
+              bottom: 1000,
               left: 1417, // 25mm binding margin
               right: 1134,
             },
             borders: pageBorders,
           },
         },
-        children: [...children, ...dateParas],
+        children: bodyChildren,
       },
     ],
   });
