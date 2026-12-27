@@ -1,10 +1,1168 @@
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Download,
+  Eye,
+  FileText,
+  GraduationCap,
+  Link2,
+  Printer,
+  Share2,
+  Trash2,
+  Upload,
+  User,
+  Users,
+  X,
+} from 'lucide-react';
+import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createDefaultCoverDocument, formatUnitHeader, JU_UNITS } from './core/defaults';
+import {
+  COVER_TYPES,
+  type CoverDocument,
+  type CoverType,
+  type LogoMode,
+  sanitizeText,
+  type TemplateId,
+  type UnitId,
+} from './core/schema';
+import { applySharePayload, decodeShareLink, encodeShareLink } from './core/share-link';
+import { validateCoverDocument } from './core/validation';
+import {
+  deleteProfile,
+  exportWorkspaceJson,
+  importWorkspaceJson,
+  loadWorkspace,
+  recordCourseHistory,
+  recordRecentCover,
+  saveWorkspace,
+  upsertProfile,
+} from './storage/db';
+import { createEmptyWorkspace, type LocalWorkspaceV1 } from './storage/migrations';
+import { TEMPLATE_DEFINITIONS } from './templates/registry';
+import { CoverPreview } from './ui/CoverPreview';
+import { TeacherPicker } from './ui/TeacherPicker';
+import {
+  isInAppBrowser,
+  readImageFileAsDataUrl,
+  triggerBlobDownload,
+  tryShareFile,
+} from './ui/utils';
+
+type EditorTab = 'student' | 'course' | 'teacher' | 'options';
+
+const COVER_TYPE_LABELS: Record<CoverType, string> = {
+  assignment: 'Assignment',
+  'lab-report': 'Lab Report',
+  report: 'Report',
+  'thesis-project': 'Thesis / Project',
+};
+
 export function App() {
+  const [doc, setDoc] = useState<CoverDocument>(() => createDefaultCoverDocument('cse'));
+  const [workspace, setWorkspace] = useState<LocalWorkspaceV1>(() => createEmptyWorkspace());
+  const [activeTab, setActiveTab] = useState<EditorTab>('student');
+  const [showMobilePreview, setShowMobilePreview] = useState(false);
+  const [inAppBannerOpen, setInAppBannerOpen] = useState(() => isInAppBrowser());
+  const [toast, setToast] = useState<{ kind: 'ok' | 'warn' | 'err'; text: string } | null>(null);
+  const [busyExport, setBusyExport] = useState<'pdf' | 'docx' | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const [profileLabel, setProfileLabel] = useState('My JU Profile');
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  const backupInputRef = useRef<HTMLInputElement>(null);
+
+  const showToast = useCallback((kind: 'ok' | 'warn' | 'err', text: string) => {
+    setToast({ kind, text });
+    window.setTimeout(() => setToast((curr) => (curr?.text === text ? null : curr)), 4500);
+  }, []);
+
+  // Load IndexedDB workspace + hydrate non-PII CR share link (#d=v1...)
+  useEffect(() => {
+    let active = true;
+    loadWorkspace().then((loaded) => {
+      if (!active) return;
+      setWorkspace(loaded);
+
+      let nextDoc = createDefaultCoverDocument('cse');
+      const activeProfile =
+        loaded.profiles.find((p) => p.id === loaded.activeProfileId) ?? loaded.profiles[0];
+      if (activeProfile) {
+        nextDoc = {
+          ...nextDoc,
+          unitId: activeProfile.unitId,
+          studentName: activeProfile.studentName,
+          classRoll: activeProfile.classRoll,
+          registrationNo: activeProfile.registrationNo,
+          session: activeProfile.session,
+          yearSemester: activeProfile.yearSemester,
+          teachers: [
+            { name: '', designation: '', unitName: formatUnitHeader(activeProfile.unitId) },
+          ],
+        };
+      }
+      if (loaded.customLogoDataUrl) {
+        nextDoc.options.logoMode = 'upload';
+      }
+
+      const decoded = decodeShareLink(window.location.hash);
+      if (decoded.status === 'ok') {
+        nextDoc = applySharePayload(nextDoc, decoded.payload);
+        showToast(
+          'ok',
+          `Loaded shared cover${decoded.payload.courseCode ? ` for ${decoded.payload.courseCode}` : ''} — your student profile was kept.`,
+        );
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else if (decoded.status === 'error') {
+        showToast('err', decoded.message);
+      }
+
+      setDoc(nextDoc);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [showToast]);
+
+  const persistWorkspace = async (next: LocalWorkspaceV1) => {
+    setWorkspace(next);
+    try {
+      await saveWorkspace(next);
+    } catch {
+      showToast('warn', 'Could not save to local browser storage.');
+    }
+  };
+
+  const validation = useMemo(() => validateCoverDocument(doc), [doc]);
+  const errorFor = (field: string) =>
+    showErrors ? validation.errors.find((e) => e.field === field)?.message : undefined;
+
+  const updateDoc = <K extends keyof CoverDocument>(key: K, value: CoverDocument[K]) => {
+    setDoc((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleUnitChange = (unitId: UnitId) => {
+    const header = formatUnitHeader(unitId);
+    setDoc((prev) => ({
+      ...prev,
+      unitId,
+      teachers: prev.teachers.map((t, idx) =>
+        idx === 0 ? { name: '', designation: '', unitName: header } : t,
+      ),
+    }));
+  };
+
+  const handleSaveProfile = async () => {
+    const id = workspace.activeProfileId ?? `profile-${Date.now()}`;
+    const next = upsertProfile(workspace, {
+      id,
+      label: profileLabel.trim() || 'My JU Profile',
+      unitId: doc.unitId,
+      studentName: doc.studentName,
+      classRoll: doc.classRoll,
+      registrationNo: doc.registrationNo,
+      session: doc.session,
+      yearSemester: doc.yearSemester,
+    });
+    await persistWorkspace(next);
+    showToast('ok', 'Student profile saved locally in this browser.');
+  };
+
+  const handleLoadProfile = (profileId: string) => {
+    const profile = workspace.profiles.find((p) => p.id === profileId);
+    if (!profile) return;
+    setDoc((prev) => ({
+      ...prev,
+      unitId: profile.unitId,
+      studentName: profile.studentName,
+      classRoll: profile.classRoll,
+      registrationNo: profile.registrationNo,
+      session: profile.session,
+      yearSemester: profile.yearSemester,
+    }));
+    persistWorkspace({ ...workspace, activeProfileId: profile.id });
+    showToast('ok', `Loaded profile "${profile.label}".`);
+  };
+
+  const handleDeleteProfile = async (profileId: string) => {
+    const next = deleteProfile(workspace, profileId);
+    await persistWorkspace(next);
+    showToast('ok', 'Profile removed from local storage.');
+  };
+
+  const recordExportHistory = async () => {
+    let next = recordCourseHistory(workspace, {
+      unitId: doc.unitId,
+      courseCode: doc.courseCode,
+      courseTitle: doc.courseTitle,
+    });
+    next = recordRecentCover(next, doc);
+    await persistWorkspace(next);
+  };
+
+  const handleExportPdf = async (shareInstead = false) => {
+    if (!validation.isValid) {
+      setShowErrors(true);
+      showToast('err', 'Please fill the highlighted required fields before exporting.');
+      return;
+    }
+    setBusyExport('pdf');
+    try {
+      const { exportCoverToPdf } = await import('./exporters/pdf-exporter');
+      const res = await exportCoverToPdf(doc, {
+        siteLogoDataUrl: null,
+        customLogoDataUrl: workspace.customLogoDataUrl,
+      });
+      await recordExportHistory();
+
+      if (shareInstead && (await tryShareFile(res.blob, res.filename, doc.title || 'JU Cover'))) {
+        showToast('ok', `Shared ${res.filename} (${res.tier.id}, 1 page).`);
+        return;
+      }
+
+      triggerBlobDownload(res.blob, res.filename);
+      if (res.overflowed) {
+        showToast(
+          'warn',
+          `Exported ${res.filename}, though extreme text length overflowed ${res.pageCount} pages. Shorten title or group list.`,
+        );
+      } else {
+        showToast('ok', `Downloaded ${res.filename} (A4, 1 page, fit tier ${res.tier.id}).`);
+      }
+    } catch {
+      showToast('err', 'PDF generation failed. You can also try the Print / Save as PDF button.');
+    } finally {
+      setBusyExport(null);
+    }
+  };
+
+  const handleExportDocx = async () => {
+    if (!validation.isValid) {
+      setShowErrors(true);
+      showToast('err', 'Please fill the highlighted required fields before exporting.');
+      return;
+    }
+    setBusyExport('docx');
+    try {
+      const { exportCoverToDocx } = await import('./exporters/docx-exporter');
+      const res = await exportCoverToDocx(doc, {
+        siteLogoDataUrl: null,
+        customLogoDataUrl: workspace.customLogoDataUrl,
+      });
+      await recordExportHistory();
+      triggerBlobDownload(res.blob, res.filename);
+      showToast('ok', `Downloaded editable ${res.filename}.`);
+    } catch {
+      showToast('err', 'DOCX generation failed. Please try again.');
+    } finally {
+      setBusyExport(null);
+    }
+  };
+
+  const handleCopyShareLink = async () => {
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const result = encodeShareLink(doc, baseUrl);
+    if (!result.ok) {
+      showToast('err', result.reason);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(result.url);
+      showToast('ok', 'Class link copied (contains zero student PII).');
+    } catch {
+      showToast('warn', 'Clipboard blocked. Share link length is valid and ready.');
+    }
+  };
+
+  const handleLogoUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await readImageFileAsDataUrl(file);
+      const next = { ...workspace, customLogoDataUrl: dataUrl };
+      await persistWorkspace(next);
+      setDoc((prev) => ({ ...prev, options: { ...prev.options, logoMode: 'upload' } }));
+      showToast('ok', 'Custom logo saved locally in this browser (never uploaded).');
+    } catch (err) {
+      showToast('err', err instanceof Error ? err.message : 'Logo upload failed.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const handleExportBackup = () => {
+    const json = exportWorkspaceJson(workspace);
+    const blob = new Blob([json], { type: 'application/json' });
+    triggerBlobDownload(blob, 'ju-cover-backup.json');
+    showToast('ok', 'Local backup downloaded.');
+  };
+
+  const handleImportBackup = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const imported = importWorkspaceJson(text);
+      await persistWorkspace(imported);
+      showToast('ok', 'Backup restored successfully.');
+    } catch {
+      showToast('err', 'Invalid backup file. Existing local data was left unchanged.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const tabs: Array<{ id: EditorTab; label: string; icon: typeof User }> = [
+    { id: 'student', label: 'Student', icon: User },
+    { id: 'course', label: 'Course', icon: BookOpen },
+    { id: 'teacher', label: 'Teacher', icon: GraduationCap },
+    { id: 'options', label: 'Template', icon: FileText },
+  ];
+
+  const unitCourseHistory = workspace.courseHistory.filter((c) => c.unitId === doc.unitId);
+
   return (
-    <main className="mx-auto max-w-2xl p-8 text-center">
-      <h1 className="text-2xl font-bold text-slate-900">JU Cover Page Generator</h1>
-      <p className="mt-2 text-sm text-slate-600">
-        Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar University.
-      </p>
-    </main>
+    <div className="min-h-screen bg-slate-50 pb-24 lg:pb-8">
+      <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-900 text-sm font-bold text-white">
+              JU
+            </div>
+            <div>
+              <h1 className="text-base font-bold leading-tight text-slate-900 sm:text-lg">
+                JU Cover Page Generator
+              </h1>
+              <p className="text-[11px] text-slate-500">
+                Offline-ready · Zero tracking · A4 PDF &amp; DOCX
+              </p>
+            </div>
+          </div>
+
+          <div className="hidden items-center gap-2 lg:flex">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              Copy Class Link
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              Print
+            </button>
+            <button
+              type="button"
+              disabled={busyExport !== null}
+              onClick={handleExportDocx}
+              className="inline-flex items-center gap-1.5 rounded-md border border-teal-800 bg-white px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-50 disabled:opacity-50"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              {busyExport === 'docx' ? 'Building…' : 'Download DOCX'}
+            </button>
+            <button
+              type="button"
+              disabled={busyExport !== null}
+              onClick={() => handleExportPdf(false)}
+              className="inline-flex items-center gap-1.5 rounded-md bg-teal-900 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {busyExport === 'pdf' ? 'Generating…' : 'Download PDF'}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {inAppBannerOpen ? (
+        <div className="no-print mx-auto mt-3 max-w-7xl px-4">
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+            <div className="flex gap-2">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              <p>
+                You appear to be inside an in-app browser (Messenger/Facebook/Instagram). If PDF or
+                DOCX downloads fail, tap the menu (⋮) and choose{' '}
+                <strong>Open in Chrome / Safari</strong>.
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Dismiss in-app browser banner"
+              onClick={() => setInAppBannerOpen(false)}
+              className="rounded p-1 hover:bg-amber-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {toast ? (
+        <div className="no-print fixed right-4 bottom-20 z-40 max-w-sm lg:bottom-6" role="status">
+          <div
+            className={`flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium shadow-lg ${
+              toast.kind === 'ok'
+                ? 'border-teal-200 bg-teal-50 text-teal-950'
+                : toast.kind === 'warn'
+                  ? 'border-amber-300 bg-amber-50 text-amber-950'
+                  : 'border-rose-300 bg-rose-50 text-rose-950'
+            }`}
+          >
+            {toast.kind === 'ok' ? (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+            ) : (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            )}
+            <span>{toast.text}</span>
+          </div>
+        </div>
+      ) : null}
+
+      <main className="mx-auto mt-4 grid max-w-7xl grid-cols-1 gap-6 px-4 lg:grid-cols-12">
+        {/* Left: 4-section Editor */}
+        <div className="no-print space-y-4 lg:col-span-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">
+                Department / Institute
+                <select
+                  value={doc.unitId}
+                  onChange={(e) => handleUnitChange(e.target.value as UnitId)}
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                >
+                  {JU_UNITS.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.officialName}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <fieldset className="sm:col-span-2">
+                <legend className="text-xs font-semibold text-slate-700">Cover Page Type</legend>
+                <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  {COVER_TYPES.map((ct) => (
+                    <button
+                      key={ct}
+                      type="button"
+                      onClick={() => updateDoc('coverType', ct)}
+                      className={`rounded-md border px-2 py-1.5 text-xs font-medium transition ${
+                        doc.coverType === ct
+                          ? 'border-teal-900 bg-teal-900 text-white'
+                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {COVER_TYPE_LABELS[ct]}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+            <nav
+              aria-label="Editor sections"
+              className="grid grid-cols-4 border-b border-slate-200"
+            >
+              {tabs.map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  className={`flex flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-semibold transition sm:flex-row sm:justify-center sm:gap-1.5 sm:text-xs ${
+                    activeTab === id
+                      ? 'border-b-2 border-teal-900 bg-teal-50/40 text-teal-900'
+                      : 'text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {label}
+                </button>
+              ))}
+            </nav>
+
+            <div className="space-y-4 p-4">
+              {activeTab === 'student' ? (
+                <>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => updateDoc('submissionMode', 'individual')}
+                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold ${
+                        doc.submissionMode === 'individual'
+                          ? 'border-teal-900 bg-teal-900 text-white'
+                          : 'border-slate-300 bg-white text-slate-700'
+                      }`}
+                    >
+                      <User className="h-3.5 w-3.5" />
+                      Individual
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => updateDoc('submissionMode', 'group')}
+                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold ${
+                        doc.submissionMode === 'group'
+                          ? 'border-teal-900 bg-teal-900 text-white'
+                          : 'border-slate-300 bg-white text-slate-700'
+                      }`}
+                    >
+                      <Users className="h-3.5 w-3.5" />
+                      Group
+                    </button>
+                  </div>
+
+                  {doc.submissionMode === 'individual' ? (
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <label className="block text-xs font-medium text-slate-700 sm:col-span-2">
+                        Name *
+                        <input
+                          type="text"
+                          maxLength={100}
+                          value={doc.studentName}
+                          onChange={(e) => updateDoc('studentName', sanitizeText(e.target.value))}
+                          placeholder="Full name"
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                        {errorFor('studentName') ? (
+                          <span className="mt-1 block text-xs text-rose-700">
+                            {errorFor('studentName')}
+                          </span>
+                        ) : null}
+                      </label>
+                      <label className="block text-xs font-medium text-slate-700">
+                        Roll *
+                        <input
+                          type="text"
+                          maxLength={30}
+                          value={doc.classRoll}
+                          onChange={(e) => updateDoc('classRoll', sanitizeText(e.target.value))}
+                          placeholder="e.g. 2021-101"
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                        {errorFor('classRoll') ? (
+                          <span className="mt-1 block text-xs text-rose-700">
+                            {errorFor('classRoll')}
+                          </span>
+                        ) : null}
+                      </label>
+                      <label className="block text-xs font-medium text-slate-700">
+                        Registration No.
+                        <input
+                          type="text"
+                          maxLength={30}
+                          value={doc.registrationNo}
+                          onChange={(e) =>
+                            updateDoc('registrationNo', sanitizeText(e.target.value))
+                          }
+                          placeholder="Optional"
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                      </label>
+                      <label className="block text-xs font-medium text-slate-700">
+                        Session
+                        <input
+                          type="text"
+                          maxLength={20}
+                          value={doc.session}
+                          onChange={(e) => updateDoc('session', sanitizeText(e.target.value))}
+                          placeholder="e.g. 2021-22"
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                      </label>
+                      <label className="block text-xs font-medium text-slate-700">
+                        Year / Semester
+                        <input
+                          type="text"
+                          maxLength={40}
+                          value={doc.yearSemester}
+                          onChange={(e) => updateDoc('yearSemester', sanitizeText(e.target.value))}
+                          placeholder="e.g. 3rd Year, 1st Sem"
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                      </label>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <label className="block text-xs font-medium text-slate-700">
+                        Group Members * (one per line)
+                        <textarea
+                          rows={5}
+                          maxLength={1000}
+                          value={doc.groupText}
+                          onChange={(e) =>
+                            updateDoc('groupText', sanitizeText(e.target.value, true))
+                          }
+                          placeholder={'1. Student Name (Roll 101)\n2. Student Name (Roll 102)'}
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                        {errorFor('groupText') ? (
+                          <span className="mt-1 block text-xs text-rose-700">
+                            {errorFor('groupText')}
+                          </span>
+                        ) : null}
+                      </label>
+                      <label className="block text-xs font-medium text-slate-700">
+                        Year / Semester (optional)
+                        <input
+                          type="text"
+                          maxLength={40}
+                          value={doc.yearSemester}
+                          onChange={(e) => updateDoc('yearSemester', sanitizeText(e.target.value))}
+                          placeholder="e.g. 3rd Year, 1st Sem"
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        />
+                      </label>
+                    </div>
+                  )}
+
+                  <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                    <p className="text-xs font-semibold text-slate-700">
+                      Local Profile (stored only on this device)
+                    </p>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        maxLength={60}
+                        value={profileLabel}
+                        onChange={(e) => setProfileLabel(e.target.value)}
+                        placeholder="Profile label"
+                        className="flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSaveProfile}
+                        className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                      >
+                        Save
+                      </button>
+                    </div>
+                    {workspace.profiles.length > 0 ? (
+                      <div className="space-y-1">
+                        {workspace.profiles.map((p) => (
+                          <div
+                            key={p.id}
+                            className="flex items-center justify-between rounded bg-white px-2 py-1 text-xs ring-1 ring-slate-200"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => handleLoadProfile(p.id)}
+                              className="text-left font-medium text-teal-900 hover:underline"
+                            >
+                              {p.label} — {p.studentName || p.classRoll || p.unitId.toUpperCase()}
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`Delete profile ${p.label}`}
+                              onClick={() => handleDeleteProfile(p.id)}
+                              className="text-slate-400 hover:text-rose-700"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </>
+              ) : null}
+
+              {activeTab === 'course' ? (
+                <div className="space-y-3">
+                  {unitCourseHistory.length > 0 ? (
+                    <label className="block text-xs font-medium text-slate-700">
+                      Reuse Recent Course (saved locally)
+                      <select
+                        defaultValue=""
+                        onChange={(e) => {
+                          const found = unitCourseHistory.find(
+                            (c) => c.courseCode === e.target.value,
+                          );
+                          if (found) {
+                            setDoc((prev) => ({
+                              ...prev,
+                              courseCode: found.courseCode,
+                              courseTitle: found.courseTitle,
+                            }));
+                          }
+                        }}
+                        className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+                      >
+                        <option value="">-- Pick a recent course --</option>
+                        {unitCourseHistory.map((c) => (
+                          <option key={`${c.unitId}-${c.courseCode}`} value={c.courseCode}>
+                            {c.courseCode} — {c.courseTitle}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <label className="block text-xs font-medium text-slate-700">
+                      {doc.options.courseLabelMode} {doc.coverType !== 'thesis-project' ? '*' : ''}
+                      <input
+                        type="text"
+                        maxLength={30}
+                        value={doc.courseCode}
+                        onChange={(e) => updateDoc('courseCode', sanitizeText(e.target.value))}
+                        placeholder="e.g. CSE 3102"
+                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                      />
+                      {errorFor('courseCode') ? (
+                        <span className="mt-1 block text-xs text-rose-700">
+                          {errorFor('courseCode')}
+                        </span>
+                      ) : null}
+                    </label>
+                    <label className="block text-xs font-medium text-slate-700 sm:col-span-2">
+                      Course Title {doc.coverType !== 'thesis-project' ? '*' : ''}
+                      <input
+                        type="text"
+                        maxLength={150}
+                        value={doc.courseTitle}
+                        onChange={(e) => updateDoc('courseTitle', sanitizeText(e.target.value))}
+                        placeholder="Type course title"
+                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                      />
+                      {errorFor('courseTitle') ? (
+                        <span className="mt-1 block text-xs text-rose-700">
+                          {errorFor('courseTitle')}
+                        </span>
+                      ) : null}
+                    </label>
+                  </div>
+
+                  {doc.coverType !== 'thesis-project' ? (
+                    <label className="block text-xs font-medium text-slate-700">
+                      {doc.coverType === 'lab-report'
+                        ? 'Experiment No.'
+                        : doc.coverType === 'report'
+                          ? 'Report No.'
+                          : 'Assignment No.'}
+                      <input
+                        type="text"
+                        maxLength={20}
+                        value={doc.itemNumber}
+                        onChange={(e) => updateDoc('itemNumber', sanitizeText(e.target.value))}
+                        placeholder="e.g. 01"
+                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                      />
+                    </label>
+                  ) : null}
+
+                  <label className="block text-xs font-medium text-slate-700">
+                    Title *
+                    <textarea
+                      rows={3}
+                      maxLength={300}
+                      value={doc.title}
+                      onChange={(e) => updateDoc('title', sanitizeText(e.target.value, true))}
+                      placeholder="Enter assignment, experiment, or thesis title"
+                      className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                    />
+                    {errorFor('title') ? (
+                      <span className="mt-1 block text-xs text-rose-700">{errorFor('title')}</span>
+                    ) : null}
+                  </label>
+
+                  {doc.coverType === 'report' || doc.coverType === 'thesis-project' ? (
+                    <label className="block text-xs font-medium text-slate-700">
+                      Subtitle (optional)
+                      <input
+                        type="text"
+                        maxLength={200}
+                        value={doc.subtitle}
+                        onChange={(e) => updateDoc('subtitle', sanitizeText(e.target.value))}
+                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                      />
+                    </label>
+                  ) : null}
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {doc.coverType === 'lab-report' ? (
+                      <label className="block text-xs font-medium text-slate-700">
+                        Date of Experiment
+                        <input
+                          type="date"
+                          value={doc.dateOfExperiment}
+                          onChange={(e) => updateDoc('dateOfExperiment', e.target.value)}
+                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                        />
+                      </label>
+                    ) : null}
+                    <label className="block text-xs font-medium text-slate-700">
+                      Date of Submission
+                      <input
+                        type="date"
+                        value={doc.dateOfSubmission}
+                        onChange={(e) => updateDoc('dateOfSubmission', e.target.value)}
+                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : null}
+
+              {activeTab === 'teacher' ? (
+                <div className="space-y-3">
+                  <TeacherPicker
+                    label={
+                      doc.coverType === 'thesis-project' ? 'Supervisor *' : 'Primary Teacher *'
+                    }
+                    unitId={doc.unitId}
+                    lockUnit
+                    value={
+                      doc.teachers[0] ?? {
+                        name: '',
+                        designation: '',
+                        unitName: formatUnitHeader(doc.unitId),
+                      }
+                    }
+                    onChange={(next) => {
+                      setDoc((prev) => ({
+                        ...prev,
+                        teachers: prev.teachers[1] ? [next, prev.teachers[1]] : [next],
+                      }));
+                    }}
+                    error={errorFor('teachers.0.name')}
+                  />
+
+                  {doc.teachers[1] ? (
+                    <TeacherPicker
+                      label="Second Teacher (optional)"
+                      unitId={doc.unitId}
+                      value={doc.teachers[1]}
+                      onChange={(next) => {
+                        setDoc((prev) => ({
+                          ...prev,
+                          teachers: [
+                            prev.teachers[0] ?? {
+                              name: '',
+                              designation: '',
+                              unitName: formatUnitHeader(prev.unitId),
+                            },
+                            next,
+                          ],
+                        }));
+                      }}
+                      onRemove={() =>
+                        setDoc((prev) => ({
+                          ...prev,
+                          teachers: prev.teachers.slice(0, 1),
+                        }))
+                      }
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDoc((prev) => ({
+                          ...prev,
+                          teachers: [
+                            prev.teachers[0] ?? {
+                              name: '',
+                              designation: '',
+                              unitName: formatUnitHeader(prev.unitId),
+                            },
+                            { name: '', designation: '', unitName: formatUnitHeader(prev.unitId) },
+                          ],
+                        }))
+                      }
+                      className="w-full rounded-md border border-dashed border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-900"
+                    >
+                      + Add Second Teacher / Co-Supervisor
+                    </button>
+                  )}
+                </div>
+              ) : null}
+
+              {activeTab === 'options' ? (
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <span className="block text-xs font-semibold text-slate-700">Template</span>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {TEMPLATE_DEFINITIONS.map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => updateDoc('templateId', t.id as TemplateId)}
+                          className={`rounded-lg border p-3 text-left transition ${
+                            doc.templateId === t.id
+                              ? 'border-teal-900 bg-teal-50/60 ring-1 ring-teal-900'
+                              : 'border-slate-200 bg-white hover:bg-slate-50'
+                          }`}
+                        >
+                          <p className="text-xs font-bold text-slate-900">{t.name}</p>
+                          <p className="mt-0.5 text-[11px] text-slate-600">{t.description}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <span className="block text-xs font-semibold text-slate-700">
+                      University Logo Option
+                    </span>
+                    <div className="grid grid-cols-3 gap-2">
+                      {(
+                        [
+                          { id: 'site', label: 'Site Emblem' },
+                          { id: 'upload', label: 'Upload Logo' },
+                          { id: 'none', label: 'No Logo' },
+                        ] as Array<{ id: LogoMode; label: string }>
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            if (opt.id === 'upload' && !workspace.customLogoDataUrl) {
+                              logoInputRef.current?.click();
+                              return;
+                            }
+                            setDoc((prev) => ({
+                              ...prev,
+                              options: { ...prev.options, logoMode: opt.id },
+                            }));
+                          }}
+                          className={`rounded-md border px-2 py-2 text-xs font-semibold ${
+                            doc.options.logoMode === opt.id
+                              ? 'border-teal-900 bg-teal-900 text-white'
+                              : 'border-slate-300 bg-white text-slate-700'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      ref={logoInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                      <button
+                        type="button"
+                        onClick={() => logoInputRef.current?.click()}
+                        className="inline-flex items-center gap-1 font-medium text-teal-800 underline"
+                      >
+                        <Upload className="h-3 w-3" />
+                        {workspace.customLogoDataUrl ? 'Replace uploaded logo' : 'Choose logo file'}
+                      </button>
+                      <span>PNG/JPG/WebP, stored locally only.</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 text-xs text-slate-700">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={doc.options.showBorder}
+                        onChange={(e) =>
+                          setDoc((prev) => ({
+                            ...prev,
+                            options: { ...prev.options, showBorder: e.target.checked },
+                          }))
+                        }
+                      />
+                      Show page border frame
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={doc.options.showWatermark}
+                        onChange={(e) =>
+                          setDoc((prev) => ({
+                            ...prev,
+                            options: { ...prev.options, showWatermark: e.target.checked },
+                          }))
+                        }
+                      />
+                      Show faint watermark (when logo image is loaded)
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={doc.options.showAssessmentTable}
+                        onChange={(e) =>
+                          setDoc((prev) => ({
+                            ...prev,
+                            options: { ...prev.options, showAssessmentTable: e.target.checked },
+                          }))
+                        }
+                      />
+                      Include CO/PO &amp; marks assessment table
+                    </label>
+                    <label className="block pt-1 font-medium">
+                      Course label style
+                      <select
+                        value={doc.options.courseLabelMode}
+                        onChange={(e) =>
+                          setDoc((prev) => ({
+                            ...prev,
+                            options: {
+                              ...prev.options,
+                              courseLabelMode: e.target.value as 'Course Code' | 'Course No.',
+                            },
+                          }))
+                        }
+                        className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      >
+                        <option value="Course Code">Course Code</option>
+                        <option value="Course No.">Course No.</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3">
+                    <button
+                      type="button"
+                      onClick={handleExportBackup}
+                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      Export Backup JSON
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => backupInputRef.current?.click()}
+                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      Import Backup JSON
+                    </button>
+                    <input
+                      ref={backupInputRef}
+                      type="file"
+                      accept="application/json"
+                      onChange={handleImportBackup}
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          {validation.warnings.length > 0 ? (
+            <div className="space-y-1 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+              {validation.warnings.map((w) => (
+                <p key={`${w.field}-${w.message}`} className="flex items-start gap-1.5">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
+                  <span>{w.message}</span>
+                </p>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Right: Live A4 Preview */}
+        <div className="hidden lg:col-span-7 lg:block">
+          <div className="sticky top-20">
+            <CoverPreview
+              doc={doc}
+              siteLogoDataUrl={null}
+              customLogoDataUrl={workspace.customLogoDataUrl}
+            />
+          </div>
+        </div>
+      </main>
+
+      {/* Mobile full-screen preview modal */}
+      {showMobilePreview ? (
+        <div className="fixed inset-0 z-30 flex flex-col bg-slate-900/75 p-3 lg:hidden">
+          <div className="mb-2 flex items-center justify-between text-white">
+            <span className="text-sm font-semibold">Live A4 Preview</span>
+            <button
+              type="button"
+              aria-label="Close preview"
+              onClick={() => setShowMobilePreview(false)}
+              className="rounded-full bg-white/15 p-1.5 hover:bg-white/25"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-auto rounded-lg bg-slate-100 p-3">
+            <CoverPreview
+              doc={doc}
+              siteLogoDataUrl={null}
+              customLogoDataUrl={workspace.customLogoDataUrl}
+            />
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center justify-center gap-1 rounded-md bg-white px-2 py-2.5 text-xs font-semibold text-slate-900"
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              Class Link
+            </button>
+            <button
+              type="button"
+              disabled={busyExport !== null}
+              onClick={() => handleExportPdf(true)}
+              className="inline-flex items-center justify-center gap-1 rounded-md bg-teal-700 px-2 py-2.5 text-xs font-semibold text-white"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              Share PDF
+            </button>
+            <button
+              type="button"
+              disabled={busyExport !== null}
+              onClick={handleExportDocx}
+              className="inline-flex items-center justify-center gap-1 rounded-md bg-teal-900 px-2 py-2.5 text-xs font-semibold text-white"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              DOCX
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Mobile sticky bottom action bar */}
+      <div className="no-print fixed right-0 bottom-0 left-0 z-20 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:hidden">
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => setShowMobilePreview(true)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 py-2.5 text-xs font-semibold text-slate-800"
+          >
+            <Eye className="h-4 w-4" />
+            Preview A4
+          </button>
+          <button
+            type="button"
+            disabled={busyExport !== null}
+            onClick={handleExportDocx}
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-teal-800 bg-white px-2 py-2.5 text-xs font-semibold text-teal-900"
+          >
+            <FileText className="h-4 w-4" />
+            DOCX
+          </button>
+          <button
+            type="button"
+            disabled={busyExport !== null}
+            onClick={() => handleExportPdf(false)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-teal-900 px-2 py-2.5 text-xs font-semibold text-white"
+          >
+            <Download className="h-4 w-4" />
+            {busyExport === 'pdf' ? '…' : 'PDF'}
+          </button>
+        </div>
+      </div>
+
+      {/* Persistent unofficial disclaimer (C-06) */}
+      <footer className="no-print mx-auto mt-8 max-w-7xl border-t border-slate-200 px-4 pt-4 text-center text-xs text-slate-500">
+        <p>
+          Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar
+          University. All data stays locally in your browser.
+        </p>
+      </footer>
+    </div>
   );
 }
