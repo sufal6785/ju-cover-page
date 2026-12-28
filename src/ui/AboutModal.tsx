@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { SITE_LOGO_DATA_URL } from '../core/site-logo';
 
 interface AboutModalProps {
   open: boolean;
@@ -47,8 +48,12 @@ export function AboutModal({ open, onClose, canInstall, onInstall }: AboutModalP
       <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200">
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-900 text-xs font-bold text-white">
-              JU
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white p-0.5 ring-1 ring-slate-200">
+              <img
+                src={SITE_LOGO_DATA_URL}
+                alt="Jahangirnagar University emblem"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
               <h2 id="about-modal-title" className="text-base font-bold text-slate-900">

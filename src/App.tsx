@@ -369,8 +369,12 @@ export function App() {
       <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-900 text-sm font-bold text-white">
-              JU
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-0.5 shadow-2xs ring-1 ring-slate-200">
+              <img
+                src={SITE_LOGO_DATA_URL}
+                alt="Jahangirnagar University emblem"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
               <h1 className="text-base font-bold leading-tight text-slate-900 sm:text-lg">
