@@ -11,7 +11,9 @@ A free, open-source, offline-capable Progressive Web App (PWA) for generating pr
 ## Features
 
 - **All 38 JU Departments & Institutes:** Every department across all 6 faculties plus all 4 standalone institutes (`IBA`, `ICLC`, `IIT`, `IRS`), grouped cleanly by faculty.
-- **736 Official Faculty Members (from `juniv.edu`):** Selecting your department automatically filters the faculty dropdown to your department only.
+- **736 Official Faculty Members (from `juniv.edu` & `development.juniv.edu`):** Selecting your department automatically filters the faculty dropdown to your department only (includes **115 verified Bangla spellings** and Bangla names for all 38 units).
+- **English & বাংলা Cover Modes:** Switch cover language to **বাংলা** using self-hosted **Noto Serif Bengali** (zero external CDN), HarfBuzz-shaped browser Print/Save as PDF, and editable `.docx` export.
+- **Print & Visual Customization:** Color / **B&W Print** toggle (saves print-shop cost!), 5 accent color swatches + custom color picker, **Serif / Modern Sans** font toggle, and **Day / Night UI** mode.
 - **Non-Departmental Course & External Faculty Support:** Toggle **Non-Departmental Course / External Faculty** to pick a teacher from any other JU department/institute, or choose **External / Other University** to type manually.
 - **4 Cover Types:** Lab Report, Assignment, Report, and Thesis / Project (`Lab Report #01`, `Assignment #01`, etc.).
 - **3 Templates (Default: JU Accepted Style):**

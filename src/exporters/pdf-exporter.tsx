@@ -48,9 +48,13 @@ function renderLogoFallbackBadge(tier: FitTier, color: string) {
 }
 
 function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier }) {
-  const teal = '#007a78';
-  const navy = '#1e3a5f';
-  const ruleBlue = '#3b6ea5';
+  const isBw = vm.printMode === 'bw';
+  const teal = vm.accentColor;
+  const navy = isBw ? '#111827' : '#1e3a5f';
+  const ruleBlue = isBw ? '#111827' : vm.accentColor;
+  const baseFont = vm.fontFamily === 'sans' ? 'Helvetica' : 'Times-Roman';
+  const boldFont = vm.fontFamily === 'sans' ? 'Helvetica-Bold' : 'Times-Bold';
+  const italicFont = vm.fontFamily === 'sans' ? 'Helvetica-Oblique' : 'Times-Italic';
 
   const slWidth = '8%';
   const extraCols = (vm.showRegColumn ? 1 : 0) + (vm.showSessionColumn ? 1 : 0);
@@ -62,7 +66,7 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
 
   const styles = StyleSheet.create({
     page: {
-      fontFamily: 'Times-Roman',
+      fontFamily: baseFont,
       fontSize: tier.baseFontPt,
       color: '#111827',
       paddingTop: tier.marginVerticalPt,
@@ -93,12 +97,12 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
       gap: Math.max(2, Math.round(tier.gapPt * 0.25)),
     },
     heading: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.headingFontPt,
       color: '#0f172a',
     },
     title: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.titleFontPt - 1,
       color: '#0f172a',
       textAlign: 'center',
@@ -106,7 +110,7 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
       paddingHorizontal: 10,
     },
     subtitle: {
-      fontFamily: 'Times-Italic',
+      fontFamily: italicFont,
       fontSize: tier.baseFontPt,
       color: '#334155',
       textAlign: 'center',
@@ -118,7 +122,7 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
       gap: Math.max(2, Math.round(tier.gapPt * 0.2)),
     },
     italicLine: {
-      fontFamily: 'Times-Italic',
+      fontFamily: italicFont,
       fontSize: tier.baseFontPt,
       color: '#111827',
     },
@@ -129,7 +133,7 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
       gap: Math.max(3, Math.round(tier.gapPt * 0.45)),
     },
     dateText: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.baseFontPt,
       color: '#0f172a',
     },
@@ -140,23 +144,23 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
       gap: Math.max(2, Math.round(tier.gapPt * 0.35)),
     },
     submittedToHeading: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.baseFontPt + 0.5,
       color: '#0f172a',
       marginBottom: Math.max(2, Math.round(tier.gapPt * 0.3)),
     },
     teacherName: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.baseFontPt + 0.5,
       color: navy,
     },
     teacherDetail: {
-      fontFamily: 'Times-Italic',
+      fontFamily: italicFont,
       fontSize: Math.max(8.5, tier.baseFontPt - 0.5),
       color: navy,
     },
     amp: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.baseFontPt + 1,
       color: '#0f172a',
       marginVertical: Math.max(2, Math.round(tier.gapPt * 0.25)),
@@ -200,24 +204,24 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
       justifyContent: 'center',
     },
     tableHeaderText: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: Math.max(8.5, tier.baseFontPt - 1),
-      color: '#111827',
+      color: isBw ? '#ffffff' : '#111827',
       textAlign: 'center',
     },
     tableRow: {
       flexDirection: 'row',
       borderBottomWidth: 0.8,
       borderColor: '#374151',
-      backgroundColor: '#f3fafa',
+      backgroundColor: isBw ? '#ffffff' : '#f3fafa',
     },
     tableRowLast: {
       flexDirection: 'row',
-      backgroundColor: '#f3fafa',
+      backgroundColor: isBw ? '#ffffff' : '#f3fafa',
     },
     tableCellSl: {
       width: slWidth,
-      backgroundColor: '#0e7470',
+      backgroundColor: isBw ? '#e5e7eb' : teal,
       paddingVertical: Math.max(4, Math.round(tier.tableCellPadPt * 1.2)),
       paddingHorizontal: 3,
       borderRightWidth: 0.8,
@@ -329,13 +333,11 @@ function AcceptedJuPdfDocument({ vm, tier }: { vm: CoverViewModel; tier: FitTier
             </View>
 
             <View style={styles.courseBlock}>
-              {vm.courseTitleValue ? (
-                <Text style={styles.italicLine}>{`Course title: ${vm.courseTitleValue}`}</Text>
+              {vm.courseTitleLine ? (
+                <Text style={styles.italicLine}>{vm.courseTitleLine}</Text>
               ) : null}
-              {vm.courseCodeValue ? (
-                <Text style={styles.italicLine}>
-                  {`${vm.courseLabelMode === 'Course No.' ? 'Course no.' : 'Course code'}: ${vm.courseCodeValue}`}
-                </Text>
+              {vm.courseCodeLine ? (
+                <Text style={styles.italicLine}>{vm.courseCodeLine}</Text>
               ) : null}
               {vm.yearSemesterLine ? (
                 <Text style={styles.italicLine}>{vm.yearSemesterLine}</Text>
@@ -477,11 +479,14 @@ function CoverPdfDocument({
   }
 
   const template = getTemplateDefinition(templateId);
-  const accent = template.accentColor;
+  const accent = vm.accentColor || template.accentColor;
+  const baseFont = vm.fontFamily === 'sans' ? 'Helvetica' : 'Times-Roman';
+  const boldFont = vm.fontFamily === 'sans' ? 'Helvetica-Bold' : 'Times-Bold';
+  const italicFont = vm.fontFamily === 'sans' ? 'Helvetica-Oblique' : 'Times-Italic';
 
   const styles = StyleSheet.create({
     page: {
-      fontFamily: 'Times-Roman',
+      fontFamily: baseFont,
       fontSize: tier.baseFontPt,
       color: '#111827',
       paddingTop: tier.marginVerticalPt,
@@ -514,7 +519,7 @@ function CoverPdfDocument({
       gap: Math.max(2, Math.round(tier.gapPt * 0.35)),
     },
     universityName: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.universityFontPt,
       color: accent,
       letterSpacing: 0.3,
@@ -524,7 +529,7 @@ function CoverPdfDocument({
       color: '#374151',
     },
     unitHeader: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.headingFontPt,
       marginTop: 2,
       color: '#111827',
@@ -548,7 +553,7 @@ function CoverPdfDocument({
       borderColor: accent,
       paddingVertical: Math.max(3, Math.round(tier.gapPt * 0.3)),
       paddingHorizontal: 18,
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.headingFontPt,
       letterSpacing: 1,
       color: accent,
@@ -563,14 +568,14 @@ function CoverPdfDocument({
       width: '100%',
     },
     title: {
-      fontFamily: 'Times-Bold',
+      fontFamily: boldFont,
       fontSize: tier.titleFontPt,
       lineHeight: 1.28,
       color: '#0f172a',
       textAlign: 'center',
     },
     subtitle: {
-      fontFamily: 'Times-Italic',
+      fontFamily: italicFont,
       fontSize: tier.baseFontPt,
       color: '#334155',
       textAlign: 'center',

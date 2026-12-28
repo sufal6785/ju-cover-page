@@ -68,6 +68,7 @@ export const unitEntrySchema = z
     unitType: z.enum(['department', 'institute']),
     faculty: z.string().min(3).max(120).nullable(),
     headerLine: z.string().min(3).max(120),
+    headerLineBn: z.string().min(2).max(160),
     officialUrl: z.url().refine((u) => u.includes('juniv.edu'), 'Must be a juniv.edu URL'),
     active: z.boolean(),
   })
@@ -102,9 +103,11 @@ export type Designation = z.infer<typeof designationSchema>;
 export const teacherCatalogEntrySchema = z.object({
   id: z.string().min(2).max(120),
   name: z.string().min(2).max(120),
+  nameBn: z.string().max(160).optional(),
   designation: designationSchema,
   unitId: z.string().min(2).max(32),
   departmentName: z.string().min(3).max(140),
+  departmentNameBn: z.string().max(160).optional(),
   aliases: z.array(z.string()).default([]),
   sourceUrl: z.url().refine((u) => u.includes('juniv.edu'), 'Must be a juniv.edu URL'),
   lastVerifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -137,6 +140,17 @@ export type LogoMode = z.infer<typeof logoModeSchema>;
 export const courseLabelModeSchema = z.enum(['Course Code', 'Course No.']);
 export type CourseLabelMode = z.infer<typeof courseLabelModeSchema>;
 
+export const coverLanguageSchema = z.enum(['en', 'bn']);
+export type CoverLanguage = z.infer<typeof coverLanguageSchema>;
+
+export const printModeSchema = z.enum(['color', 'bw']);
+export type PrintMode = z.infer<typeof printModeSchema>;
+
+export const fontFamilySchema = z.enum(['serif', 'sans']);
+export type FontFamilyChoice = z.infer<typeof fontFamilySchema>;
+
+export const accentColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+
 export const teacherInfoSchema = z.object({
   name: z.string().max(120),
   designation: z.string().max(80),
@@ -150,6 +164,10 @@ export const templateOptionsSchema = z.object({
   logoMode: logoModeSchema,
   showAssessmentTable: z.boolean(),
   courseLabelMode: courseLabelModeSchema,
+  coverLanguage: coverLanguageSchema.default('en'),
+  printMode: printModeSchema.default('color'),
+  accentColor: accentColorSchema.optional(),
+  fontFamily: fontFamilySchema.default('serif'),
 });
 export type TemplateOptions = z.infer<typeof templateOptionsSchema>;
 

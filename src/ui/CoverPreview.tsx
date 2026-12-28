@@ -43,13 +43,20 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
     return () => ro.disconnect();
   }, []);
 
-  const accent = template.accentColor;
+  const accent = vm.accentColor;
+  const isBw = vm.printMode === 'bw';
+  const sheetFontFamily =
+    vm.language === 'bn'
+      ? '"Noto Serif Bengali", "Times New Roman", serif'
+      : vm.fontFamily === 'sans'
+        ? 'ui-sans-serif, system-ui, -apple-system, sans-serif'
+        : '"Times New Roman", Times, Georgia, serif';
 
   const renderAcceptedJuLayout = () => {
     const logoDim = Math.round(tier.logoSizePt * 1.12);
-    const navy = '#1e3a5f';
-    const teal = '#007a78';
-    const ruleBlue = '#3b6ea5';
+    const navy = isBw ? '#111827' : '#1e3a5f';
+    const teal = vm.accentColor;
+    const ruleBlue = isBw ? '#111827' : vm.accentColor;
 
     return (
       <div
@@ -68,7 +75,7 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
               className="font-bold text-slate-950 leading-snug"
               style={{ fontSize: `${tier.titleFontPt - 1}px` }}
             >
-              {vm.title ? `Title: ${vm.title}` : 'Title:'}
+              {vm.title ? `${vm.titleLabelText}: ${vm.title}` : `${vm.titleLabelText}:`}
             </p>
             {vm.subtitle ? (
               <p className="italic text-slate-700" style={{ fontSize: `${tier.baseFontPt}px` }}>
@@ -84,12 +91,8 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
               fontSize: `${tier.baseFontPt}px`,
             }}
           >
-            {vm.courseTitleValue ? <p>{`Course title: ${vm.courseTitleValue}`}</p> : null}
-            {vm.courseCodeValue ? (
-              <p>
-                {`${vm.courseLabelMode === 'Course No.' ? 'Course no.' : 'Course code'}: ${vm.courseCodeValue}`}
-              </p>
-            ) : null}
+            {vm.courseTitleLine ? <p>{vm.courseTitleLine}</p> : null}
+            {vm.courseCodeLine ? <p>{vm.courseCodeLine}</p> : null}
             {vm.yearSemesterLine ? <p>{vm.yearSemesterLine}</p> : null}
           </div>
 
@@ -138,7 +141,7 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
               className="mb-2 font-bold text-slate-950"
               style={{ fontSize: `${tier.baseFontPt + 0.5}px` }}
             >
-              {vm.isThesis ? 'Supervised by-' : 'Submitted to-'}
+              {vm.submittedToHeadingCompact}
             </p>
             {vm.teachers.length === 0 ? (
               <p className="italic text-slate-400" style={{ fontSize: `${tier.baseFontPt}px` }}>
@@ -186,7 +189,7 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
                     className="italic"
                     style={{ color: navy, fontSize: `${Math.max(9, tier.baseFontPt - 0.5)}px` }}
                   >
-                    {vm.universityName}, Savar, Dhaka-1342
+                    {vm.universityName}, {vm.universityLocation}
                   </p>
                 </div>
               ))
@@ -199,38 +202,38 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
             <thead>
               <tr style={{ fontSize: `${Math.max(9, tier.baseFontPt - 1)}px` }}>
                 <th
-                  className="w-[8%] border border-slate-800 font-bold text-white"
+                  className="w-[10%] border border-slate-800 font-bold text-white"
                   style={{ backgroundColor: '#0b1215', padding: '6px 4px' }}
                 >
-                  Sl
+                  {vm.tableHeaders.sl}
                 </th>
                 <th
-                  className="border border-slate-800 font-bold text-slate-950"
+                  className={`border border-slate-800 font-bold ${isBw ? 'text-white' : 'text-slate-950'}`}
                   style={{ backgroundColor: teal, padding: '6px 6px' }}
                 >
-                  Class Roll
+                  {vm.tableHeaders.roll}
                 </th>
                 {vm.showRegColumn ? (
                   <th
-                    className="border border-slate-800 font-bold text-slate-950"
+                    className={`border border-slate-800 font-bold ${isBw ? 'text-white' : 'text-slate-950'}`}
                     style={{ backgroundColor: teal, padding: '6px 6px' }}
                   >
-                    Reg. No.
+                    {vm.tableHeaders.regNo}
                   </th>
                 ) : null}
                 {vm.showSessionColumn ? (
                   <th
-                    className="border border-slate-800 font-bold text-slate-950"
+                    className={`border border-slate-800 font-bold ${isBw ? 'text-white' : 'text-slate-950'}`}
                     style={{ backgroundColor: teal, padding: '6px 6px' }}
                   >
-                    Session
+                    {vm.tableHeaders.session}
                   </th>
                 ) : null}
                 <th
-                  className="border border-slate-800 font-bold text-slate-950"
+                  className={`border border-slate-800 font-bold ${isBw ? 'text-white' : 'text-slate-950'}`}
                   style={{ backgroundColor: teal, padding: '6px 6px' }}
                 >
-                  Name
+                  {vm.tableHeaders.name}
                 </th>
               </tr>
             </thead>
@@ -240,12 +243,12 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
                   key={`acc-r-${row.sl}-${row.roll}-${idx === 0 ? 'first' : row.name}`}
                   style={{
                     fontSize: `${Math.max(9, tier.groupFontPt)}px`,
-                    backgroundColor: '#f3fafa',
+                    backgroundColor: isBw ? '#ffffff' : '#f3fafa',
                   }}
                 >
                   <td
                     className="border border-slate-800 font-bold text-slate-950"
-                    style={{ backgroundColor: '#0e7470', padding: '6px 4px' }}
+                    style={{ backgroundColor: isBw ? '#e5e7eb' : teal, padding: '6px 4px' }}
                   >
                     {row.sl}
                   </td>
@@ -427,17 +430,17 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
       {/* Responsive outer wrapper matching scaled A4 height — zero clipping at any screen width */}
       <div
         ref={frameRef}
-        className="mx-auto w-full max-w-[620px] overflow-hidden bg-white shadow-lg ring-1 ring-slate-200"
+        className="print-wrapper-reset mx-auto w-full max-w-[620px] overflow-hidden bg-white shadow-lg ring-1 ring-slate-200"
         style={{ height: `${Math.round(A4_HEIGHT_PX * scale)}px` }}
       >
         <div
-          className="print-only-sheet relative bg-white"
+          className={`print-only-sheet relative bg-white ${isBw ? 'cover-sheet-bw' : ''}`}
           style={{
             width: `${A4_WIDTH_PX}px`,
             height: `${A4_HEIGHT_PX}px`,
             transform: `scale(${scale})`,
             transformOrigin: 'top left',
-            fontFamily: '"Times New Roman", Times, Georgia, serif',
+            fontFamily: sheetFontFamily,
             paddingTop: `${tier.marginVerticalPt}px`,
             paddingBottom: `${
               doc.templateId === 'ju-accepted'

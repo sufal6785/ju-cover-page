@@ -226,4 +226,63 @@ describe('golden visual & regression fixtures (TC-BUG-01..07)', () => {
     expect(docxRes.bytes[1]).toBe(0x4b);
     expect(docxRes.filename).toBe('CSE_CSE-156_LabReport_01.docx');
   });
+
+  it('8. bangla-and-bw-print: builds Bangla labels, B&W accent, and valid Bangla DOCX', async () => {
+    const doc = createDefaultCoverDocument('bangla');
+    doc.coverType = 'lab-report';
+    doc.templateId = 'ju-accepted';
+    doc.itemNumber = '01';
+    doc.title = 'বাংলা সাহিত্যের ইতিহাস পর্যালোচনা';
+    doc.courseCode = 'BAN-201';
+    doc.courseTitle = 'বাংলা সাহিত্য';
+    doc.dateOfSubmission = '2026-12-28';
+    doc.studentName = 'মোঃ নমুনা শিক্ষার্থী';
+    doc.classRoll = '২০২৫-১০১';
+    doc.teachers = [
+      {
+        name: 'ড. মো. খালেদ হোসেন',
+        designation: 'অধ্যাপক',
+        unitName: 'বাংলা বিভাগ',
+      },
+    ];
+    doc.options.coverLanguage = 'bn';
+    doc.options.printMode = 'bw';
+
+    const vm = buildCoverViewModel(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
+    expect(vm.compactItemHeading).toBe('ল্যাব রিপোর্ট #০১');
+    expect(vm.unitHeader).toBe('বাংলা বিভাগ');
+    expect(vm.accentColor).toBe('#111827');
+    expect(vm.tableHeaders.sl).toBe('ক্রমিক');
+
+    const docxRes = await exportCoverToDocx(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
+    expect(docxRes.bytes[0]).toBe(0x50);
+    expect(docxRes.bytes[1]).toBe(0x4b);
+  });
+
+  it('9. custom-accent-and-sans: applies custom accent and sans font to English PDF', async () => {
+    const doc = createDefaultCoverDocument('cse');
+    doc.coverType = 'assignment';
+    doc.templateId = 'classic-ju';
+    doc.title = 'Sans Font & Custom Accent Check';
+    doc.courseCode = 'CSE 202';
+    doc.courseTitle = 'Operating Systems';
+    doc.studentName = 'Student';
+    doc.classRoll = '2024-010';
+    doc.teachers = [
+      {
+        name: 'Dr. Teacher',
+        designation: 'Professor',
+        unitName: 'Department of Computer Science and Engineering',
+      },
+    ];
+    doc.options.accentColor = '#7f1d1d';
+    doc.options.fontFamily = 'sans';
+
+    const vm = buildCoverViewModel(doc);
+    expect(vm.accentColor).toBe('#7f1d1d');
+    expect(vm.fontFamily).toBe('sans');
+
+    const pdfRes = await exportCoverToPdf(doc);
+    expect(pdfRes.pageCount).toBe(1);
+  });
 });

@@ -1,10 +1,19 @@
 import {
+  formatDesignation,
   formatDisplayDate,
   formatUnitHeader,
   getCoverTypeLabel,
   INSTITUTION,
+  toBanglaDigits,
 } from '../core/defaults';
-import type { CoverDocument, TeacherInfo, TemplateId } from '../core/schema';
+import type {
+  CoverDocument,
+  CoverLanguage,
+  FontFamilyChoice,
+  PrintMode,
+  TeacherInfo,
+  TemplateId,
+} from '../core/schema';
 
 export interface TemplateDefinition {
   id: TemplateId;
@@ -14,6 +23,14 @@ export interface TemplateDefinition {
   hasPageFrameByDefault: boolean;
   boxedInfoBlocks: boolean;
 }
+
+export const ACCENT_SWATCHES = [
+  { id: 'teal', label: 'JU Teal', hex: '#007a78' },
+  { id: 'navy', label: 'Deep Navy', hex: '#1e3a5f' },
+  { id: 'green', label: 'Forest Green', hex: '#14532d' },
+  { id: 'burgundy', label: 'Burgundy', hex: '#7f1d1d' },
+  { id: 'charcoal', label: 'Classic Black', hex: '#111827' },
+] as const;
 
 export const TEMPLATE_DEFINITIONS: readonly TemplateDefinition[] = [
   {
@@ -63,6 +80,10 @@ export interface StudentTableRow {
 }
 
 export interface CoverViewModel {
+  language: CoverLanguage;
+  printMode: PrintMode;
+  fontFamily: FontFamilyChoice;
+  accentColor: string;
   universityName: string;
   universityLocation: string;
   universityAddressLine: string;
@@ -75,12 +96,22 @@ export interface CoverViewModel {
   courseTitleLine: string | null;
   courseCodeValue: string | null;
   courseTitleValue: string | null;
-  courseLabelMode: CoverDocument['options']['courseLabelMode'];
+  courseLabelText: string;
+  courseTitleLabelText: string;
+  titleLabelText: string;
   yearSemesterLine: string | null;
   title: string;
   subtitle: string | null;
   submittedByLabel: string;
   submittedToLabel: string;
+  submittedToHeadingCompact: string;
+  tableHeaders: {
+    sl: string;
+    roll: string;
+    regNo: string;
+    session: string;
+    name: string;
+  };
   isThesis: boolean;
   isGroup: boolean;
   studentRows: LabeledRow[];
@@ -97,11 +128,14 @@ export interface CoverViewModel {
   resolvedLogoDataUrl: string | null;
 }
 
-function parseGroupLineToRow(line: string, index: number): StudentTableRow {
-  const sl = String(index + 1).padStart(2, '0');
-  // Strip optional leading numbering like "1. " or "01) "
+function parseGroupLineToRow(
+  line: string,
+  index: number,
+  language: CoverLanguage,
+): StudentTableRow {
+  const slRaw = String(index + 1).padStart(2, '0');
+  const sl = language === 'bn' ? toBanglaDigits(slRaw) : slRaw;
   const cleaned = line.replace(/^\d+\s*[.):-]\s*/, '').trim();
-  // Try matching "Name (Roll)" or "Roll - Name" without guessing anything else (C-01: no roll parsing!)
   const parenMatch = cleaned.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
   if (parenMatch?.[1] && parenMatch[2]) {
     return {
@@ -117,11 +151,12 @@ function parseGroupLineToRow(line: string, index: number): StudentTableRow {
 
 /**
  * Pure presentation model shared by HTML preview, PDF exporter, and DOCX exporter.
- * Guarantees:
- * - No standalone "." placeholder for empty fields (TC-BUG-02).
- * - No "NaN" anywhere in sessions or dates (TC-BUG-03).
- * - Each teacher keeps its own unitName verbatim (TC-BUG-05).
- * - Institute units never say "Department of" (FR-01).
+ * Supports:
+ * - English & Bangla cover labels (`coverLanguage: 'en' | 'bn'`).
+ * - Color / B&W print mode (`printMode: 'color' | 'bw'`).
+ * - Custom accent color & serif/sans font selection.
+ * - Zero standalone "." placeholders (TC-BUG-02), zero "NaN" (TC-BUG-03),
+ *   exact per-teacher unitName (TC-BUG-05), correct institute labels (FR-01).
  */
 export function buildCoverViewModel(
   doc: CoverDocument,
@@ -130,50 +165,97 @@ export function buildCoverViewModel(
     customLogoDataUrl?: string | null;
   },
 ): CoverViewModel {
+  const language: CoverLanguage = doc.options.coverLanguage ?? 'en';
+  const printMode: PrintMode = doc.options.printMode ?? 'color';
+  const fontFamily: FontFamilyChoice = doc.options.fontFamily ?? 'serif';
+  const isBn = language === 'bn';
+
   const labels = getCoverTypeLabel(doc.coverType);
   const template = getTemplateDefinition(doc.templateId);
 
-  const trimmedItem = doc.itemNumber.trim();
-  const itemLine =
-    doc.coverType === 'thesis-project' || !trimmedItem
-      ? null
-      : `${labels.itemLabel}: ${trimmedItem}`;
+  const rawAccent = doc.options.accentColor ?? template.accentColor;
+  const accentColor = printMode === 'bw' ? '#111827' : rawAccent;
 
-  const compactBase =
-    doc.coverType === 'lab-report'
+  const trimmedItem = doc.itemNumber.trim();
+  const displayItemNum = isBn && trimmedItem ? toBanglaDigits(trimmedItem) : trimmedItem;
+
+  const bnHeadingMap: Record<CoverDocument['coverType'], string> = {
+    'lab-report': 'ল্যাব রিপোর্ট',
+    assignment: 'অ্যাসাইনমেন্ট',
+    report: 'প্রতিবেদন',
+    'thesis-project': 'প্রজেক্ট ও থিসিস',
+  };
+
+  const compactBase = isBn
+    ? bnHeadingMap[doc.coverType]
+    : doc.coverType === 'lab-report'
       ? 'Lab Report'
       : doc.coverType === 'assignment'
         ? 'Assignment'
         : doc.coverType === 'report'
           ? 'Report'
           : 'Project & Thesis';
+
   const compactItemHeading =
-    doc.coverType === 'thesis-project' || !trimmedItem
+    doc.coverType === 'thesis-project' || !displayItemNum
       ? compactBase
-      : `${compactBase} #${trimmedItem}`;
+      : `${compactBase} #${displayItemNum}`;
+
+  const itemLine =
+    doc.coverType === 'thesis-project' || !displayItemNum
+      ? null
+      : isBn
+        ? `${compactBase} নং: ${displayItemNum}`
+        : `${labels.itemLabel}: ${displayItemNum}`;
+
+  const heading = isBn ? bnHeadingMap[doc.coverType] : labels.heading;
+  const leadLine =
+    doc.coverType === 'thesis-project'
+      ? isBn
+        ? 'একটি প্রজেক্ট ও থিসিস প্রতিবেদন:'
+        : labels.leadLine
+      : null;
 
   const courseCode = doc.courseCode.trim();
   const courseTitle = doc.courseTitle.trim();
+  const courseLabelText = isBn
+    ? doc.options.courseLabelMode === 'Course No.'
+      ? 'কোর্স নং'
+      : 'কোর্স কোড'
+    : doc.options.courseLabelMode === 'Course No.'
+      ? 'Course no.'
+      : 'Course code';
+  const courseTitleLabelText = isBn ? 'কোর্সের শিরোনাম' : 'Course title';
+  const titleLabelText = isBn ? 'শিরোনাম' : 'Title';
 
   const studentRows: LabeledRow[] = [];
   if (doc.submissionMode === 'individual') {
     if (doc.studentName.trim()) {
-      studentRows.push({ label: 'Name', value: doc.studentName.trim() });
+      studentRows.push({ label: isBn ? 'নাম' : 'Name', value: doc.studentName.trim() });
     }
     if (doc.classRoll.trim()) {
-      studentRows.push({ label: 'Roll', value: doc.classRoll.trim() });
+      studentRows.push({ label: isBn ? 'রোল' : 'Roll', value: doc.classRoll.trim() });
     }
     if (doc.registrationNo.trim()) {
-      studentRows.push({ label: 'Registration No.', value: doc.registrationNo.trim() });
+      studentRows.push({
+        label: isBn ? 'রেজিস্ট্রেশন নং' : 'Registration No.',
+        value: doc.registrationNo.trim(),
+      });
     }
     if (doc.session.trim()) {
-      studentRows.push({ label: 'Session', value: doc.session.trim() });
+      studentRows.push({ label: isBn ? 'সেশন' : 'Session', value: doc.session.trim() });
     }
     if (doc.yearSemester.trim()) {
-      studentRows.push({ label: 'Year / Semester', value: doc.yearSemester.trim() });
+      studentRows.push({
+        label: isBn ? 'বর্ষ / সেমিস্টার' : 'Year / Semester',
+        value: doc.yearSemester.trim(),
+      });
     }
   } else if (doc.yearSemester.trim()) {
-    studentRows.push({ label: 'Year / Semester', value: doc.yearSemester.trim() });
+    studentRows.push({
+      label: isBn ? 'বর্ষ / সেমিস্টার' : 'Year / Semester',
+      value: doc.yearSemester.trim(),
+    });
   }
 
   const groupLines =
@@ -189,10 +271,10 @@ export function buildCoverViewModel(
 
   const studentTableRows: StudentTableRow[] =
     doc.submissionMode === 'group'
-      ? groupLines.map((line, i) => parseGroupLineToRow(line, i))
+      ? groupLines.map((line, i) => parseGroupLineToRow(line, i, language))
       : [
           {
-            sl: '01',
+            sl: isBn ? '০১' : '01',
             roll: doc.classRoll.trim(),
             name: doc.studentName.trim(),
             registrationNo: doc.registrationNo.trim(),
@@ -205,7 +287,7 @@ export function buildCoverViewModel(
     .slice(0, 2)
     .map((t) => ({
       name: t.name.trim(),
-      designation: t.designation.trim(),
+      designation: formatDesignation(t.designation.trim(), language),
       unitName: t.unitName.trim(),
     }));
 
@@ -216,25 +298,65 @@ export function buildCoverViewModel(
     resolvedLogoDataUrl = options.siteLogoDataUrl;
   }
 
+  const expFormatted =
+    doc.coverType === 'lab-report' && doc.dateOfExperiment.trim()
+      ? formatDisplayDate(doc.dateOfExperiment.trim(), language)
+      : '';
+  const subFormatted = doc.dateOfSubmission.trim()
+    ? formatDisplayDate(doc.dateOfSubmission.trim(), language)
+    : '';
+
   return {
-    universityName: INSTITUTION.name,
-    universityLocation: INSTITUTION.location,
-    universityAddressLine: 'Savar, Dhaka, Bangladesh',
-    unitHeader: formatUnitHeader(doc.unitId),
-    heading: labels.heading,
+    language,
+    printMode,
+    fontFamily,
+    accentColor,
+    universityName: isBn ? 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়' : INSTITUTION.name,
+    universityLocation: isBn ? 'সাভার, ঢাকা-১৩৪২, বাংলাদেশ' : INSTITUTION.location,
+    universityAddressLine: isBn ? 'সাভার, ঢাকা, বাংলাদেশ' : 'Savar, Dhaka, Bangladesh',
+    unitHeader: formatUnitHeader(doc.unitId, language),
+    heading,
     compactItemHeading,
     itemLine,
-    leadLine: labels.leadLine,
-    courseCodeLine: courseCode ? `${doc.options.courseLabelMode}: ${courseCode}` : null,
-    courseTitleLine: courseTitle ? `Course Title: ${courseTitle}` : null,
+    leadLine,
+    courseCodeLine: courseCode ? `${courseLabelText}: ${courseCode}` : null,
+    courseTitleLine: courseTitle ? `${courseTitleLabelText}: ${courseTitle}` : null,
     courseCodeValue: courseCode || null,
     courseTitleValue: courseTitle || null,
-    courseLabelMode: doc.options.courseLabelMode,
+    courseLabelText,
+    courseTitleLabelText,
+    titleLabelText,
     yearSemesterLine: doc.yearSemester.trim() || null,
     title: doc.title.trim(),
     subtitle: doc.subtitle.trim() || null,
-    submittedByLabel: 'Submitted By',
-    submittedToLabel: labels.submittedToLabel,
+    submittedByLabel: isBn ? 'জমাপ্রদানকারী' : 'Submitted By',
+    submittedToLabel: isBn
+      ? doc.coverType === 'thesis-project'
+        ? 'তত্ত্বাবধায়ক'
+        : 'জমাপ্রাপ্ত'
+      : labels.submittedToLabel,
+    submittedToHeadingCompact: isBn
+      ? doc.coverType === 'thesis-project'
+        ? 'তত্ত্বাবধায়ক-'
+        : 'জমাপ্রাপ্ত-'
+      : doc.coverType === 'thesis-project'
+        ? 'Supervised by-'
+        : 'Submitted to-',
+    tableHeaders: isBn
+      ? {
+          sl: 'ক্রমিক',
+          roll: 'শ্রেণি রোল',
+          regNo: 'রেজি. নং',
+          session: 'সেশন',
+          name: 'নাম',
+        }
+      : {
+          sl: 'Sl',
+          roll: 'Class Roll',
+          regNo: 'Reg. No.',
+          session: 'Session',
+          name: 'Name',
+        },
     isThesis: doc.coverType === 'thesis-project',
     isGroup: doc.submissionMode === 'group',
     studentRows,
@@ -243,12 +365,11 @@ export function buildCoverViewModel(
     showSessionColumn,
     groupLines,
     teachers,
-    dateOfExperimentLine:
-      doc.coverType === 'lab-report' && doc.dateOfExperiment.trim()
-        ? `Date of Experiment: ${formatDisplayDate(doc.dateOfExperiment.trim())}`
-        : null,
-    dateOfSubmissionLine: doc.dateOfSubmission.trim()
-      ? `Date of Submission: ${formatDisplayDate(doc.dateOfSubmission.trim())}`
+    dateOfExperimentLine: expFormatted
+      ? `${isBn ? 'পরীক্ষণের তারিখ' : 'Date of Experiment'}: ${expFormatted}`
+      : null,
+    dateOfSubmissionLine: subFormatted
+      ? `${isBn ? 'জমাদানের তারিখ' : 'Date of Submission'}: ${subFormatted}`
       : null,
     showBorder: doc.options.showBorder || template.hasPageFrameByDefault,
     showWatermark: doc.options.showWatermark && Boolean(resolvedLogoDataUrl),

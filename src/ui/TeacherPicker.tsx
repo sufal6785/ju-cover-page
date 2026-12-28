@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { formatUnitHeader } from '../core/defaults';
-import { DESIGNATIONS, type TeacherInfo, type UnitId } from '../core/schema';
+import { formatDesignation, formatUnitHeader } from '../core/defaults';
+import { type CoverLanguage, DESIGNATIONS, type TeacherInfo, type UnitId } from '../core/schema';
 import { getAllFacultyDepartments, getTeachersByDepartment } from '../core/teachers';
 import { SelectField, type SelectGroup, type SelectOption } from './SelectField';
 
@@ -9,6 +9,7 @@ const EXTERNAL_DEPT_VALUE = '__external__';
 interface TeacherPickerProps {
   label: string;
   unitId: UnitId;
+  language: CoverLanguage;
   value: TeacherInfo;
   onChange: (next: TeacherInfo) => void;
   onRemove?: () => void;
@@ -24,6 +25,7 @@ interface TeacherPickerProps {
 export function TeacherPicker({
   label,
   unitId,
+  language,
   value,
   onChange,
   onRemove,
@@ -45,11 +47,13 @@ export function TeacherPicker({
 
   const activeDeptName = useMemo(() => {
     if (isExternal) return '';
-    return (
-      allDepartments.find((d) => d.unitId === effectiveDeptId)?.departmentName ??
-      formatUnitHeader(unitId)
-    );
-  }, [allDepartments, effectiveDeptId, isExternal, unitId]);
+    const match = allDepartments.find((d) => d.unitId === effectiveDeptId);
+    if (language === 'bn' && match) {
+      const sample = facultyList[0]?.departmentNameBn;
+      if (sample) return sample;
+    }
+    return match?.departmentName ?? formatUnitHeader(unitId, language);
+  }, [allDepartments, effectiveDeptId, facultyList, isExternal, language, unitId]);
 
   const deptGroups: readonly SelectGroup[] = useMemo(
     () => [
@@ -80,11 +84,14 @@ export function TeacherPicker({
       { value: '', label: '-- Choose a teacher --' },
       ...facultyList.map((t) => ({
         value: t.id,
-        label: t.name,
-        sublabel: t.designation,
+        label: language === 'bn' && t.nameBn ? t.nameBn : t.name,
+        sublabel:
+          language === 'bn'
+            ? `${formatDesignation(t.designation, 'bn')}${t.nameBn ? ` · ${t.name}` : ' (English spelling — edit manually if needed)'}`
+            : t.designation,
       })),
     ],
-    [facultyList],
+    [facultyList, language],
   );
 
   const designationOptions: readonly SelectOption[] = useMemo(
@@ -97,9 +104,9 @@ export function TeacherPicker({
 
   const matchedTeacher = facultyList.find(
     (t) =>
-      t.name === value.name &&
-      t.designation === value.designation &&
-      t.departmentName === value.unitName,
+      (t.name === value.name || (t.nameBn && t.nameBn === value.name)) &&
+      (t.designation === value.designation ||
+        formatDesignation(t.designation, 'bn') === value.designation),
   );
 
   return (
@@ -186,9 +193,12 @@ export function TeacherPicker({
                 return;
               }
               onChange({
-                name: picked.name,
-                designation: picked.designation,
-                unitName: picked.departmentName,
+                name: language === 'bn' && picked.nameBn ? picked.nameBn : picked.name,
+                designation: formatDesignation(picked.designation, language),
+                unitName:
+                  language === 'bn' && picked.departmentNameBn
+                    ? picked.departmentNameBn
+                    : picked.departmentName,
               });
             }}
           />
