@@ -1,9 +1,21 @@
 import { useEffect, useState } from 'react';
 import { sanitizeText } from '../core/schema';
-import { SelectField } from './SelectField';
+import { SelectField, type SelectOption } from './SelectField';
 
 const YEAR_OPTIONS = ['1st Year', '2nd Year', '3rd Year', '4th Year'] as const;
 const SEMESTER_OPTIONS = ['1st Semester', '2nd Semester', '3rd Semester', '4th Semester'] as const;
+
+const YEAR_SELECT_OPTIONS: readonly SelectOption[] = [
+  { value: '', label: '-- Select Year --' },
+  ...YEAR_OPTIONS.map((y) => ({ value: y, label: y })),
+  { value: 'other', label: 'Other' },
+];
+
+const SEMESTER_SELECT_OPTIONS: readonly SelectOption[] = [
+  { value: '', label: '-- None / Optional --' },
+  ...SEMESTER_OPTIONS.map((s) => ({ value: s, label: s })),
+  { value: 'other', label: 'Other' },
+];
 
 function parseYearSemester(raw: string): {
   yearChoice: string;
@@ -86,16 +98,10 @@ export function YearSemesterPicker({ value, onChange }: YearSemesterPickerProps)
           label="Year"
           name="student-year"
           value={yearChoice}
+          options={YEAR_SELECT_OPTIONS}
+          placeholder="-- Select Year --"
           onChange={(next) => emit(next, next === 'other' ? yearCustom : '', semChoice, semCustom)}
-        >
-          <option value="">-- Select Year --</option>
-          {YEAR_OPTIONS.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-          <option value="other">Other</option>
-        </SelectField>
+        />
         {yearChoice === 'other' ? (
           <input
             type="text"
@@ -119,16 +125,10 @@ export function YearSemesterPicker({ value, onChange }: YearSemesterPickerProps)
           }
           name="student-semester"
           value={semChoice}
+          options={SEMESTER_SELECT_OPTIONS}
+          placeholder="-- None / Optional --"
           onChange={(next) => emit(yearChoice, yearCustom, next, next === 'other' ? semCustom : '')}
-        >
-          <option value="">-- None / Optional --</option>
-          {SEMESTER_OPTIONS.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-          <option value="other">Other</option>
-        </SelectField>
+        />
         {semChoice === 'other' ? (
           <input
             type="text"

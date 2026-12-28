@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { formatUnitHeader } from '../core/defaults';
 import { DESIGNATIONS, type TeacherInfo, type UnitId } from '../core/schema';
 import { getAllFacultyDepartments, getTeachersByDepartment } from '../core/teachers';
-import { SelectField } from './SelectField';
+import { SelectField, type SelectGroup, type SelectOption } from './SelectField';
 
 const EXTERNAL_DEPT_VALUE = '__external__';
 
@@ -50,6 +50,50 @@ export function TeacherPicker({
       formatUnitHeader(unitId)
     );
   }, [allDepartments, effectiveDeptId, isExternal, unitId]);
+
+  const deptGroups: readonly SelectGroup[] = useMemo(
+    () => [
+      {
+        label: 'Jahangirnagar University (All 38 Departments & Institutes)',
+        options: allDepartments.map((d) => ({
+          value: d.unitId,
+          label: d.departmentName,
+          sublabel: `${d.count} faculty`,
+        })),
+      },
+      {
+        label: 'Outside University',
+        options: [
+          {
+            value: EXTERNAL_DEPT_VALUE,
+            label: 'External / Other University',
+            sublabel: 'Type name, designation, and university manually',
+          },
+        ],
+      },
+    ],
+    [allDepartments],
+  );
+
+  const facultyOptions: readonly SelectOption[] = useMemo(
+    () => [
+      { value: '', label: '-- Choose a teacher --' },
+      ...facultyList.map((t) => ({
+        value: t.id,
+        label: t.name,
+        sublabel: t.designation,
+      })),
+    ],
+    [facultyList],
+  );
+
+  const designationOptions: readonly SelectOption[] = useMemo(
+    () => [
+      { value: '', label: 'Select designation' },
+      ...DESIGNATIONS.map((d) => ({ value: d, label: d })),
+    ],
+    [],
+  );
 
   const matchedTeacher = facultyList.find(
     (t) =>
@@ -108,6 +152,9 @@ export function TeacherPicker({
         <SelectField
           label="Teacher's Department / Institute"
           value={selectedDeptId}
+          groups={deptGroups}
+          searchable
+          searchPlaceholder="Search department or institute..."
           onChange={(nextDept) => {
             setSelectedDeptId(nextDept);
             if (nextDept === EXTERNAL_DEPT_VALUE) {
@@ -120,18 +167,7 @@ export function TeacherPicker({
               onChange({ name: '', designation: '', unitName: deptName });
             }
           }}
-        >
-          <optgroup label="Jahangirnagar University (All 38 Departments & Institutes)">
-            {allDepartments.map((d) => (
-              <option key={d.unitId} value={d.unitId}>
-                {d.departmentName} ({d.count})
-              </option>
-            ))}
-          </optgroup>
-          <optgroup label="Outside University">
-            <option value={EXTERNAL_DEPT_VALUE}>External / Other University (Type Manually)</option>
-          </optgroup>
-        </SelectField>
+        />
       ) : null}
 
       {!showManualInputs ? (
@@ -139,6 +175,10 @@ export function TeacherPicker({
           <SelectField
             label={`Select Faculty (${facultyList.length} in ${effectiveDeptId.toUpperCase()})`}
             value={matchedTeacher?.id ?? ''}
+            options={facultyOptions}
+            placeholder="-- Choose a teacher --"
+            searchable
+            searchPlaceholder="Search teacher name..."
             onChange={(teacherId) => {
               const picked = facultyList.find((t) => t.id === teacherId);
               if (!picked) {
@@ -151,14 +191,7 @@ export function TeacherPicker({
                 unitName: picked.departmentName,
               });
             }}
-          >
-            <option value="">-- Choose a teacher --</option>
-            {facultyList.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name} — {t.designation}
-              </option>
-            ))}
-          </SelectField>
+          />
           {value.name ? (
             <p className="text-xs text-slate-600">
               Selected: <strong>{value.name}</strong> ({value.designation || 'Faculty'},{' '}
@@ -188,15 +221,10 @@ export function TeacherPicker({
           <SelectField
             label="Designation"
             value={value.designation}
+            options={designationOptions}
+            placeholder="Select designation"
             onChange={(designation) => onChange({ ...value, designation })}
-          >
-            <option value="">Select designation</option>
-            {DESIGNATIONS.map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
-          </SelectField>
+          />
           <div>
             <label
               htmlFor={`${label}-manual-unit`}
