@@ -45,7 +45,7 @@ import { createEmptyWorkspace, type LocalWorkspaceV1 } from './storage/migration
 import { TEMPLATE_DEFINITIONS } from './templates/registry';
 import { AboutModal } from './ui/AboutModal';
 import { CoverPreview } from './ui/CoverPreview';
-import { SelectField } from './ui/SelectField';
+import { SelectField, type SelectGroup } from './ui/SelectField';
 import { TeacherPicker } from './ui/TeacherPicker';
 import {
   isInAppBrowser,
@@ -84,7 +84,7 @@ export function App() {
   const logoInputRef = useRef<HTMLInputElement>(null);
   const backupInputRef = useRef<HTMLInputElement>(null);
 
-  const groupedUnits = useMemo(() => {
+  const unitGroups: readonly SelectGroup[] = useMemo(() => {
     const groups = new Map<string, UnitEntry[]>();
     for (const unit of JU_UNITS) {
       const label = unit.faculty ?? 'Standalone Institutes';
@@ -92,7 +92,10 @@ export function App() {
       list.push(unit);
       groups.set(label, list);
     }
-    return Array.from(groups.entries());
+    return Array.from(groups.entries()).map(([label, units]) => ({
+      label,
+      options: units.map((u) => ({ value: u.id, label: u.officialName, sublabel: u.shortName })),
+    }));
   }, []);
 
   useEffect(() => {
@@ -483,18 +486,11 @@ export function App() {
                 label="Department / Institute (All 38 JU Units)"
                 name="unitId"
                 value={doc.unitId}
+                groups={unitGroups}
+                searchable
+                searchPlaceholder="Search department or institute..."
                 onChange={(v) => handleUnitChange(v as UnitId)}
-              >
-                {groupedUnits.map(([facultyName, units]) => (
-                  <optgroup key={facultyName} label={facultyName}>
-                    {units.map((u) => (
-                      <option key={u.id} value={u.id}>
-                        {u.officialName}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </SelectField>
+              />
 
               <fieldset className="sm:col-span-2">
                 <legend className="text-xs font-semibold text-slate-700">Cover Page Type</legend>
@@ -718,6 +714,11 @@ export function App() {
                       label="Reuse Recent Course (saved locally)"
                       name="recent-course"
                       value=""
+                      placeholder="-- Pick a recent course --"
+                      options={unitCourseHistory.map((c) => ({
+                        value: c.courseCode,
+                        label: `${c.courseCode} — ${c.courseTitle}`,
+                      }))}
                       onChange={(code) => {
                         const found = unitCourseHistory.find((c) => c.courseCode === code);
                         if (found) {
@@ -728,14 +729,7 @@ export function App() {
                           }));
                         }
                       }}
-                    >
-                      <option value="">-- Pick a recent course --</option>
-                      {unitCourseHistory.map((c) => (
-                        <option key={`${c.unitId}-${c.courseCode}`} value={c.courseCode}>
-                          {c.courseCode} — {c.courseTitle}
-                        </option>
-                      ))}
-                    </SelectField>
+                    />
                   ) : null}
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -1038,7 +1032,11 @@ export function App() {
                       label="Course label style"
                       name="course-label-mode"
                       value={doc.options.courseLabelMode}
-                      selectClassName="text-xs py-1.5"
+                      buttonClassName="text-xs py-1.5"
+                      options={[
+                        { value: 'Course Code', label: 'Course Code' },
+                        { value: 'Course No.', label: 'Course No.' },
+                      ]}
                       onChange={(mode) =>
                         setDoc((prev) => ({
                           ...prev,
@@ -1048,10 +1046,7 @@ export function App() {
                           },
                         }))
                       }
-                    >
-                      <option value="Course Code">Course Code</option>
-                      <option value="Course No.">Course No.</option>
-                    </SelectField>
+                    />
                   </div>
 
                   <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3">
