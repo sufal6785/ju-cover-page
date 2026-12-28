@@ -351,7 +351,7 @@ ju-cover-page/
 - **Course Catalog (`C-02`):** Deferred — keep manual entry + local history until all JU departments publish syllabi.
 - **Bangla Cover Mode (`C-03`):** Added using self-hosted `Noto Serif Bengali` + HarfBuzz Print/Save as PDF + editable `.docx` (English continues using direct 1-page `@react-pdf/renderer` PDF).
 - **Print & Theme Options:** Color/B&W toggle, accent color picker, font family toggle, Day/Night UI mode.
-- **Git Workflow:** Feature subbranch (`feat/<name>`) -> build + tests -> merge to `main` only when green, with `Co-authored-by: Ayesha Jahan Esha <ayeshaesha2005@gmail.com>` on every commit.
+- **Git Workflow:** Feature subbranch (`feat/<name>`) -> build + tests -> merge to `main` only when green, with `Co-authored-by: Ayesha2891 <ayeshaesha2005@gmail.com>` on every commit.
 
 ### Pending / To Confirm Later
 1. **Accepted JU cover sample(s):** Owner will share real accepted cover page(s) later to fine-tune template spacing, labels, and defaults.

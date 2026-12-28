@@ -104,4 +104,4 @@ A change is **not done** until all checks pass:
 6. **Never commit a red state:** Lint, typecheck, and tests must pass before committing.
 7. **Never run `git add .` blindly:** Stage explicit file paths after reviewing `git status` and `git diff`.
 8. **Mandatory co-author trailer on EVERY commit:**
-   `Co-authored-by: Ayesha Jahan Esha <ayeshaesha2005@gmail.com>`
+   `Co-authored-by: Ayesha2891 <ayeshaesha2005@gmail.com>`
