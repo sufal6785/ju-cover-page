@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sufal6785.github.io/ju-cover-page/sitemap.xml

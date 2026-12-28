@@ -21,12 +21,27 @@ assert.match(
 assert.doesNotMatch(html, /'unsafe-eval'/, 'CSP must NOT allow JS unsafe-eval');
 assert.match(html, /\/ju-cover-page\//, 'Built index.html must use GitHub Pages subpath');
 
-// 2. Verify Workbox SW & manifest exist (NFR-03)
+// 2. Verify Workbox SW, manifest, and SEO assets exist (NFR-03)
 assert.ok(fs.existsSync(path.join(distDir, 'sw.js')), 'Missing Workbox sw.js');
 assert.ok(
   fs.existsSync(path.join(distDir, 'manifest.webmanifest')),
   'Missing manifest.webmanifest',
 );
+assert.ok(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'Missing sitemap.xml');
+assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')), 'Missing robots.txt');
+assert.ok(fs.existsSync(path.join(distDir, 'og-image.png')), 'Missing og-image.png');
+assert.match(
+  html,
+  /rel="canonical"\s+href="https:\/\/sufal6785\.github\.io\/ju-cover-page\/"/,
+  'Missing canonical URL',
+);
+assert.match(html, /property="og:title"/, 'Missing og:title');
+assert.match(html, /property="og:image"/, 'Missing og:image');
+assert.match(html, /name="twitter:card"/, 'Missing twitter:card');
+const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+assert.ok(ldMatch?.[1], 'Missing JSON-LD structured data');
+const ldJson = JSON.parse(ldMatch[1]);
+assert.equal(ldJson['@type'], 'WebApplication', 'JSON-LD @type must be WebApplication');
 
 // 3. Scan initial app assets for forbidden trackers/CDNs/external origins (TC-BUG-06)
 const assetsDir = path.join(distDir, 'assets');
