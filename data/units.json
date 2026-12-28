@@ -7,23 +7,93 @@
   },
   "units": [
     {
-      "id": "cse",
-      "shortName": "CSE",
-      "officialName": "Department of Computer Science and Engineering",
+      "id": "archaeology",
+      "shortName": "ARCH",
+      "officialName": "Department of Archaeology",
       "unitType": "department",
-      "faculty": "Faculty of Mathematical and Physical Sciences",
-      "headerLine": "Department of Computer Science and Engineering",
-      "officialUrl": "https://juniv.edu/department/cse",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of Archaeology",
+      "officialUrl": "https://juniv.edu/department/arch",
       "active": true
     },
     {
-      "id": "phy",
-      "shortName": "PHY",
-      "officialName": "Department of Physics",
+      "id": "bangla",
+      "shortName": "BAN",
+      "officialName": "Department of Bangla",
       "unitType": "department",
-      "faculty": "Faculty of Mathematical and Physical Sciences",
-      "headerLine": "Department of Physics",
-      "officialUrl": "https://juniv.edu/department/phy",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of Bangla",
+      "officialUrl": "https://juniv.edu/department/bangla",
+      "active": true
+    },
+    {
+      "id": "drama",
+      "shortName": "DD",
+      "officialName": "Department of Drama and Dramatics",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of Drama and Dramatics",
+      "officialUrl": "https://juniv.edu/department/drama",
+      "active": true
+    },
+    {
+      "id": "english",
+      "shortName": "ENG",
+      "officialName": "Department of English",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of English",
+      "officialUrl": "https://juniv.edu/department/eng",
+      "active": true
+    },
+    {
+      "id": "fineart",
+      "shortName": "FA",
+      "officialName": "Department of Fine Art",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of Fine Art",
+      "officialUrl": "https://juniv.edu/department/fa",
+      "active": true
+    },
+    {
+      "id": "history",
+      "shortName": "HIST",
+      "officialName": "Department of History",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of History",
+      "officialUrl": "https://juniv.edu/department/hist",
+      "active": true
+    },
+    {
+      "id": "ir",
+      "shortName": "IR",
+      "officialName": "Department of International Relations",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of International Relations",
+      "officialUrl": "https://juniv.edu/department/ir",
+      "active": true
+    },
+    {
+      "id": "jms",
+      "shortName": "JMS",
+      "officialName": "Department of Journalism and Media Studies",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of Journalism and Media Studies",
+      "officialUrl": "https://juniv.edu/department/jms",
+      "active": true
+    },
+    {
+      "id": "philosophy",
+      "shortName": "PHIL",
+      "officialName": "Department of Philosophy",
+      "unitType": "department",
+      "faculty": "Faculty of Arts and Humanities",
+      "headerLine": "Department of Philosophy",
+      "officialUrl": "https://juniv.edu/department/phil",
       "active": true
     },
     {
@@ -37,33 +107,13 @@
       "active": true
     },
     {
-      "id": "math",
-      "shortName": "MATH",
-      "officialName": "Department of Mathematics",
+      "id": "cse",
+      "shortName": "CSE",
+      "officialName": "Department of Computer Science and Engineering",
       "unitType": "department",
       "faculty": "Faculty of Mathematical and Physical Sciences",
-      "headerLine": "Department of Mathematics",
-      "officialUrl": "https://juniv.edu/department/math",
-      "active": true
-    },
-    {
-      "id": "geosc",
-      "shortName": "GEOSC",
-      "officialName": "Department of Geological Sciences",
-      "unitType": "department",
-      "faculty": "Faculty of Mathematical and Physical Sciences",
-      "headerLine": "Department of Geological Sciences",
-      "officialUrl": "https://juniv.edu/department/geosc",
-      "active": true
-    },
-    {
-      "id": "sds",
-      "shortName": "SDS",
-      "officialName": "Department of Statistics and Data Science",
-      "unitType": "department",
-      "faculty": "Faculty of Mathematical and Physical Sciences",
-      "headerLine": "Department of Statistics and Data Science",
-      "officialUrl": "https://juniv.edu/department/sds",
+      "headerLine": "Department of Computer Science and Engineering",
+      "officialUrl": "https://juniv.edu/department/cse",
       "active": true
     },
     {
@@ -77,6 +127,246 @@
       "active": true
     },
     {
+      "id": "geosc",
+      "shortName": "GEOSC",
+      "officialName": "Department of Geological Sciences",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Geological Sciences",
+      "officialUrl": "https://juniv.edu/department/geosc",
+      "active": true
+    },
+    {
+      "id": "math",
+      "shortName": "MATH",
+      "officialName": "Department of Mathematics",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Mathematics",
+      "officialUrl": "https://juniv.edu/department/math",
+      "active": true
+    },
+    {
+      "id": "phy",
+      "shortName": "PHY",
+      "officialName": "Department of Physics",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Physics",
+      "officialUrl": "https://juniv.edu/department/phy",
+      "active": true
+    },
+    {
+      "id": "sds",
+      "shortName": "SDS",
+      "officialName": "Department of Statistics and Data Science",
+      "unitType": "department",
+      "faculty": "Faculty of Mathematical and Physical Sciences",
+      "headerLine": "Department of Statistics and Data Science",
+      "officialUrl": "https://juniv.edu/department/sds",
+      "active": true
+    },
+    {
+      "id": "anthro",
+      "shortName": "ANTH",
+      "officialName": "Department of Anthropology",
+      "unitType": "department",
+      "faculty": "Faculty of Social Sciences",
+      "headerLine": "Department of Anthropology",
+      "officialUrl": "https://juniv.edu/department/anth",
+      "active": true
+    },
+    {
+      "id": "econ",
+      "shortName": "ECON",
+      "officialName": "Department of Economics",
+      "unitType": "department",
+      "faculty": "Faculty of Social Sciences",
+      "headerLine": "Department of Economics",
+      "officialUrl": "https://juniv.edu/department/econ",
+      "active": true
+    },
+    {
+      "id": "geography",
+      "shortName": "GEO",
+      "officialName": "Department of Geography & Environment",
+      "unitType": "department",
+      "faculty": "Faculty of Social Sciences",
+      "headerLine": "Department of Geography & Environment",
+      "officialUrl": "https://juniv.edu/department/geo",
+      "active": true
+    },
+    {
+      "id": "govpol",
+      "shortName": "GP",
+      "officialName": "Department of Government & Politics",
+      "unitType": "department",
+      "faculty": "Faculty of Social Sciences",
+      "headerLine": "Department of Government & Politics",
+      "officialUrl": "https://juniv.edu/department/gp",
+      "active": true
+    },
+    {
+      "id": "pubadmin",
+      "shortName": "PA",
+      "officialName": "Department of Public Administration",
+      "unitType": "department",
+      "faculty": "Faculty of Social Sciences",
+      "headerLine": "Department of Public Administration",
+      "officialUrl": "https://juniv.edu/department/pubadmin",
+      "active": true
+    },
+    {
+      "id": "urp",
+      "shortName": "URP",
+      "officialName": "Department of Urban & Regional Planning",
+      "unitType": "department",
+      "faculty": "Faculty of Social Sciences",
+      "headerLine": "Department of Urban & Regional Planning",
+      "officialUrl": "https://juniv.edu/department/urp",
+      "active": true
+    },
+    {
+      "id": "bmb",
+      "shortName": "BMB",
+      "officialName": "Department of Biochemistry & Molecular Biology",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Biochemistry & Molecular Biology",
+      "officialUrl": "https://juniv.edu/department/bmb",
+      "active": true
+    },
+    {
+      "id": "bge",
+      "shortName": "BGE",
+      "officialName": "Department of Biotechnology & Genetic Engineering",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Biotechnology & Genetic Engineering",
+      "officialUrl": "https://juniv.edu/department/bge",
+      "active": true
+    },
+    {
+      "id": "botany",
+      "shortName": "BOT",
+      "officialName": "Department of Botany",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Botany",
+      "officialUrl": "https://juniv.edu/department/bot",
+      "active": true
+    },
+    {
+      "id": "microbiology",
+      "shortName": "MIC",
+      "officialName": "Department of Microbiology",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Microbiology",
+      "officialUrl": "https://juniv.edu/department/micro",
+      "active": true
+    },
+    {
+      "id": "pharmacy",
+      "shortName": "PHARM",
+      "officialName": "Department of Pharmacy",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Pharmacy",
+      "officialUrl": "https://juniv.edu/department/pharm",
+      "active": true
+    },
+    {
+      "id": "phi",
+      "shortName": "PHI",
+      "officialName": "Department of Public Health and Informatics",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Public Health and Informatics",
+      "officialUrl": "https://juniv.edu/department/phi",
+      "active": true
+    },
+    {
+      "id": "zoology",
+      "shortName": "ZOO",
+      "officialName": "Department of Zoology",
+      "unitType": "department",
+      "faculty": "Faculty of Biological Sciences",
+      "headerLine": "Department of Zoology",
+      "officialUrl": "https://juniv.edu/department/zoo",
+      "active": true
+    },
+    {
+      "id": "ais",
+      "shortName": "AIS",
+      "officialName": "Department of Accounting and Information Systems",
+      "unitType": "department",
+      "faculty": "Faculty of Business Studies",
+      "headerLine": "Department of Accounting and Information Systems",
+      "officialUrl": "https://juniv.edu/department/ais",
+      "active": true
+    },
+    {
+      "id": "finance",
+      "shortName": "FIN",
+      "officialName": "Department of Finance & Banking",
+      "unitType": "department",
+      "faculty": "Faculty of Business Studies",
+      "headerLine": "Department of Finance & Banking",
+      "officialUrl": "https://juniv.edu/department/finance",
+      "active": true
+    },
+    {
+      "id": "management",
+      "shortName": "MGT",
+      "officialName": "Department of Management Studies",
+      "unitType": "department",
+      "faculty": "Faculty of Business Studies",
+      "headerLine": "Department of Management Studies",
+      "officialUrl": "https://juniv.edu/department/mgt",
+      "active": true
+    },
+    {
+      "id": "marketing",
+      "shortName": "MKT",
+      "officialName": "Department of Marketing",
+      "unitType": "department",
+      "faculty": "Faculty of Business Studies",
+      "headerLine": "Department of Marketing",
+      "officialUrl": "https://juniv.edu/department/mkt",
+      "active": true
+    },
+    {
+      "id": "law",
+      "shortName": "LAW",
+      "officialName": "Department of Law & Justice",
+      "unitType": "department",
+      "faculty": "Faculty of Law",
+      "headerLine": "Department of Law & Justice",
+      "officialUrl": "https://juniv.edu/department/law",
+      "active": true
+    },
+    {
+      "id": "iba",
+      "shortName": "IBA",
+      "officialName": "Institute of Business Administration",
+      "unitType": "institute",
+      "faculty": null,
+      "headerLine": "Institute of Business Administration",
+      "officialUrl": "https://juniv.edu/institute/iba",
+      "active": true
+    },
+    {
+      "id": "iclc",
+      "shortName": "ICLC",
+      "officialName": "Institute of Comparative Literature and Culture",
+      "unitType": "institute",
+      "faculty": null,
+      "headerLine": "Institute of Comparative Literature and Culture",
+      "officialUrl": "https://juniv.edu/institute/iclc",
+      "active": true
+    },
+    {
       "id": "iit",
       "shortName": "IIT",
       "officialName": "Institute of Information Technology",
@@ -84,6 +374,16 @@
       "faculty": null,
       "headerLine": "Institute of Information Technology",
       "officialUrl": "https://www.juniv.edu/institute/iit",
+      "active": true
+    },
+    {
+      "id": "irsgis",
+      "shortName": "IRS",
+      "officialName": "Institute of Remote Sensing and GIS",
+      "unitType": "institute",
+      "faculty": null,
+      "headerLine": "Institute of Remote Sensing and GIS",
+      "officialUrl": "https://juniv.edu/institute/irsgis",
       "active": true
     }
   ]
