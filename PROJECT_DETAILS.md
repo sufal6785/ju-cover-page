@@ -28,7 +28,7 @@
 | :--- | :--- | :--- |
 | **C-01** | **No roll-number parser** | Name, Roll, Registration No., Session, and Year/Semester are plain text inputs with loose validation only (non-empty where required, length cap, control-char stripping). Zero regex/substring inference. |
 | **C-02** | **No hardcoded course catalog** | Remove `data/courses/` entirely. Provide local IndexedDB course presets (auto-saved from user's own history) + CR share links to prevent retyping. |
-| **C-03** | **English-only (No Bangla)** | No Bangla font bundle or i18n required. Re-evaluate PDF renderer (see ADR-01: Typst WASM is no longer mandatory for HarfBuzz Bangla). Keep UTF-8/Unicode-safe input handling with a gentle non-blocking warning if non-Latin scripts are entered. |
+| **C-03** | **English + optional Bangla cover mode** | Updated 2026-12-28: English remains default; optional Bangla cover mode (`coverLanguage: 'en' | 'bn'`) uses a self-hosted SIL OFL `Noto Serif Bengali` font with HarfBuzz-shaped browser Print/Save as PDF and editable `.docx` export (avoiding broken conjuncts in `@react-pdf/renderer`). |
 | **C-04** | **Privacy-first (Zero telemetry / CDNs)** | Strict CSP (`default-src 'self'`; `connect-src 'self'`). All fonts, JS, and JSON catalogs are self-hosted in the static build. Zero analytics, zero ads, zero external font/WASM CDNs. |
 | **C-05** | **Clean-room build** | Author all code, CSS, templates, and schemas from scratch. Do not copy any file, asset, or SVG from either RUET repo; credit both only as research inspiration in `README.md`. |
 | **C-06** | **Unofficial tool & JU logo handling** | Show a permanent, visible disclaimer in footer/About (*"Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar University."*). Support both (a) a default site JU logo slot (prefer self-hosted image saved locally rather than external runtime hotlinking to preserve `C-04`/offline PWA; see Section 13) and (b) user-uploaded custom logo stored locally in IndexedDB. |
@@ -347,10 +347,11 @@ ju-cover-page/
 - **Project & Repo:** `JU Cover Page Generator` — `https://github.com/sufal6785/ju-cover-page`.
 - **Package Manager & Hosting:** `npm` + **GitHub Pages** (`https://sufal6785.github.io/ju-cover-page/`).
 - **Student Fields (5 only):** Name, Roll, Registration No., Session, Year/Semester (plus `groupText` in Group mode; no Roll parsing per `C-01`).
-- **Faculty Dropdown:** Seeded `data/teachers.json` across the 8 launch units, strictly filtered to the selected department/institute, with manual entry always available as an option.
-- **Exports in MVP:** Both **PDF** and editable **`.docx`**.
-- **Logo Options:** Dual support — default site JU logo slot + user-uploaded custom logo stored locally in IndexedDB.
-- **Git Workflow:** Feature subbranch (`feat/<name>`) -> build + tests -> merge to `main` only when green.
+- **Faculty Dropdown:** Seeded `data/teachers.json` across all 38 JU units (736 faculty + optional `nameBn` from both `juniv.edu` and `development.juniv.edu/bn`), with Non-Departmental / External toggle and manual entry always available.
+- **Course Catalog (`C-02`):** Deferred — keep manual entry + local history until all JU departments publish syllabi.
+- **Bangla Cover Mode (`C-03`):** Added using self-hosted `Noto Serif Bengali` + HarfBuzz Print/Save as PDF + editable `.docx` (English continues using direct 1-page `@react-pdf/renderer` PDF).
+- **Print & Theme Options:** Color/B&W toggle, accent color picker, font family toggle, Day/Night UI mode.
+- **Git Workflow:** Feature subbranch (`feat/<name>`) -> build + tests -> merge to `main` only when green, with `Co-authored-by: Ayesha Jahan Esha <ayeshaesha2005@gmail.com>` on every commit.
 
 ### Pending / To Confirm Later
 1. **Accepted JU cover sample(s):** Owner will share real accepted cover page(s) later to fine-tune template spacing, labels, and defaults.

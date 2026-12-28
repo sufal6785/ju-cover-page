@@ -13,7 +13,7 @@ Before writing or modifying any code, verify all six rules (`PROJECT_DETAILS.md`
 
 - [ ] **C-01 No roll-number parser:** Never derive unit, batch, session, or section from any roll or registration number. Plain text + loose validation only.
 - [ ] **C-02 No hardcoded course catalog:** Never bundle course codes/titles. Course fields are user-typed and reused only via local history/presets or share links.
-- [ ] **C-03 English-only (No Bangla):** No Bangla UI, data, or PDF fonts. Keep text handling Unicode-safe (never crash on non-Latin input).
+- [ ] **C-03 English + optional Bangla cover mode:** English is the default. Bangla cover mode uses a self-hosted `Noto Serif Bengali` font (zero external CDNs) and HarfBuzz-shaped browser Print/Save as PDF + editable `.docx` (never `@react-pdf/renderer` for Bangla conjuncts).
 - [ ] **C-04 Privacy-first:** Zero analytics, zero ads, zero third-party CDNs, zero runtime network calls carrying user data. All fonts/assets self-hosted; CSP enforced.
 - [ ] **C-05 Clean-room:** Never copy code, templates, logos, or assets from the RUET reference repos.
 - [ ] **C-06 Unofficial tool:** Preserve the visible *"Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar University."* disclaimer and follow Section 13 logo rules.
@@ -88,7 +88,7 @@ A change is **not done** until all checks pass:
 
 - Never parse roll/registration numbers to infer department, batch, session, or section (`C-01`, `TC-BUG-04`).
 - Never bundle course codes/titles (`C-02`).
-- Never add Bangla UI, Bangla data, or Bangla PDF font packs (`C-03`).
+- Never break Bangla conjuncts by routing Bangla cover exports through `@react-pdf/renderer` (`C-03`).
 - Never add analytics (Umami, GA), ads, Google Fonts, or CDN-loaded WASM/OCR (`C-04`, `TC-BUG-06`).
 - Never copy code, templates, logos, or assets from the RUET repos (`C-05`).
 - Never render a literal `"."` for empty fields (`TC-BUG-02`), `"NaN"` in dates/sessions (`TC-BUG-03`), wrong 2nd-teacher unit (`TC-BUG-05`), silent 2-page PDFs (`TC-BUG-01`), or block export in group mode (`TC-BUG-07`).
@@ -103,3 +103,5 @@ A change is **not done** until all checks pass:
 5. **Tests in the same commit:** Every feature or bug fix includes its unit/visual/E2E test in the same commit.
 6. **Never commit a red state:** Lint, typecheck, and tests must pass before committing.
 7. **Never run `git add .` blindly:** Stage explicit file paths after reviewing `git status` and `git diff`.
+8. **Mandatory co-author trailer on EVERY commit:**
+   `Co-authored-by: Ayesha Jahan Esha <ayeshaesha2005@gmail.com>`
