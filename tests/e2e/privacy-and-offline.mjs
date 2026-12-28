@@ -30,6 +30,15 @@ assert.ok(
 assert.ok(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'Missing sitemap.xml');
 assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')), 'Missing robots.txt');
 assert.ok(fs.existsSync(path.join(distDir, 'og-image.png')), 'Missing og-image.png');
+assert.ok(fs.existsSync(path.join(distDir, 'favicon.ico')), 'Missing favicon.ico');
+assert.ok(fs.existsSync(path.join(distDir, 'favicon-48x48.png')), 'Missing favicon-48x48.png');
+assert.ok(fs.existsSync(path.join(distDir, 'favicon-96x96.png')), 'Missing favicon-96x96.png');
+assert.ok(
+  fs.existsSync(path.join(distDir, 'apple-touch-icon.png')),
+  'Missing apple-touch-icon.png',
+);
+assert.ok(fs.existsSync(path.join(distDir, 'icon-192.png')), 'Missing icon-192.png');
+assert.ok(fs.existsSync(path.join(distDir, 'icon-512.png')), 'Missing icon-512.png');
 assert.match(
   html,
   /rel="canonical"\s+href="https:\/\/sufal6785\.github\.io\/ju-cover-page\/"/,
@@ -38,10 +47,17 @@ assert.match(
 assert.match(html, /property="og:title"/, 'Missing og:title');
 assert.match(html, /property="og:image"/, 'Missing og:image');
 assert.match(html, /name="twitter:card"/, 'Missing twitter:card');
-const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-assert.ok(ldMatch?.[1], 'Missing JSON-LD structured data');
-const ldJson = JSON.parse(ldMatch[1]);
-assert.equal(ldJson['@type'], 'WebApplication', 'JSON-LD @type must be WebApplication');
+const ldBlocks = Array.from(
+  html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+).map((m) => JSON.parse(m[1]));
+assert.ok(
+  ldBlocks.some((b) => b['@type'] === 'WebApplication'),
+  'Missing WebApplication JSON-LD structured data',
+);
+assert.ok(
+  ldBlocks.some((b) => b['@type'] === 'WebSite' && b.name === 'JU Cover Page Generator'),
+  'Missing WebSite JSON-LD structured data for Google site name',
+);
 
 // 3. Scan initial app assets for forbidden trackers/CDNs/external origins (TC-BUG-06)
 const assetsDir = path.join(distDir, 'assets');
