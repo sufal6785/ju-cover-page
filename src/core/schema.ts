@@ -17,7 +17,46 @@ export function sanitizeText(input: string, allowNewlines = false): string {
   return out;
 }
 
-export const UNIT_IDS = ['cse', 'phy', 'chem', 'math', 'geosc', 'sds', 'env', 'iit'] as const;
+export const UNIT_IDS = [
+  'archaeology',
+  'bangla',
+  'drama',
+  'english',
+  'fineart',
+  'history',
+  'ir',
+  'jms',
+  'philosophy',
+  'chem',
+  'cse',
+  'env',
+  'geosc',
+  'math',
+  'phy',
+  'sds',
+  'anthro',
+  'econ',
+  'geography',
+  'govpol',
+  'pubadmin',
+  'urp',
+  'bmb',
+  'bge',
+  'botany',
+  'microbiology',
+  'pharmacy',
+  'phi',
+  'zoology',
+  'ais',
+  'finance',
+  'management',
+  'marketing',
+  'law',
+  'iba',
+  'iclc',
+  'iit',
+  'irsgis',
+] as const;
 export const unitIdSchema = z.enum(UNIT_IDS);
 export type UnitId = z.infer<typeof unitIdSchema>;
 
@@ -44,7 +83,7 @@ export const unitsCatalogSchema = z.object({
     name: z.string().min(3),
     location: z.string().min(3),
   }),
-  units: z.array(unitEntrySchema).length(8),
+  units: z.array(unitEntrySchema).length(38),
 });
 
 export type UnitEntry = z.infer<typeof unitEntrySchema>;

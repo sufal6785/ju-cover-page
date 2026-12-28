@@ -6,6 +6,7 @@ import {
   Eye,
   FileText,
   GraduationCap,
+  Info,
   Link2,
   Printer,
   Share2,
@@ -24,6 +25,7 @@ import {
   type LogoMode,
   sanitizeText,
   type TemplateId,
+  type UnitEntry,
   type UnitId,
 } from './core/schema';
 import { applySharePayload, decodeShareLink, encodeShareLink } from './core/share-link';
@@ -41,7 +43,9 @@ import {
 } from './storage/db';
 import { createEmptyWorkspace, type LocalWorkspaceV1 } from './storage/migrations';
 import { TEMPLATE_DEFINITIONS } from './templates/registry';
+import { AboutModal } from './ui/AboutModal';
 import { CoverPreview } from './ui/CoverPreview';
+import { SelectField } from './ui/SelectField';
 import { TeacherPicker } from './ui/TeacherPicker';
 import {
   isInAppBrowser,
@@ -50,6 +54,11 @@ import {
   tryShareFile,
 } from './ui/utils';
 import { YearSemesterPicker } from './ui/YearSemesterPicker';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 type EditorTab = 'student' | 'course' | 'teacher' | 'options';
 
@@ -65,6 +74,8 @@ export function App() {
   const [workspace, setWorkspace] = useState<LocalWorkspaceV1>(() => createEmptyWorkspace());
   const [activeTab, setActiveTab] = useState<EditorTab>('student');
   const [showMobilePreview, setShowMobilePreview] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [inAppBannerOpen, setInAppBannerOpen] = useState(() => isInAppBrowser());
   const [toast, setToast] = useState<{ kind: 'ok' | 'warn' | 'err'; text: string } | null>(null);
   const [busyExport, setBusyExport] = useState<'pdf' | 'docx' | null>(null);
@@ -72,6 +83,33 @@ export function App() {
   const [profileLabel, setProfileLabel] = useState('My JU Profile');
   const logoInputRef = useRef<HTMLInputElement>(null);
   const backupInputRef = useRef<HTMLInputElement>(null);
+
+  const groupedUnits = useMemo(() => {
+    const groups = new Map<string, UnitEntry[]>();
+    for (const unit of JU_UNITS) {
+      const label = unit.faculty ?? 'Standalone Institutes';
+      const list = groups.get(label) ?? [];
+      list.push(unit);
+      groups.set(label, list);
+    }
+    return Array.from(groups.entries());
+  }, []);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  };
 
   const showToast = useCallback((kind: 'ok' | 'warn' | 'err', text: string) => {
     setToast({ kind, text });
@@ -341,41 +379,52 @@ export function App() {
             </div>
           </div>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={handleCopyShareLink}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              onClick={() => setAboutOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50"
             >
-              <Link2 className="h-3.5 w-3.5" />
-              Copy Class Link
+              <Info className="h-3.5 w-3.5 text-teal-800" />
+              <span>About</span>
             </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              Print
-            </button>
-            <button
-              type="button"
-              disabled={busyExport !== null}
-              onClick={handleExportDocx}
-              className="inline-flex items-center gap-1.5 rounded-md border border-teal-800 bg-white px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-50 disabled:opacity-50"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              {busyExport === 'docx' ? 'Building…' : 'Download DOCX'}
-            </button>
-            <button
-              type="button"
-              disabled={busyExport !== null}
-              onClick={() => handleExportPdf(false)}
-              className="inline-flex items-center gap-1.5 rounded-md bg-teal-900 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
-            >
-              <Download className="h-3.5 w-3.5" />
-              {busyExport === 'pdf' ? 'Generating…' : 'Download PDF'}
-            </button>
+
+            <div className="hidden items-center gap-2 lg:flex">
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50"
+              >
+                <Link2 className="h-3.5 w-3.5" />
+                Copy Class Link
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                Print
+              </button>
+              <button
+                type="button"
+                disabled={busyExport !== null}
+                onClick={handleExportDocx}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-teal-800 bg-white px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-50 disabled:opacity-50"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                {busyExport === 'docx' ? 'Building…' : 'Download DOCX'}
+              </button>
+              <button
+                type="button"
+                disabled={busyExport !== null}
+                onClick={() => handleExportPdf(false)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-teal-900 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {busyExport === 'pdf' ? 'Generating…' : 'Download PDF'}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -429,20 +478,23 @@ export function App() {
         <div className="no-print space-y-4 lg:col-span-5">
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-xs font-semibold text-slate-700 sm:col-span-2">
-                Department / Institute
-                <select
-                  value={doc.unitId}
-                  onChange={(e) => handleUnitChange(e.target.value as UnitId)}
-                  className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-                >
-                  {JU_UNITS.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.officialName}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <SelectField
+                className="sm:col-span-2"
+                label="Department / Institute (All 38 JU Units)"
+                name="unitId"
+                value={doc.unitId}
+                onChange={(v) => handleUnitChange(v as UnitId)}
+              >
+                {groupedUnits.map(([facultyName, units]) => (
+                  <optgroup key={facultyName} label={facultyName}>
+                    {units.map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.officialName}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </SelectField>
 
               <fieldset className="sm:col-span-2">
                 <legend className="text-xs font-semibold text-slate-700">Cover Page Type</legend>
@@ -662,32 +714,28 @@ export function App() {
               {activeTab === 'course' ? (
                 <div className="space-y-3">
                   {unitCourseHistory.length > 0 ? (
-                    <label className="block text-xs font-medium text-slate-700">
-                      Reuse Recent Course (saved locally)
-                      <select
-                        defaultValue=""
-                        onChange={(e) => {
-                          const found = unitCourseHistory.find(
-                            (c) => c.courseCode === e.target.value,
-                          );
-                          if (found) {
-                            setDoc((prev) => ({
-                              ...prev,
-                              courseCode: found.courseCode,
-                              courseTitle: found.courseTitle,
-                            }));
-                          }
-                        }}
-                        className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
-                      >
-                        <option value="">-- Pick a recent course --</option>
-                        {unitCourseHistory.map((c) => (
-                          <option key={`${c.unitId}-${c.courseCode}`} value={c.courseCode}>
-                            {c.courseCode} — {c.courseTitle}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
+                    <SelectField
+                      label="Reuse Recent Course (saved locally)"
+                      name="recent-course"
+                      value=""
+                      onChange={(code) => {
+                        const found = unitCourseHistory.find((c) => c.courseCode === code);
+                        if (found) {
+                          setDoc((prev) => ({
+                            ...prev,
+                            courseCode: found.courseCode,
+                            courseTitle: found.courseTitle,
+                          }));
+                        }
+                      }}
+                    >
+                      <option value="">-- Pick a recent course --</option>
+                      {unitCourseHistory.map((c) => (
+                        <option key={`${c.unitId}-${c.courseCode}`} value={c.courseCode}>
+                          {c.courseCode} — {c.courseTitle}
+                        </option>
+                      ))}
+                    </SelectField>
                   ) : null}
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -986,25 +1034,24 @@ export function App() {
                       />
                       Include CO/PO &amp; marks assessment table
                     </label>
-                    <label className="block pt-1 font-medium">
-                      Course label style
-                      <select
-                        value={doc.options.courseLabelMode}
-                        onChange={(e) =>
-                          setDoc((prev) => ({
-                            ...prev,
-                            options: {
-                              ...prev.options,
-                              courseLabelMode: e.target.value as 'Course Code' | 'Course No.',
-                            },
-                          }))
-                        }
-                        className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-                      >
-                        <option value="Course Code">Course Code</option>
-                        <option value="Course No.">Course No.</option>
-                      </select>
-                    </label>
+                    <SelectField
+                      label="Course label style"
+                      name="course-label-mode"
+                      value={doc.options.courseLabelMode}
+                      selectClassName="text-xs py-1.5"
+                      onChange={(mode) =>
+                        setDoc((prev) => ({
+                          ...prev,
+                          options: {
+                            ...prev.options,
+                            courseLabelMode: mode as 'Course Code' | 'Course No.',
+                          },
+                        }))
+                      }
+                    >
+                      <option value="Course Code">Course Code</option>
+                      <option value="Course No.">Course No.</option>
+                    </SelectField>
                   </div>
 
                   <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3">
@@ -1143,13 +1190,38 @@ export function App() {
         </div>
       </div>
 
-      {/* Persistent unofficial disclaimer (C-06) */}
+      {/* Persistent unofficial disclaimer (C-06) + About & Offline guide link */}
       <footer className="no-print mx-auto mt-8 max-w-7xl border-t border-slate-200 px-4 pt-4 text-center text-xs text-slate-500">
         <p>
           Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar
           University. All data stays locally in your browser.
         </p>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setAboutOpen(true)}
+            className="cursor-pointer font-medium text-teal-800 underline underline-offset-2 hover:text-teal-950"
+          >
+            About &amp; How to Use Offline
+          </button>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://github.com/sufal6785/ju-cover-page"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+          >
+            GitHub
+          </a>
+        </div>
       </footer>
+
+      <AboutModal
+        open={aboutOpen}
+        onClose={() => setAboutOpen(false)}
+        canInstall={Boolean(installPrompt)}
+        onInstall={handleInstallApp}
+      />
     </div>
   );
 }

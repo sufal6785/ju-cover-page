@@ -11,13 +11,16 @@ import { sanitizeText } from '../../src/core/schema';
 import { validateCoverDocument } from '../../src/core/validation';
 
 describe('units.json catalog', () => {
-  it('contains all 8 verified JU units with exact official names', () => {
-    expect(JU_UNITS).toHaveLength(8);
+  it('contains all 38 verified JU units with exact official names', () => {
+    expect(JU_UNITS).toHaveLength(38);
     expect(formatUnitHeader('geosc')).toBe('Department of Geological Sciences');
     expect(formatUnitHeader('env')).toBe('Department of Environmental Sciences');
     expect(formatUnitHeader('sds')).toBe('Department of Statistics and Data Science');
     expect(formatUnitHeader('iit')).toBe('Institute of Information Technology');
-    expect(formatUnitHeader('iit')).not.toMatch(/^Department of/i);
+    expect(formatUnitHeader('iba')).toBe('Institute of Business Administration');
+    for (const unit of JU_UNITS.filter((u) => u.unitType === 'institute')) {
+      expect(unit.headerLine).not.toMatch(/^Department of/i);
+    }
   });
 });
 
