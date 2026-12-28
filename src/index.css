@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Noto Serif Bengali";
+  src: url("./assets/fonts/NotoSerifBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Bengali";
+  src: url("./assets/fonts/NotoSerifBengali-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   button,
   a,
@@ -19,10 +37,20 @@
   }
 }
 
+/* Note: Vite automatically prefixes url("./...") or base path — ensure GH Pages subpath works cleanly. */
+.cover-sheet-bw {
+  filter: grayscale(100%) contrast(1.08);
+}
+
 @media print {
   @page {
     size: A4;
     margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
   }
 
   .no-print {
@@ -33,7 +61,19 @@
     box-shadow: none !important;
     border: none !important;
     margin: 0 !important;
+    transform: none !important;
     width: 210mm !important;
-    min-height: 297mm !important;
+    height: 297mm !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .print-wrapper-reset {
+    height: auto !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }

@@ -146,9 +146,18 @@ describe('auto-fit tiers & date formatter', () => {
     expect(FIT_TIERS).toHaveLength(5);
   });
 
-  it('formats ISO dates without NaN', () => {
+  it('formats ISO dates without NaN (English & Bangla)', () => {
     expect(formatDisplayDate('2026-12-28')).toBe('28 December 2026');
+    expect(formatDisplayDate('2026-12-28', 'bn')).toBe('২৮ ডিসেম্বর ২০২৬');
     expect(formatDisplayDate('')).toBe('');
     expect(formatDisplayDate('invalid-date')).not.toContain('NaN');
+  });
+
+  it('provides verified Bangla headerLineBn for all 38 JU units', () => {
+    for (const unit of JU_UNITS) {
+      expect(unit.headerLineBn.length).toBeGreaterThan(2);
+    }
+    expect(formatUnitHeader('bangla', 'bn')).toBe('বাংলা বিভাগ');
+    expect(formatUnitHeader('iit', 'bn')).toBe('ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি');
   });
 });

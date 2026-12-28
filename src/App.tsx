@@ -8,8 +8,10 @@ import {
   GraduationCap,
   Info,
   Link2,
+  Moon,
   Printer,
   Share2,
+  Sun,
   Trash2,
   Upload,
   User,
@@ -17,12 +19,20 @@ import {
   X,
 } from 'lucide-react';
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createDefaultCoverDocument, formatUnitHeader, JU_UNITS } from './core/defaults';
+import {
+  createDefaultCoverDocument,
+  formatDesignation,
+  formatUnitHeader,
+  JU_UNITS,
+} from './core/defaults';
 import {
   COVER_TYPES,
   type CoverDocument,
+  type CoverLanguage,
   type CoverType,
+  type FontFamilyChoice,
   type LogoMode,
+  type PrintMode,
   sanitizeText,
   type TemplateId,
   type UnitEntry,
@@ -42,7 +52,7 @@ import {
   upsertProfile,
 } from './storage/db';
 import { createEmptyWorkspace, type LocalWorkspaceV1 } from './storage/migrations';
-import { TEMPLATE_DEFINITIONS } from './templates/registry';
+import { ACCENT_SWATCHES, TEMPLATE_DEFINITIONS } from './templates/registry';
 import { AboutModal } from './ui/AboutModal';
 import { CoverPreview } from './ui/CoverPreview';
 import { SelectField, type SelectGroup } from './ui/SelectField';
@@ -75,7 +85,24 @@ export function App() {
   const [activeTab, setActiveTab] = useState<EditorTab>('student');
   const [showMobilePreview, setShowMobilePreview] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return window.localStorage.getItem('ju-cover-theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', darkMode);
+    try {
+      window.localStorage.setItem('ju-cover-theme', darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [darkMode]);
   const [inAppBannerOpen, setInAppBannerOpen] = useState(() => isInAppBrowser());
   const [toast, setToast] = useState<{ kind: 'ok' | 'warn' | 'err'; text: string } | null>(null);
   const [busyExport, setBusyExport] = useState<'pdf' | 'docx' | null>(null);
@@ -185,13 +212,28 @@ export function App() {
   };
 
   const handleUnitChange = (unitId: UnitId) => {
-    const header = formatUnitHeader(unitId);
+    const header = formatUnitHeader(unitId, doc.options.coverLanguage);
     setDoc((prev) => ({
       ...prev,
       unitId,
       teachers: prev.teachers.map((t, idx) =>
         idx === 0 ? { name: '', designation: '', unitName: header } : t,
       ),
+    }));
+  };
+
+  const handleLanguageChange = (nextLang: CoverLanguage) => {
+    setDoc((prev) => ({
+      ...prev,
+      teachers: prev.teachers.map((t) => ({
+        ...t,
+        designation: t.designation ? formatDesignation(t.designation, nextLang) : '',
+        unitName:
+          t.unitName === formatUnitHeader(prev.unitId, prev.options.coverLanguage)
+            ? formatUnitHeader(prev.unitId, nextLang)
+            : t.unitName,
+      })),
+      options: { ...prev.options, coverLanguage: nextLang },
     }));
   };
 
@@ -247,6 +289,15 @@ export function App() {
     if (!validation.isValid) {
       setShowErrors(true);
       showToast('err', 'Please fill the highlighted required fields before exporting.');
+      return;
+    }
+    if (doc.options.coverLanguage === 'bn') {
+      await recordExportHistory();
+      showToast(
+        'ok',
+        'Opening Print / Save as PDF for crisp Bangla conjuncts (select "Save as PDF"). Or click DOCX for an editable Word file.',
+      );
+      window.setTimeout(() => window.print(), 250);
       return;
     }
     setBusyExport('pdf');
@@ -365,8 +416,8 @@ export function App() {
   const unitCourseHistory = workspace.courseHistory.filter((c) => c.unitId === doc.unitId);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-24 lg:pb-8">
-      <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div className="min-h-screen bg-slate-50 pb-24 transition-colors duration-150 lg:pb-8 dark:bg-slate-950">
+      <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-0.5 shadow-2xs ring-1 ring-slate-200">
@@ -377,10 +428,10 @@ export function App() {
               />
             </div>
             <div>
-              <h1 className="text-base font-bold leading-tight text-slate-900 sm:text-lg">
+              <h1 className="text-base font-bold leading-tight text-slate-900 sm:text-lg dark:text-slate-100">
                 JU Cover Page Generator
               </h1>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Offline-ready · Zero tracking · A4 PDF &amp; DOCX
               </p>
             </div>
@@ -389,10 +440,19 @@ export function App() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setAboutOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50"
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={darkMode ? 'Light mode' : 'Dark mode'}
+              onClick={() => setDarkMode((prev) => !prev)}
+              className="inline-flex cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white p-2 text-slate-700 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              <Info className="h-3.5 w-3.5 text-teal-800" />
+              {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+            >
+              <Info className="h-3.5 w-3.5 text-teal-800 dark:text-teal-400" />
               <span>About</span>
             </button>
 
@@ -504,16 +564,48 @@ export function App() {
                       key={ct}
                       type="button"
                       onClick={() => updateDoc('coverType', ct)}
-                      className={`rounded-md border px-2 py-1.5 text-xs font-medium transition ${
+                      className={`cursor-pointer rounded-md border px-2 py-1.5 text-xs font-medium transition ${
                         doc.coverType === ct
                           ? 'border-teal-900 bg-teal-900 text-white'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                          : 'border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:bg-slate-50'
                       }`}
                     >
                       {COVER_TYPE_LABELS[ct]}
                     </button>
                   ))}
                 </div>
+              </fieldset>
+
+              <fieldset className="sm:col-span-2">
+                <legend className="text-xs font-semibold text-slate-700">Cover Language</legend>
+                <div className="mt-1 grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      { id: 'en', label: 'English (Direct 1-Page PDF + DOCX)' },
+                      { id: 'bn', label: 'বাংলা (Print-to-PDF + DOCX)' },
+                    ] as Array<{ id: CoverLanguage; label: string }>
+                  ).map((lang) => (
+                    <button
+                      key={lang.id}
+                      type="button"
+                      onClick={() => handleLanguageChange(lang.id)}
+                      className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold transition ${
+                        doc.options.coverLanguage === lang.id
+                          ? 'border-teal-900 bg-teal-900 text-white'
+                          : 'border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
+                {doc.options.coverLanguage === 'bn' ? (
+                  <p className="mt-1.5 rounded-md bg-teal-50 px-2.5 py-1.5 text-[11px] text-teal-950 ring-1 ring-teal-200">
+                    Bangla mode uses self-hosted <strong>Noto Serif Bengali</strong> with HarfBuzz
+                    shaping — click <strong>Download PDF</strong> to open Print / Save as PDF, or{' '}
+                    <strong>DOCX</strong> for an editable Word file.
+                  </p>
+                ) : null}
               </fieldset>
             </div>
           </div>
@@ -849,11 +941,12 @@ export function App() {
                       doc.coverType === 'thesis-project' ? 'Supervisor *' : 'Primary Teacher *'
                     }
                     unitId={doc.unitId}
+                    language={doc.options.coverLanguage}
                     value={
                       doc.teachers[0] ?? {
                         name: '',
                         designation: '',
-                        unitName: formatUnitHeader(doc.unitId),
+                        unitName: formatUnitHeader(doc.unitId, doc.options.coverLanguage),
                       }
                     }
                     onChange={(next) => {
@@ -869,6 +962,7 @@ export function App() {
                     <TeacherPicker
                       label="Second Teacher (optional)"
                       unitId={doc.unitId}
+                      language={doc.options.coverLanguage}
                       value={doc.teachers[1]}
                       onChange={(next) => {
                         setDoc((prev) => ({
@@ -936,6 +1030,129 @@ export function App() {
                       ))}
                     </div>
                   </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <fieldset>
+                      <legend className="mb-1 text-xs font-semibold text-slate-700">
+                        Print Style
+                      </legend>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {(
+                          [
+                            { id: 'color', label: 'Color' },
+                            { id: 'bw', label: 'B&W Print' },
+                          ] as Array<{ id: PrintMode; label: string }>
+                        ).map((pm) => (
+                          <button
+                            key={pm.id}
+                            type="button"
+                            onClick={() =>
+                              setDoc((prev) => ({
+                                ...prev,
+                                options: { ...prev.options, printMode: pm.id },
+                              }))
+                            }
+                            className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
+                              doc.options.printMode === pm.id
+                                ? 'border-teal-900 bg-teal-900 text-white'
+                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {pm.label}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <fieldset>
+                      <legend className="mb-1 text-xs font-semibold text-slate-700">
+                        Font Family (English)
+                      </legend>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {(
+                          [
+                            { id: 'serif', label: 'Serif (Times)' },
+                            { id: 'sans', label: 'Modern Sans' },
+                          ] as Array<{ id: FontFamilyChoice; label: string }>
+                        ).map((ff) => (
+                          <button
+                            key={ff.id}
+                            type="button"
+                            onClick={() =>
+                              setDoc((prev) => ({
+                                ...prev,
+                                options: { ...prev.options, fontFamily: ff.id },
+                              }))
+                            }
+                            className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
+                              doc.options.fontFamily === ff.id
+                                ? 'border-teal-900 bg-teal-900 text-white'
+                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {ff.label}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  {doc.options.printMode === 'color' ? (
+                    <fieldset className="space-y-1.5">
+                      <legend className="text-xs font-semibold text-slate-700">Accent Color</legend>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {ACCENT_SWATCHES.map((sw) => {
+                          const isSelected = doc.options.accentColor === sw.hex;
+                          return (
+                            <button
+                              key={sw.id}
+                              type="button"
+                              aria-label={`Accent color ${sw.label}`}
+                              title={sw.label}
+                              onClick={() =>
+                                setDoc((prev) => ({
+                                  ...prev,
+                                  options: { ...prev.options, accentColor: sw.hex },
+                                }))
+                              }
+                              className={`h-7 w-7 cursor-pointer rounded-full border-2 transition ${
+                                isSelected
+                                  ? 'scale-110 border-slate-900 ring-2 ring-teal-500/40'
+                                  : 'border-white shadow-sm ring-1 ring-slate-300'
+                              }`}
+                              style={{ backgroundColor: sw.hex }}
+                            />
+                          );
+                        })}
+                        <input
+                          type="color"
+                          aria-label="Custom accent color"
+                          value={doc.options.accentColor ?? '#007a78'}
+                          onChange={(e) =>
+                            setDoc((prev) => ({
+                              ...prev,
+                              options: { ...prev.options, accentColor: e.target.value },
+                            }))
+                          }
+                          className="h-7 w-9 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
+                        />
+                        {doc.options.accentColor ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setDoc((prev) => ({
+                                ...prev,
+                                options: { ...prev.options, accentColor: undefined },
+                              }))
+                            }
+                            className="cursor-pointer text-[11px] font-medium text-slate-500 underline hover:text-slate-800"
+                          >
+                            Reset
+                          </button>
+                        ) : null}
+                      </div>
+                    </fieldset>
+                  ) : null}
 
                   <div className="space-y-2">
                     <span className="block text-xs font-semibold text-slate-700">

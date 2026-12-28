@@ -5,4 +5,4 @@ Load and follow `.agent/skills/ju-cover-page/SKILL.md` for workflows, non-negoti
 Respect all six non-negotiable rules (`C-01`..`C-06`): no roll parsing, no course catalog (`C-02` kept until full JU syllabi are published), optional English + Bangla cover mode (`C-03`), privacy-first, clean-room, unofficial disclaimer.
 Use `npm`, build each feature on a dedicated subbranch (`feat/<name>`), run all tests until green, and only then merge into `main`.
 Include this exact trailer on EVERY commit:
-`Co-authored-by: Ayesha Jahan Esha <ayeshaesha2005@gmail.com>`
+`Co-authored-by: Ayesha2891 <ayeshaesha2005@gmail.com>`

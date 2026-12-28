@@ -44,6 +44,19 @@ function dataUrlToImageBytes(dataUrl: string): {
 }
 
 function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
+  const isBw = vm.printMode === 'bw';
+  const font =
+    vm.language === 'bn'
+      ? 'Noto Serif Bengali'
+      : vm.fontFamily === 'sans'
+        ? 'Calibri'
+        : 'Times New Roman';
+  const accentHex = vm.accentColor.replace('#', '');
+  const teacherHex = isBw ? '111827' : '1E3A5F';
+  const cellBg = isBw ? 'FFFFFF' : 'F3FAFA';
+  const slBg = isBw ? 'E5E7EB' : accentHex;
+  const headerTextColor = isBw ? 'FFFFFF' : '111827';
+
   const children: Array<Paragraph | Table> = [
     new Paragraph({
       alignment: AlignmentType.CENTER,
@@ -53,7 +66,7 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
           text: vm.compactItemHeading,
           bold: true,
           size: 28,
-          font: 'Times New Roman',
+          font,
         }),
       ],
     }),
@@ -62,10 +75,10 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
       spacing: { after: vm.subtitle ? 80 : 340 },
       children: [
         new TextRun({
-          text: vm.title ? `Title: ${vm.title}` : 'Title:',
+          text: vm.title ? `${vm.titleLabelText}: ${vm.title}` : `${vm.titleLabelText}:`,
           bold: true,
           size: 30,
-          font: 'Times New Roman',
+          font,
         }),
       ],
     }),
@@ -76,41 +89,39 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 320 },
-        children: [
-          new TextRun({ text: vm.subtitle, italics: true, size: 24, font: 'Times New Roman' }),
-        ],
+        children: [new TextRun({ text: vm.subtitle, italics: true, size: 24, font })],
       }),
     );
   }
 
-  if (vm.courseTitleValue) {
+  if (vm.courseTitleLine) {
     children.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 60 },
         children: [
           new TextRun({
-            text: `Course title: ${vm.courseTitleValue}`,
+            text: vm.courseTitleLine,
             italics: true,
             size: 24,
-            font: 'Times New Roman',
+            font,
           }),
         ],
       }),
     );
   }
 
-  if (vm.courseCodeValue) {
+  if (vm.courseCodeLine) {
     children.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 60 },
         children: [
           new TextRun({
-            text: `${vm.courseLabelMode === 'Course No.' ? 'Course no.' : 'Course code'}: ${vm.courseCodeValue}`,
+            text: vm.courseCodeLine,
             italics: true,
             size: 24,
-            font: 'Times New Roman',
+            font,
           }),
         ],
       }),
@@ -127,7 +138,7 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
             text: vm.yearSemesterLine,
             italics: true,
             size: 24,
-            font: 'Times New Roman',
+            font,
           }),
         ],
       }),
@@ -144,7 +155,7 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
             text: vm.dateOfExperimentLine,
             bold: true,
             size: 24,
-            font: 'Times New Roman',
+            font,
           }),
         ],
       }),
@@ -161,7 +172,7 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
             text: vm.dateOfSubmissionLine,
             bold: true,
             size: 24,
-            font: 'Times New Roman',
+            font,
           }),
         ],
       }),
@@ -193,10 +204,10 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
       spacing: { after: 160 },
       children: [
         new TextRun({
-          text: vm.isThesis ? 'Supervised by-' : 'Submitted to-',
+          text: vm.submittedToHeadingCompact,
           bold: true,
           size: 26,
-          font: 'Times New Roman',
+          font,
         }),
       ],
     }),
@@ -208,7 +219,7 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
         new Paragraph({
           alignment: AlignmentType.CENTER,
           spacing: { before: 100, after: 100 },
-          children: [new TextRun({ text: '&', bold: true, size: 26, font: 'Times New Roman' })],
+          children: [new TextRun({ text: '&', bold: true, size: 26, font })],
         }),
       );
     }
@@ -222,8 +233,8 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
               text: teacher.name,
               bold: true,
               size: 25,
-              color: '1E3A5F',
-              font: 'Times New Roman',
+              color: teacherHex,
+              font,
             }),
           ],
         }),
@@ -239,8 +250,8 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
               text: teacher.designation,
               italics: true,
               size: 23,
-              color: '1E3A5F',
-              font: 'Times New Roman',
+              color: teacherHex,
+              font,
             }),
           ],
         }),
@@ -256,8 +267,8 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
               text: teacher.unitName,
               italics: true,
               size: 23,
-              color: '1E3A5F',
-              font: 'Times New Roman',
+              color: teacherHex,
+              font,
             }),
           ],
         }),
@@ -269,11 +280,11 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
         spacing: { after: 40 },
         children: [
           new TextRun({
-            text: `${vm.universityName}, Savar, Dhaka-1342`,
+            text: `${vm.universityName}, ${vm.universityLocation}`,
             italics: true,
             size: 23,
-            color: '1E3A5F',
-            font: 'Times New Roman',
+            color: teacherHex,
+            font,
           }),
         ],
       }),
@@ -298,7 +309,7 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
       children: [
         new Paragraph({
           alignment: AlignmentType.CENTER,
-          children: [new TextRun({ text, bold: true, color, size: 22, font: 'Times New Roman' })],
+          children: [new TextRun({ text, bold: true, color, size: 22, font })],
         }),
       ],
     });
@@ -312,24 +323,27 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
       children: [
         new Paragraph({
           alignment: AlignmentType.CENTER,
-          children: [new TextRun({ text: text || ' ', bold, size: 22, font: 'Times New Roman' })],
+          children: [new TextRun({ text: text || ' ', bold, size: 22, font })],
         }),
       ],
     });
 
   const headerCells = [
-    mkHead('Sl', slW, '0B1215', 'FFFFFF'),
-    mkHead('Class Roll', rollW, '007A78', '111827'),
+    mkHead(vm.tableHeaders.sl, slW, '0B1215', 'FFFFFF'),
+    mkHead(vm.tableHeaders.roll, rollW, accentHex, headerTextColor),
   ];
-  if (vm.showRegColumn) headerCells.push(mkHead('Reg. No.', regW, '007A78', '111827'));
-  if (vm.showSessionColumn) headerCells.push(mkHead('Session', sessW, '007A78', '111827'));
-  headerCells.push(mkHead('Name', nameW, '007A78', '111827'));
+  if (vm.showRegColumn)
+    headerCells.push(mkHead(vm.tableHeaders.regNo, regW, accentHex, headerTextColor));
+  if (vm.showSessionColumn) {
+    headerCells.push(mkHead(vm.tableHeaders.session, sessW, accentHex, headerTextColor));
+  }
+  headerCells.push(mkHead(vm.tableHeaders.name, nameW, accentHex, headerTextColor));
 
   const dataRows = vm.studentTableRows.map((row) => {
-    const cells = [mkBody(row.sl, slW, '0E7470', true), mkBody(row.roll, rollW, 'F3FAFA')];
-    if (vm.showRegColumn) cells.push(mkBody(row.registrationNo, regW, 'F3FAFA'));
-    if (vm.showSessionColumn) cells.push(mkBody(row.session, sessW, 'F3FAFA'));
-    cells.push(mkBody(row.name, nameW, 'F3FAFA'));
+    const cells = [mkBody(row.sl, slW, slBg, true), mkBody(row.roll, rollW, cellBg)];
+    if (vm.showRegColumn) cells.push(mkBody(row.registrationNo, regW, cellBg));
+    if (vm.showSessionColumn) cells.push(mkBody(row.session, sessW, cellBg));
+    cells.push(mkBody(row.name, nameW, cellBg));
     return new TableRow({ children: cells });
   });
 
@@ -343,20 +357,18 @@ function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
       alignment: AlignmentType.CENTER,
       spacing: { before: 420, after: 20 },
       border: {
-        top: { color: '3B6EA5', size: 14, style: BorderStyle.SINGLE, space: 8 },
+        top: { color: accentHex, size: 14, style: BorderStyle.SINGLE, space: 8 },
       },
-      children: [new TextRun({ text: vm.unitHeader, size: 20, font: 'Times New Roman' })],
+      children: [new TextRun({ text: vm.unitHeader, size: 20, font })],
     }),
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { after: 20 },
-      children: [new TextRun({ text: vm.universityName, size: 20, font: 'Times New Roman' })],
+      children: [new TextRun({ text: vm.universityName, size: 20, font })],
     }),
     new Paragraph({
       alignment: AlignmentType.CENTER,
-      children: [
-        new TextRun({ text: vm.universityAddressLine, size: 20, font: 'Times New Roman' }),
-      ],
+      children: [new TextRun({ text: vm.universityAddressLine, size: 20, font })],
     }),
   );
 
@@ -375,8 +387,7 @@ export async function exportCoverToDocx(
   },
 ): Promise<DocxExportResult> {
   const vm = buildCoverViewModel(doc, options);
-  const template = getTemplateDefinition(doc.templateId);
-  const accentHex = template.accentColor.replace('#', '');
+  const accentHex = vm.accentColor.replace('#', '');
   const filename = buildExportFilename(doc, 'docx');
 
   let bodyChildren: Array<Paragraph | Table>;
@@ -384,6 +395,7 @@ export async function exportCoverToDocx(
   if (doc.templateId === 'ju-accepted') {
     bodyChildren = buildAcceptedJuChildren(vm);
   } else {
+    const template = getTemplateDefinition(doc.templateId);
     const headerChildren: Paragraph[] = [];
 
     if (vm.resolvedLogoDataUrl) {

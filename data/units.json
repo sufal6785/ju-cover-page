@@ -14,7 +14,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of Archaeology",
       "officialUrl": "https://juniv.edu/department/arch",
-      "active": true
+      "active": true,
+      "headerLineBn": "প্রত্নতত্ত্ব বিভাগ"
     },
     {
       "id": "bangla",
@@ -24,7 +25,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of Bangla",
       "officialUrl": "https://juniv.edu/department/bangla",
-      "active": true
+      "active": true,
+      "headerLineBn": "বাংলা বিভাগ"
     },
     {
       "id": "drama",
@@ -34,7 +36,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of Drama and Dramatics",
       "officialUrl": "https://juniv.edu/department/drama",
-      "active": true
+      "active": true,
+      "headerLineBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
     },
     {
       "id": "english",
@@ -44,7 +47,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of English",
       "officialUrl": "https://juniv.edu/department/eng",
-      "active": true
+      "active": true,
+      "headerLineBn": "ইংরেজি বিভাগ"
     },
     {
       "id": "fineart",
@@ -54,7 +58,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of Fine Art",
       "officialUrl": "https://juniv.edu/department/fa",
-      "active": true
+      "active": true,
+      "headerLineBn": "চারুকলা বিভাগ"
     },
     {
       "id": "history",
@@ -64,7 +69,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of History",
       "officialUrl": "https://juniv.edu/department/hist",
-      "active": true
+      "active": true,
+      "headerLineBn": "ইতিহাস বিভাগ"
     },
     {
       "id": "ir",
@@ -74,7 +80,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of International Relations",
       "officialUrl": "https://juniv.edu/department/ir",
-      "active": true
+      "active": true,
+      "headerLineBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
     },
     {
       "id": "jms",
@@ -84,7 +91,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of Journalism and Media Studies",
       "officialUrl": "https://juniv.edu/department/jms",
-      "active": true
+      "active": true,
+      "headerLineBn": "জার্নালিজম অ্যান্ড মিডিয়া স্টাডিজ বিভাগ"
     },
     {
       "id": "philosophy",
@@ -94,7 +102,8 @@
       "faculty": "Faculty of Arts and Humanities",
       "headerLine": "Department of Philosophy",
       "officialUrl": "https://juniv.edu/department/phil",
-      "active": true
+      "active": true,
+      "headerLineBn": "দর্শন বিভাগ"
     },
     {
       "id": "chem",
@@ -104,7 +113,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Chemistry",
       "officialUrl": "https://juniv.edu/department/chem",
-      "active": true
+      "active": true,
+      "headerLineBn": "রসায়ন বিভাগ"
     },
     {
       "id": "cse",
@@ -114,7 +124,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Computer Science and Engineering",
       "officialUrl": "https://juniv.edu/department/cse",
-      "active": true
+      "active": true,
+      "headerLineBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
     },
     {
       "id": "env",
@@ -124,7 +135,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Environmental Sciences",
       "officialUrl": "https://juniv.edu/department/env",
-      "active": true
+      "active": true,
+      "headerLineBn": "পরিবেশ বিজ্ঞান বিভাগ"
     },
     {
       "id": "geosc",
@@ -134,7 +146,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Geological Sciences",
       "officialUrl": "https://juniv.edu/department/geosc",
-      "active": true
+      "active": true,
+      "headerLineBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
     },
     {
       "id": "math",
@@ -144,7 +157,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Mathematics",
       "officialUrl": "https://juniv.edu/department/math",
-      "active": true
+      "active": true,
+      "headerLineBn": "গণিত বিভাগ"
     },
     {
       "id": "phy",
@@ -154,7 +168,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Physics",
       "officialUrl": "https://juniv.edu/department/phy",
-      "active": true
+      "active": true,
+      "headerLineBn": "পদার্থবিজ্ঞান বিভাগ"
     },
     {
       "id": "sds",
@@ -164,7 +179,8 @@
       "faculty": "Faculty of Mathematical and Physical Sciences",
       "headerLine": "Department of Statistics and Data Science",
       "officialUrl": "https://juniv.edu/department/sds",
-      "active": true
+      "active": true,
+      "headerLineBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
     },
     {
       "id": "anthro",
@@ -174,7 +190,8 @@
       "faculty": "Faculty of Social Sciences",
       "headerLine": "Department of Anthropology",
       "officialUrl": "https://juniv.edu/department/anth",
-      "active": true
+      "active": true,
+      "headerLineBn": "নৃবিজ্ঞান বিভাগ"
     },
     {
       "id": "econ",
@@ -184,7 +201,8 @@
       "faculty": "Faculty of Social Sciences",
       "headerLine": "Department of Economics",
       "officialUrl": "https://juniv.edu/department/econ",
-      "active": true
+      "active": true,
+      "headerLineBn": "অর্থনীতি বিভাগ"
     },
     {
       "id": "geography",
@@ -194,7 +212,8 @@
       "faculty": "Faculty of Social Sciences",
       "headerLine": "Department of Geography & Environment",
       "officialUrl": "https://juniv.edu/department/geo",
-      "active": true
+      "active": true,
+      "headerLineBn": "ভূগোল ও পরিবেশ বিভাগ"
     },
     {
       "id": "govpol",
@@ -204,7 +223,8 @@
       "faculty": "Faculty of Social Sciences",
       "headerLine": "Department of Government & Politics",
       "officialUrl": "https://juniv.edu/department/gp",
-      "active": true
+      "active": true,
+      "headerLineBn": "সরকার ও রাজনীতি বিভাগ"
     },
     {
       "id": "pubadmin",
@@ -214,7 +234,8 @@
       "faculty": "Faculty of Social Sciences",
       "headerLine": "Department of Public Administration",
       "officialUrl": "https://juniv.edu/department/pubadmin",
-      "active": true
+      "active": true,
+      "headerLineBn": "লোক প্রশাসন বিভাগ"
     },
     {
       "id": "urp",
@@ -224,7 +245,8 @@
       "faculty": "Faculty of Social Sciences",
       "headerLine": "Department of Urban & Regional Planning",
       "officialUrl": "https://juniv.edu/department/urp",
-      "active": true
+      "active": true,
+      "headerLineBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
     },
     {
       "id": "bmb",
@@ -234,7 +256,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Biochemistry & Molecular Biology",
       "officialUrl": "https://juniv.edu/department/bmb",
-      "active": true
+      "active": true,
+      "headerLineBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
     },
     {
       "id": "bge",
@@ -244,7 +267,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Biotechnology & Genetic Engineering",
       "officialUrl": "https://juniv.edu/department/bge",
-      "active": true
+      "active": true,
+      "headerLineBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
     },
     {
       "id": "botany",
@@ -254,7 +278,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Botany",
       "officialUrl": "https://juniv.edu/department/bot",
-      "active": true
+      "active": true,
+      "headerLineBn": "উদ্ভিদবিজ্ঞান বিভাগ"
     },
     {
       "id": "microbiology",
@@ -264,7 +289,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Microbiology",
       "officialUrl": "https://juniv.edu/department/micro",
-      "active": true
+      "active": true,
+      "headerLineBn": "মাইক্রোবায়োলজি বিভাগ"
     },
     {
       "id": "pharmacy",
@@ -274,7 +300,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Pharmacy",
       "officialUrl": "https://juniv.edu/department/pharm",
-      "active": true
+      "active": true,
+      "headerLineBn": "ফার্মেসি বিভাগ"
     },
     {
       "id": "phi",
@@ -284,7 +311,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Public Health and Informatics",
       "officialUrl": "https://juniv.edu/department/phi",
-      "active": true
+      "active": true,
+      "headerLineBn": "পাবলিক হেলথ অ্যান্ড ইনফরমেটিক্স বিভাগ"
     },
     {
       "id": "zoology",
@@ -294,7 +322,8 @@
       "faculty": "Faculty of Biological Sciences",
       "headerLine": "Department of Zoology",
       "officialUrl": "https://juniv.edu/department/zoo",
-      "active": true
+      "active": true,
+      "headerLineBn": "প্রাণিবিদ্যা বিভাগ"
     },
     {
       "id": "ais",
@@ -304,7 +333,8 @@
       "faculty": "Faculty of Business Studies",
       "headerLine": "Department of Accounting and Information Systems",
       "officialUrl": "https://juniv.edu/department/ais",
-      "active": true
+      "active": true,
+      "headerLineBn": "অ্যাকাউন্টিং অ্যান্ড ইনফরমেশন সিস্টেমস বিভাগ"
     },
     {
       "id": "finance",
@@ -314,7 +344,8 @@
       "faculty": "Faculty of Business Studies",
       "headerLine": "Department of Finance & Banking",
       "officialUrl": "https://juniv.edu/department/finance",
-      "active": true
+      "active": true,
+      "headerLineBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ"
     },
     {
       "id": "management",
@@ -324,7 +355,8 @@
       "faculty": "Faculty of Business Studies",
       "headerLine": "Department of Management Studies",
       "officialUrl": "https://juniv.edu/department/mgt",
-      "active": true
+      "active": true,
+      "headerLineBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ"
     },
     {
       "id": "marketing",
@@ -334,7 +366,8 @@
       "faculty": "Faculty of Business Studies",
       "headerLine": "Department of Marketing",
       "officialUrl": "https://juniv.edu/department/mkt",
-      "active": true
+      "active": true,
+      "headerLineBn": "মার্কেটিং বিভাগ"
     },
     {
       "id": "law",
@@ -344,7 +377,8 @@
       "faculty": "Faculty of Law",
       "headerLine": "Department of Law & Justice",
       "officialUrl": "https://juniv.edu/department/law",
-      "active": true
+      "active": true,
+      "headerLineBn": "আইন ও বিচার বিভাগ"
     },
     {
       "id": "iba",
@@ -354,7 +388,8 @@
       "faculty": null,
       "headerLine": "Institute of Business Administration",
       "officialUrl": "https://juniv.edu/institute/iba",
-      "active": true
+      "active": true,
+      "headerLineBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
     },
     {
       "id": "iclc",
@@ -364,7 +399,8 @@
       "faculty": null,
       "headerLine": "Institute of Comparative Literature and Culture",
       "officialUrl": "https://juniv.edu/institute/iclc",
-      "active": true
+      "active": true,
+      "headerLineBn": "ইনস্টিটিউট অব কম্প্যারেটিভ লিটারেচার অ্যান্ড কালচার"
     },
     {
       "id": "iit",
@@ -374,7 +410,8 @@
       "faculty": null,
       "headerLine": "Institute of Information Technology",
       "officialUrl": "https://www.juniv.edu/institute/iit",
-      "active": true
+      "active": true,
+      "headerLineBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি"
     },
     {
       "id": "irsgis",
@@ -384,7 +421,8 @@
       "faculty": null,
       "headerLine": "Institute of Remote Sensing and GIS",
       "officialUrl": "https://juniv.edu/institute/irsgis",
-      "active": true
+      "active": true,
+      "headerLineBn": "ইনস্টিটিউট অব রিমোট সেন্সিং অ্যান্ড জিআইএস"
     }
   ]
 }

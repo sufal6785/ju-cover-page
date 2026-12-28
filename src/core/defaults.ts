@@ -20,8 +20,30 @@ export function getUnitById(id: UnitId): UnitEntry {
  * Formats the cover page unit header line cleanly.
  * Guarantees `Institute of Information Technology` never gets prefixed with "Department of".
  */
-export function formatUnitHeader(unitId: UnitId): string {
-  return getUnitById(unitId).headerLine;
+export function formatUnitHeader(unitId: UnitId, language: 'en' | 'bn' = 'en'): string {
+  const unit = getUnitById(unitId);
+  return language === 'bn' ? unit.headerLineBn : unit.headerLine;
+}
+
+export const DESIGNATION_BN_MAP: Record<string, string> = {
+  Lecturer: 'প্রভাষক',
+  'Assistant Professor': 'সহকারী অধ্যাপক',
+  'Associate Professor': 'সহযোগী অধ্যাপক',
+  Professor: 'অধ্যাপক',
+  Other: 'শিক্ষক',
+};
+
+export function formatDesignation(designation: string, language: 'en' | 'bn' = 'en'): string {
+  if (language === 'bn') {
+    return DESIGNATION_BN_MAP[designation] ?? designation;
+  }
+  return designation;
+}
+
+const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'] as const;
+
+export function toBanglaDigits(input: string): string {
+  return input.replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
 }
 
 export function getCoverTypeLabel(coverType: CoverType): {
@@ -97,11 +119,14 @@ export function createDefaultCoverDocument(unitId: UnitId = 'cse'): CoverDocumen
       logoMode: 'site',
       showAssessmentTable: false,
       courseLabelMode: 'Course Code',
+      coverLanguage: 'en',
+      printMode: 'color',
+      fontFamily: 'serif',
     },
   };
 }
 
-export function formatDisplayDate(isoDate: string): string {
+export function formatDisplayDate(isoDate: string, language: 'en' | 'bn' = 'en'): string {
   if (!isoDate) return '';
   const parts = isoDate.split('-');
   if (parts.length !== 3) return isoDate;
@@ -110,6 +135,25 @@ export function formatDisplayDate(isoDate: string): string {
   const day = Number(parts[2]);
   if (!Number.isFinite(year) || !Number.isFinite(monthIdx) || !Number.isFinite(day)) {
     return isoDate;
+  }
+  if (language === 'bn') {
+    const monthsBn = [
+      'জানুয়ারি',
+      'ফেব্রুয়ারি',
+      'মার্চ',
+      'এপ্রিল',
+      'মে',
+      'জুন',
+      'জুলাই',
+      'আগস্ট',
+      'সেপ্টেম্বর',
+      'অক্টোবর',
+      'নভেম্বর',
+      'ডিসেম্বর',
+    ];
+    const mBn = monthsBn[monthIdx];
+    if (!mBn) return isoDate;
+    return `${toBanglaDigits(String(day).padStart(2, '0'))} ${mBn} ${toBanglaDigits(String(year))}`;
   }
   const months = [
     'January',

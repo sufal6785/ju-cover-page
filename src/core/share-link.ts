@@ -1,9 +1,13 @@
 import { deflateSync, inflateSync } from 'fflate';
 import { z } from 'zod';
 import {
+  accentColorSchema,
   type CoverDocument,
   courseLabelModeSchema,
+  coverLanguageSchema,
   coverTypeSchema,
+  fontFamilySchema,
+  printModeSchema,
   sanitizeText,
   teacherInfoSchema,
   templateIdSchema,
@@ -39,6 +43,10 @@ export const sharePayloadV1Schema = z
       logoMode: z.enum(['none', 'site']),
       showAssessmentTable: z.boolean(),
       courseLabelMode: courseLabelModeSchema,
+      coverLanguage: coverLanguageSchema.default('en'),
+      printMode: printModeSchema.default('color'),
+      accentColor: accentColorSchema.optional(),
+      fontFamily: fontFamilySchema.default('serif'),
     }),
   })
   .strict();
@@ -89,6 +97,10 @@ export function extractSharePayload(doc: CoverDocument): SharePayloadV1 {
       logoMode: doc.options.logoMode === 'upload' ? 'none' : doc.options.logoMode,
       showAssessmentTable: doc.options.showAssessmentTable,
       courseLabelMode: doc.options.courseLabelMode,
+      coverLanguage: doc.options.coverLanguage,
+      printMode: doc.options.printMode,
+      accentColor: doc.options.accentColor,
+      fontFamily: doc.options.fontFamily,
     },
   };
 }
