@@ -11,7 +11,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rajibais",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অ্যাকাউন্টিং অ্যান্ড ইনফরমেশন সিস্টেমস বিভাগ"
+      "departmentNameBn": "অ্যাকাউন্টিং অ্যান্ড ইনফরমেশন সিস্টেমস বিভাগ",
+      "nameBn": "ড. মোঃ সালাহ উদ্দিন রাজিব"
     },
     {
       "id": "ais-mahadehasan-dipu",
@@ -189,7 +190,8 @@
       "sourceUrl": "https://juniv.edu/teachers/parthoju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নৃবিজ্ঞান বিভাগ"
+      "departmentNameBn": "নৃবিজ্ঞান বিভাগ",
+      "nameBn": "ড. রঞ্জন সাহা পার্থ"
     },
     {
       "id": "anthro-hasanashraf",
@@ -200,7 +202,8 @@
       "sourceUrl": "https://juniv.edu/teachers/hasanashraf",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নৃবিজ্ঞান বিভাগ"
+      "departmentNameBn": "নৃবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ হাসান আশরাফ"
     },
     {
       "id": "anthro-sumonmahmud",
@@ -235,7 +238,8 @@
       "sourceUrl": "https://juniv.edu/teachers/appolloju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নৃবিজ্ঞান বিভাগ"
+      "departmentNameBn": "নৃবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ ছিদ্দিকুর রহমান"
     },
     {
       "id": "anthro-m-taslima",
@@ -258,7 +262,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nasir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নৃবিজ্ঞান বিভাগ"
+      "departmentNameBn": "নৃবিজ্ঞান বিভাগ",
+      "nameBn": "মোহাম্মদ নাসির উদ্দিন"
     },
     {
       "id": "anthro-rashedaakhtar",
@@ -281,7 +286,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rezwana",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নৃবিজ্ঞান বিভাগ"
+      "departmentNameBn": "নৃবিজ্ঞান বিভাগ",
+      "nameBn": "ড. রেজওয়ানা করিম স্নিগ্ধা"
     },
     {
       "id": "anthro-sferdous70",
@@ -292,7 +298,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sferdous70",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নৃবিজ্ঞান বিভাগ"
+      "departmentNameBn": "নৃবিজ্ঞান বিভাগ",
+      "nameBn": "ড. সাঈদ ফেরদৌস"
     },
     {
       "id": "anthro-aklima-ripa",
@@ -371,7 +378,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ahmbulbul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. বুলবুল আহমেদ"
     },
     {
       "id": "archaeology-profmokammal",
@@ -382,7 +390,8 @@
       "sourceUrl": "https://juniv.edu/teachers/profmokammal",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. মো. মোকাম্মেল হোসেন ভূঁইয়া"
     },
     {
       "id": "archaeology-shahnawaz7b",
@@ -404,7 +413,8 @@
       "sourceUrl": "https://juniv.edu/teachers/prfmrkhan_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোঃ মোস্তাফিজুর রহমান খান"
     },
     {
       "id": "archaeology-smkamrulahsan",
@@ -426,7 +436,8 @@
       "sourceUrl": "https://juniv.edu/teachers/smh",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. সীমা হক"
     },
     {
       "id": "archaeology-jsingh",
@@ -437,7 +448,8 @@
       "sourceUrl": "https://juniv.edu/teachers/jsingh",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. জয়ন্ত সিংহ রায়"
     },
     {
       "id": "archaeology-maliha-ahmed",
@@ -448,7 +460,8 @@
       "sourceUrl": "https://juniv.edu/teachers/maliha_ahmed",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "মালিহা নার্গিস আহমেদ"
     },
     {
       "id": "archaeology-masoodimranmannu",
@@ -471,7 +484,8 @@
       "sourceUrl": "https://juniv.edu/teachers/zamiju29",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোঃ মিজানুর রহমান"
     },
     {
       "id": "archaeology-ashitju",
@@ -482,7 +496,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ashitju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. অসিত বরণ পাল"
     },
     {
       "id": "archaeology-mozammelhoque",
@@ -493,7 +508,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mozammelhoque",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোঃ মোজাম্মেল হক"
     },
     {
       "id": "archaeology-rupa-arch-ju",
@@ -504,7 +520,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rupa_arch_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. রূপালী আক্তার"
     },
     {
       "id": "archaeology-zulkernines",
@@ -527,7 +544,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sufirahman1964",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ"
+      "departmentNameBn": "প্রত্নতত্ত্ব বিভাগ",
+      "nameBn": "ড. সুফি মোস্তাফিজুর রহমান"
     },
     {
       "id": "archaeology-swadhin",
@@ -605,7 +623,8 @@
       "sourceUrl": "https://juniv.edu/teachers/abu.dayen",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. এ এস এম আবু দায়েন"
     },
     {
       "id": "bangla-kahaly-bangla",
@@ -640,7 +659,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rejaul.karim",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. মোহাম্মদ রেজাউল করিম তালুকদার"
     },
     {
       "id": "bangla-sajjad-islam",
@@ -651,7 +671,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sajjad.islam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. মোহাম্মদ সাজ্জাদুল ইসলাম"
     },
     {
       "id": "bangla-nahid-juniv-bangla",
@@ -674,7 +695,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nazmul24.bangla",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. নাজমুল হাসান তালুকদার"
     },
     {
       "id": "bangla-prithila",
@@ -697,7 +719,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rezwana.abedin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. রেজওয়ানা আবেদীন"
     },
     {
       "id": "bangla-lucky-shamima",
@@ -720,7 +743,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sohana.bilquis",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. সোহানা বিলকিস"
     },
     {
       "id": "bangla-khorshed-bangla",
@@ -731,7 +755,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khorshed.bangla",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. মোঃ খোরশেদ আলম"
     },
     {
       "id": "bangla-khandakarshamim28",
@@ -742,7 +767,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khandakarshamim28",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. খন্দকার শামীম আহমেদ"
     },
     {
       "id": "bangla-farhana-akhtar",
@@ -753,7 +779,8 @@
       "sourceUrl": "https://juniv.edu/teachers/farhana.akhtar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. ফারহানা আখতার"
     },
     {
       "id": "bangla-tasnuma",
@@ -764,7 +791,8 @@
       "sourceUrl": "https://juniv.edu/teachers/tasnuma",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বাংলা বিভাগ"
+      "departmentNameBn": "বাংলা বিভাগ",
+      "nameBn": "ড. তাসনুমা জামান"
     },
     {
       "id": "bangla-ahasan-ju-84",
@@ -864,7 +892,8 @@
       "sourceUrl": "https://juniv.edu/teachers/borhan-bmb",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. বোরহান উদ্দিন"
     },
     {
       "id": "bmb-farhamatin",
@@ -875,7 +904,8 @@
       "sourceUrl": "https://juniv.edu/teachers/farhamatin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. ফারহা মতিন জুলিয়ানা"
     },
     {
       "id": "bmb-shahjalal-bmb",
@@ -886,7 +916,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shahjalal-bmb",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. হুসাইন মোঃ শাহজালাল"
     },
     {
       "id": "bmb-ashrafulhasan",
@@ -908,7 +939,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ibrahim_bmb",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ ইব্রাহীম হোসেন"
     },
     {
       "id": "bmb-mahbubul-morshed",
@@ -919,7 +951,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahbubul.morshed",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ মাহবুবুল মোর্শেদ"
     },
     {
       "id": "bmb-ansarymu-ju",
@@ -930,7 +963,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ansarymu.ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ মেসবাহ উদ্দিন আনসারী"
     },
     {
       "id": "bmb-sabirhossain",
@@ -953,7 +987,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shahdat",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ শাহাদাত হোসেন"
     },
     {
       "id": "bmb-nkarim",
@@ -964,7 +999,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nkarim",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. নূরুল করিম"
     },
     {
       "id": "bmb-salina",
@@ -975,7 +1011,8 @@
       "sourceUrl": "https://juniv.edu/teachers/salina",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. সেলিনা আক্তার"
     },
     {
       "id": "bmb-drsahmed-bmbju",
@@ -986,7 +1023,8 @@
       "sourceUrl": "https://juniv.edu/teachers/drsahmed_bmbju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. সোহেল আহমেদ"
     },
     {
       "id": "bmb-sbanik",
@@ -997,7 +1035,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sbanik",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. সুব্রত বনিক"
     },
     {
       "id": "bmb-taslima-bmb",
@@ -1008,7 +1047,8 @@
       "sourceUrl": "https://juniv.edu/teachers/taslima_bmb",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. তাসলিমা নাহার"
     },
     {
       "id": "bmb-drmikhalil",
@@ -1019,7 +1059,8 @@
       "sourceUrl": "https://juniv.edu/teachers/drmikhalil",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ ইব্রাহীম খলিল"
     },
     {
       "id": "bmb-azizbmb",
@@ -1030,7 +1071,8 @@
       "sourceUrl": "https://juniv.edu/teachers/azizbmb",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "প্রাণরসায়ন ও অণুপ্রাণ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আজিজুর রহমান"
     },
     {
       "id": "bmb-aparvin",
@@ -1176,7 +1218,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rkarimcu",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ রেজাউল করিম"
     },
     {
       "id": "bge-zahidul",
@@ -1187,7 +1230,8 @@
       "sourceUrl": "https://juniv.edu/teachers/zahidul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ জাহিদুল ইসলাম"
     },
     {
       "id": "bge-rahmanms",
@@ -1198,7 +1242,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rahmanms",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোহাম্মদ শাহেদুর রহমান"
     },
     {
       "id": "bge-zohoraus",
@@ -1209,7 +1254,8 @@
       "sourceUrl": "https://juniv.edu/teachers/zohoraus",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. উম্মে সালমা যোহরা"
     },
     {
       "id": "bge-sharifhossain",
@@ -1220,7 +1266,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sharifhossain",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ শরিফ হোসেন"
     },
     {
       "id": "bge-ziniaislam",
@@ -1231,7 +1278,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ziniaislam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "বায়োটেকনোলজি অ্যান্ড জেনেটিক ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. জিনিয়া ইসলাম"
     },
     {
       "id": "bge-farah-shamma",
@@ -1320,7 +1368,8 @@
       "sourceUrl": "https://juniv.edu/teachers/aparna",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. অপর্ণা শীল"
     },
     {
       "id": "botany-aawjdu",
@@ -1331,7 +1380,8 @@
       "sourceUrl": "https://juniv.edu/teachers/aawjdu",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. আসমা আহমেদ ওয়ারেছী"
     },
     {
       "id": "botany-faahmed",
@@ -1342,7 +1392,8 @@
       "sourceUrl": "https://juniv.edu/teachers/faahmed",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. ফখরুদ্দীন আলী আহমদ"
     },
     {
       "id": "botany-gazibot-ju",
@@ -1353,7 +1404,8 @@
       "sourceUrl": "https://juniv.edu/teachers/gazibot_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. গাজী মোশাররফ হোসেন"
     },
     {
       "id": "botany-mmrahman1518",
@@ -1364,7 +1416,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mmrahman1518",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ মাহফুজুর রহমান"
     },
     {
       "id": "botany-mahalim21",
@@ -1375,7 +1428,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahalim21",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ আব্দুল হালিম"
     },
     {
       "id": "botany-mnabotju",
@@ -1386,7 +1440,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mnabotju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ নূহু আলম"
     },
     {
       "id": "botany-shahin",
@@ -1397,7 +1452,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shahin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ শাহীনুর কবীর"
     },
     {
       "id": "botany-talim",
@@ -1408,7 +1464,8 @@
       "sourceUrl": "https://juniv.edu/teachers/talim",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাঃ তালিম হোসেন"
     },
     {
       "id": "botany-kamal",
@@ -1419,7 +1476,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kamal",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ কামাল হোসেন"
     },
     {
       "id": "botany-nahid-akhtar98",
@@ -1430,7 +1488,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nahid_akhtar98",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. নাহিদ আখতার"
     },
     {
       "id": "botany-nazmul-alam65",
@@ -1441,7 +1500,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nazmul.alam65",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. নাজমুল আলম"
     },
     {
       "id": "botany-shilpirasheda",
@@ -1452,7 +1512,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shilpirasheda",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. রাশেদা ইয়াসমিন শিল্পী"
     },
     {
       "id": "botany-saleh",
@@ -1463,7 +1524,8 @@
       "sourceUrl": "https://juniv.edu/teachers/saleh",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. ছালেহ আহাম্মদ খান"
     },
     {
       "id": "botany-himelbotju",
@@ -1474,7 +1536,8 @@
       "sourceUrl": "https://juniv.edu/teachers/himelbotju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "মাহবুবুল কবির হিমেল"
     },
     {
       "id": "botany-mmsbot",
@@ -1485,7 +1548,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mmsbot",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মনিরুজ্জামান শিকদার"
     },
     {
       "id": "botany-snjolly",
@@ -1496,7 +1560,8 @@
       "sourceUrl": "https://juniv.edu/teachers/snjolly",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ"
+      "departmentNameBn": "উদ্ভিদবিজ্ঞান বিভাগ",
+      "nameBn": "ড. শামীমা নাসরীন জলি"
     },
     {
       "id": "botany-raihan",
@@ -1595,7 +1660,8 @@
       "sourceUrl": "https://juniv.edu/teachers/dmshafiqul.islam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. ডি এম শফিকুল ইসলাম"
     },
     {
       "id": "chem-khurshida-khayer",
@@ -1606,7 +1672,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khurshida_khayer",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. খুরশিদা খায়ের"
     },
     {
       "id": "chem-ksaha",
@@ -1617,7 +1684,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ksaha",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. কৌশিক সাহা"
     },
     {
       "id": "chem-mkabir",
@@ -1640,7 +1708,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ahoque_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ এনামুল হক"
     },
     {
       "id": "chem-mamiah",
@@ -1663,7 +1732,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ataur_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ আতাউর রহমান"
     },
     {
       "id": "chem-awladchem",
@@ -1674,7 +1744,8 @@
       "sourceUrl": "https://juniv.edu/teachers/awladchem",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ আওলাদ হোসেন"
     },
     {
       "id": "chem-mislamchem",
@@ -1685,7 +1756,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mislamchem",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ মিনারুল ইসলাম"
     },
     {
       "id": "chem-chemamun",
@@ -1696,7 +1768,8 @@
       "sourceUrl": "https://juniv.edu/teachers/chemamun",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোহাম্মদ মামুন হোসেন"
     },
     {
       "id": "chem-shahed7",
@@ -1707,7 +1780,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shahed7",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ আব্দুল্লাহ খান"
     },
     {
       "id": "chem-naharn",
@@ -1718,7 +1792,8 @@
       "sourceUrl": "https://juniv.edu/teachers/naharn",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. নুরুন্নাহার"
     },
     {
       "id": "chem-shishir-ghosh",
@@ -1729,7 +1804,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shishir.ghosh",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. শিশির ঘোষ"
     },
     {
       "id": "chem-ksubarna-ju",
@@ -1740,7 +1816,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ksubarna_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. সুবর্ণা কর্মকার"
     },
     {
       "id": "chem-tahmina-haque75",
@@ -1762,7 +1839,8 @@
       "sourceUrl": "https://juniv.edu/teachers/tksaha_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. তপন কুমার সাহা"
     },
     {
       "id": "chem-sabur",
@@ -1773,7 +1851,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sabur",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ আবদুস সবুর"
     },
     {
       "id": "chem-k-hossain-ju",
@@ -1784,7 +1863,8 @@
       "sourceUrl": "https://juniv.edu/teachers/k_hossain_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ কামাল হোসেন"
     },
     {
       "id": "chem-mtrchem",
@@ -1807,7 +1887,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mrahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আমিনুর রহমান"
     },
     {
       "id": "chem-enamullah",
@@ -1818,7 +1899,8 @@
       "sourceUrl": "https://juniv.edu/teachers/enamullah",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ এনামউল্যা"
     },
     {
       "id": "chem-abser",
@@ -1829,7 +1911,8 @@
       "sourceUrl": "https://juniv.edu/teachers/abser",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. মোঃ নূরুল আবছার"
     },
     {
       "id": "chem-nasrin28ju",
@@ -1840,7 +1923,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nasrin28ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. নাছরিন জুয়েনা"
     },
     {
       "id": "chem-subas",
@@ -1851,7 +1935,8 @@
       "sourceUrl": "https://juniv.edu/teachers/subas",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "রসায়ন বিভাগ"
+      "departmentNameBn": "রসায়ন বিভাগ",
+      "nameBn": "ড. সুবাস রাজবংশী"
     },
     {
       "id": "chem-smtareque",
@@ -1987,7 +2072,8 @@
       "sourceUrl": "https://juniv.edu/teachers/israt",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. ইসরাত জাহান"
     },
     {
       "id": "cse-cedas",
@@ -1998,7 +2084,8 @@
       "sourceUrl": "https://juniv.edu/teachers/cedas",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. যুগল কৃষ্ণ দাস"
     },
     {
       "id": "cse-litonrozario",
@@ -2009,7 +2096,8 @@
       "sourceUrl": "https://juniv.edu/teachers/litonrozario",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. লিটন জুড রোজারিও"
     },
     {
       "id": "cse-makazad",
@@ -2020,7 +2108,8 @@
       "sourceUrl": "https://juniv.edu/teachers/makazad",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ আবুল কালাম আজাদ"
     },
     {
       "id": "cse-ezharul-islam",
@@ -2031,7 +2120,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ezharul.islam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ এজহারুল ইসলাম"
     },
     {
       "id": "cse-hkabir",
@@ -2042,7 +2132,8 @@
       "sourceUrl": "https://juniv.edu/teachers/hkabir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ হুমায়ুন কবীর"
     },
     {
       "id": "cse-imdad",
@@ -2053,7 +2144,8 @@
       "sourceUrl": "https://juniv.edu/teachers/imdad",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ এমদাদুল ইসলাম"
     },
     {
       "id": "cse-manwar",
@@ -2064,7 +2156,8 @@
       "sourceUrl": "https://juniv.edu/teachers/manwar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ মুশফিক আনোয়ার"
     },
     {
       "id": "cse-shorifuddin",
@@ -2087,7 +2180,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rmzahid",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোহাম্মদ জাহিদুর রহমান"
     },
     {
       "id": "cse-morium-akter",
@@ -2098,7 +2192,8 @@
       "sourceUrl": "https://juniv.edu/teachers/morium.akter",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মরিয়ম আক্তার"
     },
     {
       "id": "cse-sanjit",
@@ -2121,7 +2216,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khokan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. মোঃ গোলাম মোয়াজ্জাম"
     },
     {
       "id": "cse-amina-bashar",
@@ -2132,7 +2228,8 @@
       "sourceUrl": "https://juniv.edu/teachers/amina_bashar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ"
+      "departmentNameBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ",
+      "nameBn": "ড. আমিনা খাতুন"
     },
     {
       "id": "cse-rafsan",
@@ -2288,7 +2385,8 @@
       "sourceUrl": "https://juniv.edu/teachers/esrafil.ahmed",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. ইসরাফিল আহমেদ"
     },
     {
       "id": "drama-fahmida-akhter",
@@ -2299,7 +2397,8 @@
       "sourceUrl": "https://juniv.edu/teachers/fahmida.akhter",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. ফাহমিদা আক্তার"
     },
     {
       "id": "drama-lutfor-rahman",
@@ -2310,7 +2409,8 @@
       "sourceUrl": "https://juniv.edu/teachers/lutfor.rahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোঃ লুৎফর রহমান"
     },
     {
       "id": "drama-rashid-haroon",
@@ -2332,7 +2432,8 @@
       "sourceUrl": "https://juniv.edu/teachers/aminul.islam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোঃ আমিনুল ইসলাম"
     },
     {
       "id": "drama-khorshed-alam",
@@ -2343,7 +2444,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khorshed.alam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোহাম্মদ খোরশেদ আলম"
     },
     {
       "id": "drama-mohammad-zaman",
@@ -2354,7 +2456,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mohammad.zaman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোহাম্মদ নুরুজ্জামান"
     },
     {
       "id": "drama-shajjad-ahsan",
@@ -2377,7 +2480,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sanour",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. মোঃ ছানোয়ার হোসেন"
     },
     {
       "id": "drama-reza-arif",
@@ -2388,7 +2492,8 @@
       "sourceUrl": "https://juniv.edu/teachers/reza.arif",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ"
+      "departmentNameBn": "নাটক ও নাট্যতত্ত্ব বিভাগ",
+      "nameBn": "ড. রেজা মোহাম্মদ আরিফ"
     },
     {
       "id": "drama-rubayetahmed",
@@ -2499,7 +2604,8 @@
       "sourceUrl": "https://juniv.edu/teachers/asrarul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "আসরারুল ইসলাম চৌধুরী"
     },
     {
       "id": "econ-asiddika12",
@@ -2510,7 +2616,8 @@
       "sourceUrl": "https://juniv.edu/teachers/asiddika12",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "আয়শা সিদ্দীকা"
     },
     {
       "id": "econ-munim",
@@ -2521,7 +2628,8 @@
       "sourceUrl": "https://juniv.edu/teachers/munim",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. খন্দকার মোহাম্মদ আশরাফুল মুনিম"
     },
     {
       "id": "econ-aminmasudali",
@@ -2532,7 +2640,8 @@
       "sourceUrl": "https://juniv.edu/teachers/aminmasudali",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. আমীন মাসুদ আলী"
     },
     {
       "id": "econ-alamjahangireco",
@@ -2543,7 +2652,8 @@
       "sourceUrl": "https://juniv.edu/teachers/alamjahangireco",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. মোহাম্মদ জাহাঙ্গীর আলম"
     },
     {
       "id": "econ-mlrahman",
@@ -2554,7 +2664,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mlrahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. মোহাম্মদ লুৎফর রহমান"
     },
     {
       "id": "econ-msafiqi2004",
@@ -2565,7 +2676,8 @@
       "sourceUrl": "https://juniv.edu/teachers/msafiqi2004",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. মুহাম্মদ শফিকুল ইসলাম"
     },
     {
       "id": "econ-nahid-sultana",
@@ -2576,7 +2688,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nahid.sultana",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "নাহিদ সুলতানা"
     },
     {
       "id": "econ-lailahaseen",
@@ -2587,7 +2700,8 @@
       "sourceUrl": "https://juniv.edu/teachers/lailahaseen",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "লায়লা হাসিন"
     },
     {
       "id": "econ-shahjahanju",
@@ -2598,7 +2712,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shahjahanju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. মো. শাহজাহান"
     },
     {
       "id": "econ-shawkat",
@@ -2609,7 +2724,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shawkat",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. মোঃ শওকত আলী"
     },
     {
       "id": "econ-amzad104",
@@ -2620,7 +2736,8 @@
       "sourceUrl": "https://juniv.edu/teachers/amzad104",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আমজাদ হোসেন"
     },
     {
       "id": "econ-sharmind-neelormi",
@@ -2631,7 +2748,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sharmind.neelormi",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "অর্থনীতি বিভাগ"
+      "departmentNameBn": "অর্থনীতি বিভাগ",
+      "nameBn": "শরমিন্দ নীলোর্মী"
     },
     {
       "id": "econ-mrdas",
@@ -2753,7 +2871,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ahmedreza",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইংরেজি বিভাগ"
+      "departmentNameBn": "ইংরেজি বিভাগ",
+      "nameBn": "আহমেদ রেজা"
     },
     {
       "id": "english-mmz71",
@@ -2764,7 +2883,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mmz71",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইংরেজি বিভাগ"
+      "departmentNameBn": "ইংরেজি বিভাগ",
+      "nameBn": "ড. মোঃ মনিরুজ্জামান"
     },
     {
       "id": "english-raihans07",
@@ -2989,7 +3109,8 @@
       "sourceUrl": "https://juniv.edu/teachers/abdulkadir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. আবদুল কাদির ইবনে কামাল"
     },
     {
       "id": "env-ahmsaadat",
@@ -3000,7 +3121,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ahmsaadat",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. আবু হেকমত মোহাম্মদ সা'দৎ"
     },
     {
       "id": "env-rashidul",
@@ -3011,7 +3133,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rashidul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. এ কে এম রাশিদুল আলম"
     },
     {
       "id": "env-fakhruddin",
@@ -3022,7 +3145,8 @@
       "sourceUrl": "https://juniv.edu/teachers/fakhruddin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. এ এন এম ফখরুদ্দীন"
     },
     {
       "id": "env-khabir88",
@@ -3033,7 +3157,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khabir88",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ খবির উদ্দীন"
     },
     {
       "id": "env-tanvir497",
@@ -3044,7 +3169,8 @@
       "sourceUrl": "https://juniv.edu/teachers/tanvir497",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মির্জা এ টি এম তানভীর রহমান"
     },
     {
       "id": "env-amir",
@@ -3055,7 +3181,8 @@
       "sourceUrl": "https://juniv.edu/teachers/amir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আমির হোসেন ভূঁইয়া"
     },
     {
       "id": "env-mdemadul",
@@ -3066,7 +3193,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mdemadul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ এমাদুল হুদা"
     },
     {
       "id": "env-smtareq",
@@ -3077,7 +3205,8 @@
       "sourceUrl": "https://juniv.edu/teachers/smtareq",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. শফি মোহাম্মদ তারেক"
     },
     {
       "id": "env-fahmidaprvn497",
@@ -3088,7 +3217,8 @@
       "sourceUrl": "https://juniv.edu/teachers/fahmidaprvn497",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. ফাহমিদা পারভীন"
     },
     {
       "id": "env-mashura926",
@@ -3099,7 +3229,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mashura926",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মাশহুরা শাম্মী"
     },
     {
       "id": "env-jamaluddinrunu",
@@ -3110,7 +3241,8 @@
       "sourceUrl": "https://juniv.edu/teachers/jamaluddinrunu",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "মোঃ জামাল উদ্দীন"
     },
     {
       "id": "env-rahmanmm",
@@ -3121,7 +3253,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rahmanmm",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ মোস্তাফিজুর রহমান"
     },
     {
       "id": "env-majibur",
@@ -3132,7 +3265,8 @@
       "sourceUrl": "https://juniv.edu/teachers/majibur",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিবেশ বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ মজিবুর রহমান"
     },
     {
       "id": "env-hafizsr",
@@ -3210,7 +3344,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sawkatfnb",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ"
+      "departmentNameBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ",
+      "nameBn": "ড. মোহাম্মদ শওকত হোসেন"
     },
     {
       "id": "finance-taher",
@@ -3221,7 +3356,8 @@
       "sourceUrl": "https://juniv.edu/teachers/taher",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ"
+      "departmentNameBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ",
+      "nameBn": "ড. শেখ আবু তাহের"
     },
     {
       "id": "finance-mahfuza02",
@@ -3244,7 +3380,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nillshampa",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ"
+      "departmentNameBn": "ফিন্যান্স অ্যান্ড ব্যাংকিং বিভাগ",
+      "nameBn": "নীলাঞ্জন কুমার সাহা"
     },
     {
       "id": "finance-debashissaha1986",
@@ -3344,7 +3481,8 @@
       "sourceUrl": "https://juniv.edu/teachers/maizuddin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "চারুকলা বিভাগ"
+      "departmentNameBn": "চারুকলা বিভাগ",
+      "nameBn": "ড. এম এম ময়েজউদ্দীন"
     },
     {
       "id": "fineart-sharmin-zaman",
@@ -3355,7 +3493,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sharmin.zaman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "চারুকলা বিভাগ"
+      "departmentNameBn": "চারুকলা বিভাগ",
+      "nameBn": "ড. শারমিন জামান"
     },
     {
       "id": "fineart-dhiman-sarkar",
@@ -3500,7 +3639,8 @@
       "sourceUrl": "https://juniv.edu/teachers/manzurulh",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. মোঃ মনজুরুল হাসান"
     },
     {
       "id": "geography-m-m-rahman",
@@ -3511,7 +3651,8 @@
       "sourceUrl": "https://juniv.edu/teachers/m.m.rahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. মোঃ মিজানুর রহমান"
     },
     {
       "id": "geography-ansari",
@@ -3522,7 +3663,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ansari",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. নঈম আজিজ আনসারী"
     },
     {
       "id": "geography-mnislam-geo",
@@ -3556,7 +3698,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kmshuda",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. খন্দকার মোহাম্মদ শরিফুল হুদা"
     },
     {
       "id": "geography-nahreen",
@@ -3567,7 +3710,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nahreen",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. নাহরিন ইসলাম খান"
     },
     {
       "id": "geography-nazrul-geo",
@@ -3589,7 +3733,8 @@
       "sourceUrl": "https://juniv.edu/teachers/raunaqjahan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. রওনক জাহান"
     },
     {
       "id": "geography-georoni31",
@@ -3612,7 +3757,8 @@
       "sourceUrl": "https://juniv.edu/teachers/thmollah",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. তানজিনুল হক মোল্লা"
     },
     {
       "id": "geography-ursgeo",
@@ -3623,7 +3769,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ursgeo",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "ড. উবাইদুর রহমান সিদ্দিকী"
     },
     {
       "id": "geography-usaikau",
@@ -3702,7 +3849,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mrrakib",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ"
+      "departmentNameBn": "ভূগোল ও পরিবেশ বিভাগ",
+      "nameBn": "মোহাম্মদ রেজাউল রকিব"
     },
     {
       "id": "geography-irtifa-nabila",
@@ -3746,7 +3894,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shossain",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. এ টি এম শাখাওয়াত হোসেন"
     },
     {
       "id": "geosc-sayem8282",
@@ -3768,7 +3917,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sayem",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. হুসাইন মোঃ সায়েম"
     },
     {
       "id": "geosc-bashar",
@@ -3779,7 +3929,8 @@
       "sourceUrl": "https://juniv.edu/teachers/bashar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. খায়রুল বসর"
     },
     {
       "id": "geosc-mahmuda",
@@ -3790,7 +3941,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahmuda",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মাহমুদা খাতুন"
     },
     {
       "id": "geosc-mazeda",
@@ -3801,7 +3953,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mazeda",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মাজেদা ইসলাম"
     },
     {
       "id": "geosc-himam",
@@ -3824,7 +3977,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rahman65",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ জুল্লে জালালুর রহমান"
     },
     {
       "id": "geosc-mizan",
@@ -3835,7 +3989,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mizan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ মিজানুর রহমান সরকার"
     },
     {
       "id": "geosc-sha",
@@ -3846,7 +4001,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sha",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ শরীফ হোসেন খান"
     },
     {
       "id": "geosc-rashed13",
@@ -3857,7 +4013,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rashed13",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. রাশেদ আবদুল্লাহ"
     },
     {
       "id": "geosc-rychumki",
@@ -3868,7 +4025,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rychumki",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. রুমনা ইয়াছমিন"
     },
     {
       "id": "geosc-fahliza",
@@ -3879,7 +4037,8 @@
       "sourceUrl": "https://juniv.edu/teachers/fahliza",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. সৈয়দা ফাহলিজা বেগম"
     },
     {
       "id": "geosc-bari",
@@ -3890,7 +4049,8 @@
       "sourceUrl": "https://juniv.edu/teachers/bari",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. জাহিদুল বারী"
     },
     {
       "id": "geosc-mahfuz",
@@ -3901,7 +4061,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahfuz",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ মাহফুজুল হক"
     },
     {
       "id": "geosc-emdad",
@@ -3912,7 +4073,8 @@
       "sourceUrl": "https://juniv.edu/teachers/emdad",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ"
+      "departmentNameBn": "ভূতাত্ত্বিক বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ এমদাদুল হক"
     },
     {
       "id": "geosc-sakawat",
@@ -3945,7 +4107,8 @@
       "sourceUrl": "https://juniv.edu/teachers/t.islam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. মোহাম্মদ তারিকুল ইসলাম"
     },
     {
       "id": "govpol-mahiuddin",
@@ -3956,7 +4119,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahiuddin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. কে এম মহিউদ্দিন"
     },
     {
       "id": "govpol-farid",
@@ -3967,7 +4131,8 @@
       "sourceUrl": "https://juniv.edu/teachers/farid",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. মোঃ ফরিদ হোসেন"
     },
     {
       "id": "govpol-shamsulgp",
@@ -3978,7 +4143,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shamsulgp",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. মো. শামছুল আলম"
     },
     {
       "id": "govpol-sultannaim",
@@ -3989,7 +4155,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sultannaim",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. নঈম সুলতান"
     },
     {
       "id": "govpol-nasrinswapna",
@@ -4000,7 +4167,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nasrinswapna",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. নাসরীন সুলতানা"
     },
     {
       "id": "govpol-nhsakib",
@@ -4011,7 +4179,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nhsakib",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. নূরুল হুদা সাকিব"
     },
     {
       "id": "govpol-abdulmannanju",
@@ -4033,7 +4202,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sajedur",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "মোহাম্মদ সাজেদুর রহমান"
     },
     {
       "id": "govpol-bashir",
@@ -4044,7 +4214,8 @@
       "sourceUrl": "https://juniv.edu/teachers/bashir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "বশির আহমেদ"
     },
     {
       "id": "govpol-shamsun",
@@ -4055,7 +4226,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shamsun",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "ড. সামসুন্নাহার খানম"
     },
     {
       "id": "govpol-taranalopa",
@@ -4066,7 +4238,8 @@
       "sourceUrl": "https://juniv.edu/teachers/taranalopa",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ"
+      "departmentNameBn": "সরকার ও রাজনীতি বিভাগ",
+      "nameBn": "তারানা বেগম"
     },
     {
       "id": "govpol-firoz-gp",
@@ -4177,7 +4350,8 @@
       "sourceUrl": "https://juniv.edu/teachers/jasim",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "ড. এ কে এম জসীমউদ্দিন"
     },
     {
       "id": "history-arifasultanamm",
@@ -4188,7 +4362,8 @@
       "sourceUrl": "https://juniv.edu/teachers/arifasultanamm",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "আরিফা সুলতানা"
     },
     {
       "id": "history-emran",
@@ -4211,7 +4386,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mir.ferdous.hossain",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "ড. মীর ফেরদৌস হোসেন"
     },
     {
       "id": "history-rabbani",
@@ -4234,7 +4410,8 @@
       "sourceUrl": "https://juniv.edu/teachers/arahosne1976",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "হোসনে আরা"
     },
     {
       "id": "history-mozahid",
@@ -4257,7 +4434,8 @@
       "sourceUrl": "https://juniv.edu/teachers/parvin.jolly",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "ড. আনিছা পারভীন"
     },
     {
       "id": "history-lutfulelahi",
@@ -4268,7 +4446,8 @@
       "sourceUrl": "https://juniv.edu/teachers/lutfulelahi",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "ড. খোঃ লুৎফুল এলাহী"
     },
     {
       "id": "history-sultana",
@@ -4279,7 +4458,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sultana",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইতিহাস বিভাগ"
+      "departmentNameBn": "ইতিহাস বিভাগ",
+      "nameBn": "ড. সুলতানা আক্তার"
     },
     {
       "id": "history-asmaulhusna",
@@ -4379,7 +4559,8 @@
       "sourceUrl": "https://juniv.edu/teachers/akbar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
+      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ",
+      "nameBn": "ড. আলী আকবর"
     },
     {
       "id": "ir-kafi-juniv",
@@ -4390,7 +4571,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kafi.juniv",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
+      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ",
+      "nameBn": "ড. মোঃ আবদুল্লাহ হেল কাফী"
     },
     {
       "id": "ir-khalid",
@@ -4401,7 +4583,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khalid",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
+      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ",
+      "nameBn": "ড. মোঃ খালিদ কুদ্দুস"
     },
     {
       "id": "ir-znusrat",
@@ -4412,7 +4595,8 @@
       "sourceUrl": "https://juniv.edu/teachers/znusrat",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
+      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ",
+      "nameBn": "নুসরাত জাহান"
     },
     {
       "id": "ir-sajib",
@@ -4423,7 +4607,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sajib",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
+      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ",
+      "nameBn": "ড. সজীব বালা"
     },
     {
       "id": "ir-sekhan",
@@ -4434,7 +4619,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sekhan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ"
+      "departmentNameBn": "আন্তর্জাতিক সম্পর্ক বিভাগ",
+      "nameBn": "ড. সাহাব এনাম খান"
     },
     {
       "id": "ir-farzanaafroz",
@@ -4754,7 +4940,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rabiul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "আইন ও বিচার বিভাগ"
+      "departmentNameBn": "আইন ও বিচার বিভাগ",
+      "nameBn": "ড. মো. রবিউল ইসলাম"
     },
     {
       "id": "law-shazmohashin",
@@ -4898,7 +5085,8 @@
       "sourceUrl": "https://juniv.edu/teachers/niamulmgt",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ"
+      "departmentNameBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ",
+      "nameBn": "ড. দেওয়ান নেয়ামুল করিম"
     },
     {
       "id": "management-ashadullah-bd",
@@ -4921,7 +5109,8 @@
       "sourceUrl": "https://juniv.edu/teachers/awal",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ"
+      "departmentNameBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ",
+      "nameBn": "মোঃ আউয়াল আল কবীর"
     },
     {
       "id": "management-muntaquim-chowdhuri",
@@ -4932,7 +5121,8 @@
       "sourceUrl": "https://juniv.edu/teachers/muntaquim.chowdhuri",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ"
+      "departmentNameBn": "ম্যানেজমেন্ট স্টাডিজ বিভাগ",
+      "nameBn": "আবু সাইফ মো. মুনতাকিমুল বারী চৌধুরী"
     },
     {
       "id": "management-mrubel",
@@ -5031,7 +5221,8 @@
       "sourceUrl": "https://juniv.edu/teachers/barota",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মার্কেটিং বিভাগ"
+      "departmentNameBn": "মার্কেটিং বিভাগ",
+      "nameBn": "বারতা চক্রবর্তী"
     },
     {
       "id": "marketing-arif-mkt",
@@ -5042,7 +5233,8 @@
       "sourceUrl": "https://juniv.edu/teachers/arif.mkt",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মার্কেটিং বিভাগ"
+      "departmentNameBn": "মার্কেটিং বিভাগ",
+      "nameBn": "ড. মোঃ আরিফুল হক"
     },
     {
       "id": "marketing-kashedul",
@@ -5065,7 +5257,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nigarsultana26",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মার্কেটিং বিভাগ"
+      "departmentNameBn": "মার্কেটিং বিভাগ",
+      "nameBn": "ড. নিগার সুলতানা"
     },
     {
       "id": "marketing-fsehreen515",
@@ -5175,7 +5368,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rashid",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "ড. আবদুর রশিদ"
     },
     {
       "id": "math-abedamathju",
@@ -5210,7 +5404,8 @@
       "sourceUrl": "https://juniv.edu/teachers/faruque.ju13",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "ড. ফারুক আহমেদ"
     },
     {
       "id": "math-jasmin",
@@ -5232,7 +5427,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nrab_math",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "ড. মো. আবদুর রব"
     },
     {
       "id": "math-mahtab-ahmmed",
@@ -5255,7 +5451,8 @@
       "sourceUrl": "https://juniv.edu/teachers/andallah",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "ড. মোঃ লায়েক সাজ্জাদ এন্দেল্লাহ"
     },
     {
       "id": "math-ju-sabbir",
@@ -5278,7 +5475,8 @@
       "sourceUrl": "https://juniv.edu/teachers/islamju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "ড. মুহাম্মদ নজরুল ইসলাম"
     },
     {
       "id": "math-osmangani2",
@@ -5313,7 +5511,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rhemel",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "ড. রোখসান-আরা-হিমেল"
     },
     {
       "id": "math-marahmanju",
@@ -5324,7 +5523,8 @@
       "sourceUrl": "https://juniv.edu/teachers/marahmanju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "মোঃ আব্দুর রহমান"
     },
     {
       "id": "math-ashraf-math20",
@@ -5335,7 +5535,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ashraf_math20",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "মোঃ আশরাফুল আলম"
     },
     {
       "id": "math-mkpandit",
@@ -5346,7 +5547,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mkpandit",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "গণিত বিভাগ"
+      "departmentNameBn": "গণিত বিভাগ",
+      "nameBn": "মৃত্যুঞ্জয় কুমার পণ্ডিত"
     },
     {
       "id": "math-mandira",
@@ -5459,7 +5661,8 @@
       "sourceUrl": "https://juniv.edu/teachers/aat",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. আলী আজম তালুকদার"
     },
     {
       "id": "microbiology-khasru73",
@@ -5470,7 +5673,8 @@
       "sourceUrl": "https://juniv.edu/teachers/khasru73",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. মোঃ আনোয়ার খসরু পারভেজ"
     },
     {
       "id": "microbiology-hasiburku",
@@ -5481,7 +5685,8 @@
       "sourceUrl": "https://juniv.edu/teachers/hasiburku",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. মোঃ হাসিবুর রহমান"
     },
     {
       "id": "microbiology-nihad",
@@ -5492,7 +5697,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nihad",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. নিহাদ আদনান"
     },
     {
       "id": "microbiology-nahar",
@@ -5503,7 +5709,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nahar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. শামছুন নাহার"
     },
     {
       "id": "microbiology-shuvra-dey",
@@ -5514,7 +5721,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shuvra.dey",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. শুভ্র কান্তি দে"
     },
     {
       "id": "microbiology-firoz",
@@ -5525,7 +5733,8 @@
       "sourceUrl": "https://juniv.edu/teachers/firoz",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. মোঃ ফিরোজ আহমেদ"
     },
     {
       "id": "microbiology-salequl",
@@ -5536,7 +5745,8 @@
       "sourceUrl": "https://juniv.edu/teachers/salequl",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. মোঃ সালেকুল ইসলাম"
     },
     {
       "id": "microbiology-azmuda",
@@ -5547,7 +5757,8 @@
       "sourceUrl": "https://juniv.edu/teachers/azmuda",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ"
+      "departmentNameBn": "মাইক্রোবায়োলজি বিভাগ",
+      "nameBn": "ড. নাফিসা আজমুদা"
     },
     {
       "id": "microbiology-mmarzan",
@@ -5646,7 +5857,8 @@
       "sourceUrl": "https://juniv.edu/teachers/abdfar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "আব্দুল্লাহ ফারুক"
     },
     {
       "id": "pharmacy-saameem",
@@ -5657,7 +5869,8 @@
       "sourceUrl": "https://juniv.edu/teachers/saameem",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. কে এম খায়রুল আলম"
     },
     {
       "id": "pharmacy-fokhrulislam",
@@ -5668,7 +5881,8 @@
       "sourceUrl": "https://juniv.edu/teachers/fokhrulislam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. মোঃ ফখরুল ইসলাম"
     },
     {
       "id": "pharmacy-muhsin-ju",
@@ -5679,7 +5893,8 @@
       "sourceUrl": "https://juniv.edu/teachers/muhsin_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. দিদারে আলম মুহসিন"
     },
     {
       "id": "pharmacy-s-yesmine",
@@ -5690,7 +5905,8 @@
       "sourceUrl": "https://juniv.edu/teachers/s.yesmine",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. সাকিবা ইয়াসমিন"
     },
     {
       "id": "pharmacy-mdnur-kajal",
@@ -5701,7 +5917,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mdnur_kajal",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. মোঃ নূর আলম"
     },
     {
       "id": "pharmacy-sohelrana-ju",
@@ -5712,7 +5929,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sohelrana.ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. মোঃ সোহেল রানা"
     },
     {
       "id": "pharmacy-masuma",
@@ -5723,7 +5941,8 @@
       "sourceUrl": "https://juniv.edu/teachers/masuma",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. রুনা মাসুমা"
     },
     {
       "id": "pharmacy-sultana-s2003",
@@ -5746,7 +5965,8 @@
       "sourceUrl": "https://juniv.edu/teachers/skkbd415",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. সুকল্যাণ কুমার কুণ্ডু"
     },
     {
       "id": "pharmacy-tamirahman",
@@ -5757,7 +5977,8 @@
       "sourceUrl": "https://juniv.edu/teachers/tamirahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "ড. তাসমিনা রহমান"
     },
     {
       "id": "pharmacy-masum-shahriar",
@@ -5768,7 +5989,8 @@
       "sourceUrl": "https://juniv.edu/teachers/masum_shahriar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "মাসুম শাহরিয়ার"
     },
     {
       "id": "pharmacy-mafruhi1968",
@@ -5791,7 +6013,8 @@
       "sourceUrl": "https://juniv.edu/teachers/cmotaher70",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ফার্মেসি বিভাগ"
+      "departmentNameBn": "ফার্মেসি বিভাগ",
+      "nameBn": "মোহাম্মদ মোতাহার হোসেন চৌধুরী"
     },
     {
       "id": "pharmacy-salahuddin1976",
@@ -5857,7 +6080,8 @@
       "sourceUrl": "https://juniv.edu/teachers/anwarullah-bhuiyan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "ড. এ এস এম আনোয়ারুল্লাহ ভূঁইয়া"
     },
     {
       "id": "philosophy-arifaphilo",
@@ -5868,7 +6092,8 @@
       "sourceUrl": "https://juniv.edu/teachers/arifaphilo",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "আরিফা সুলতানা"
     },
     {
       "id": "philosophy-melahee",
@@ -5879,7 +6104,8 @@
       "sourceUrl": "https://juniv.edu/teachers/melahee",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "ড. মোঃ মনজুর ইলাহী"
     },
     {
       "id": "philosophy-mdmhtalukder",
@@ -5890,7 +6116,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mdmhtalukder",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "ড. মোঃ মুনির হোসেন তালুকদার"
     },
     {
       "id": "philosophy-sowkot-hossain",
@@ -5901,7 +6128,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sowkot.hossain",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "ড. মোঃ শওকত হোসেন"
     },
     {
       "id": "philosophy-kamrul",
@@ -5912,7 +6140,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kamrul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "ড. মোহাম্মদ কামরুল আহসান"
     },
     {
       "id": "philosophy-farid-ahmed",
@@ -5934,7 +6163,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahmuda.akand",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "মাহমুদা আকন্দ"
     },
     {
       "id": "philosophy-rayhan-rhyne",
@@ -5945,7 +6175,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rayhan.rhyne",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "মো. জহির রায়হান"
     },
     {
       "id": "philosophy-zakir",
@@ -5956,7 +6187,8 @@
       "sourceUrl": "https://juniv.edu/teachers/zakir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "মোঃ জাকির হোসেন"
     },
     {
       "id": "philosophy-mansur",
@@ -5967,7 +6199,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mansur",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "ড. মোস্তফা নাজমুল মানছুর"
     },
     {
       "id": "philosophy-tareq-chowdhury",
@@ -5978,7 +6211,8 @@
       "sourceUrl": "https://juniv.edu/teachers/tareq.chowdhury",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "দর্শন বিভাগ"
+      "departmentNameBn": "দর্শন বিভাগ",
+      "nameBn": "মুহাম্মদ তারেক চৌধুরী"
     },
     {
       "id": "philosophy-biplab",
@@ -6171,7 +6405,8 @@
       "sourceUrl": "https://juniv.edu/teachers/budrunneher",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. বদরুন্নাহার"
     },
     {
       "id": "phy-fahmed",
@@ -6194,7 +6429,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rumy140",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ হুমায়ুন কবির"
     },
     {
       "id": "phy-jahir-nanophysics",
@@ -6205,7 +6441,8 @@
       "sourceUrl": "https://juniv.edu/teachers/jahir-nanophysics",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. জহিরুল ইসলাম খন্দকার"
     },
     {
       "id": "phy-su-2960",
@@ -6228,7 +6465,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kabirsikder",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ কবির উদ্দিন সিকদার"
     },
     {
       "id": "phy-bhuiyanphysics",
@@ -6274,7 +6512,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ssultana",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. শারমীন সুলতানা"
     },
     {
       "id": "phy-tahminaferdous1960",
@@ -6297,7 +6536,8 @@
       "sourceUrl": "https://juniv.edu/teachers/alamgirjuphy",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ আলমগীর কবির"
     },
     {
       "id": "phy-mm-rahman",
@@ -6320,7 +6560,8 @@
       "sourceUrl": "https://juniv.edu/teachers/m.rahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ"
+      "departmentNameBn": "পদার্থবিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ মাহবুবুর রহমান"
     },
     {
       "id": "phy-phy-mmr",
@@ -6499,7 +6740,8 @@
       "sourceUrl": "https://juniv.edu/teachers/hkkundo",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "লোক প্রশাসন বিভাগ"
+      "departmentNameBn": "লোক প্রশাসন বিভাগ",
+      "nameBn": "ড. হরে কৃষ্ণ কুন্ড"
     },
     {
       "id": "pubadmin-mahmud-rahman",
@@ -6510,7 +6752,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahmud.rahman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "লোক প্রশাসন বিভাগ"
+      "departmentNameBn": "লোক প্রশাসন বিভাগ",
+      "nameBn": "ড. মোঃ মাহমুদুর রহমান"
     },
     {
       "id": "pubadmin-nurulammin",
@@ -6521,7 +6764,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nurulammin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "লোক প্রশাসন বিভাগ"
+      "departmentNameBn": "লোক প্রশাসন বিভাগ",
+      "nameBn": "ড. মোঃ নুরুল আমিন"
     },
     {
       "id": "pubadmin-msrahman1977",
@@ -6532,7 +6776,8 @@
       "sourceUrl": "https://juniv.edu/teachers/msrahman1977",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "লোক প্রশাসন বিভাগ"
+      "departmentNameBn": "লোক প্রশাসন বিভাগ",
+      "nameBn": "ড. মুহাম্মদ ছায়েদুর রহমান"
     },
     {
       "id": "pubadmin-asiranjar",
@@ -6543,7 +6788,8 @@
       "sourceUrl": "https://juniv.edu/teachers/asiranjar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "লোক প্রশাসন বিভাগ"
+      "departmentNameBn": "লোক প্রশাসন বিভাগ",
+      "nameBn": "ড. জেবউননেছা"
     },
     {
       "id": "pubadmin-ahsan-abdullah",
@@ -6698,7 +6944,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mahfuza",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পাবলিক হেলথ অ্যান্ড ইনফরমেটিক্স বিভাগ"
+      "departmentNameBn": "পাবলিক হেলথ অ্যান্ড ইনফরমেটিক্স বিভাগ",
+      "nameBn": "ড. মাহফুজা মোবারক"
     },
     {
       "id": "phi-shakhaoat",
@@ -6709,7 +6956,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shakhaoat",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পাবলিক হেলথ অ্যান্ড ইনফরমেটিক্স বিভাগ"
+      "departmentNameBn": "পাবলিক হেলথ অ্যান্ড ইনফরমেটিক্স বিভাগ",
+      "nameBn": "ড. মোঃ সাখাওয়াত হোসেন"
     },
     {
       "id": "phi-sikder",
@@ -6876,7 +7124,8 @@
       "sourceUrl": "https://juniv.edu/teachers/salam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোঃ আবদুস সালাম"
     },
     {
       "id": "sds-rezaul",
@@ -6899,7 +7148,8 @@
       "sourceUrl": "https://juniv.edu/teachers/alamgir",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আলমগীর কবীর"
     },
     {
       "id": "sds-nhuq",
@@ -6910,7 +7160,8 @@
       "sourceUrl": "https://juniv.edu/teachers/nhuq",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাম্মদ নাজমুল হক"
     },
     {
       "id": "sds-muzib378",
@@ -6921,7 +7172,8 @@
       "sourceUrl": "https://juniv.edu/teachers/muzib378",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. মোহাঃ মুজিবুর রহমান"
     },
     {
       "id": "sds-rois",
@@ -6932,7 +7184,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rois",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. রুমনা রইছ"
     },
     {
       "id": "sds-sshuq",
@@ -6943,7 +7196,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sshuq",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. সৈয়দা শাহানারা হক"
     },
     {
       "id": "sds-tapati-basak",
@@ -6954,7 +7208,8 @@
       "sourceUrl": "https://juniv.edu/teachers/tapati.basak",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "ড. তপতী বসাক"
     },
     {
       "id": "sds-hossainmm",
@@ -6965,7 +7220,8 @@
       "sourceUrl": "https://juniv.edu/teachers/hossainmm",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "মোঃ মোয়াজ্জেম হোসেন"
     },
     {
       "id": "sds-asraf",
@@ -6976,7 +7232,8 @@
       "sourceUrl": "https://juniv.edu/teachers/asraf",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ"
+      "departmentNameBn": "পরিসংখ্যান ও উপাত্ত বিজ্ঞান বিভাগ",
+      "nameBn": "মোঃ আশরাফুল আলম"
     },
     {
       "id": "sds-farhana-duti",
@@ -7165,7 +7422,8 @@
       "sourceUrl": "https://juniv.edu/teachers/adilmk",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. আদিল মুহাম্মদ খান"
     },
     {
       "id": "urp-halima-sayeed",
@@ -7176,7 +7434,8 @@
       "sourceUrl": "https://juniv.edu/teachers/halima.sayeed",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. হালিমা বেগম"
     },
     {
       "id": "urp-afsana",
@@ -7187,7 +7446,8 @@
       "sourceUrl": "https://juniv.edu/teachers/afsana",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. আফসানা হক"
     },
     {
       "id": "urp-kakonurp",
@@ -7198,7 +7458,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kakonurp",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. আনিসা নূরী কাঁকন"
     },
     {
       "id": "urp-farhadrezaurp",
@@ -7209,7 +7470,8 @@
       "sourceUrl": "https://juniv.edu/teachers/farhadrezaurp",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. ফরহাদুর রেজা"
     },
     {
       "id": "urp-moinuddin",
@@ -7220,7 +7482,8 @@
       "sourceUrl": "https://juniv.edu/teachers/moinuddin",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. গোলাম মইনুদ্দিন"
     },
     {
       "id": "urp-kasphia-urp",
@@ -7231,7 +7494,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kasphia.urp",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. কাসফিয়া নাহরিন"
     },
     {
       "id": "urp-shafiq-urp",
@@ -7242,7 +7506,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shafiq_urp",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. মোঃ শফিক-উর-রহমান"
     },
     {
       "id": "urp-lrahman",
@@ -7264,7 +7529,8 @@
       "sourceUrl": "https://juniv.edu/teachers/aktermahmud",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আকতার মাহমুদ"
     },
     {
       "id": "urp-shammi",
@@ -7275,7 +7541,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shammi",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. শাম্মী আক্তার সেতু"
     },
     {
       "id": "urp-sabkatkamal",
@@ -7352,7 +7619,8 @@
       "sourceUrl": "https://juniv.edu/teachers/miti",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ"
+      "departmentNameBn": "নগর ও অঞ্চল পরিকল্পনা বিভাগ",
+      "nameBn": "ড. সানিয়া সিফাত মিতি"
     },
     {
       "id": "zoology-afmaslam",
@@ -7363,7 +7631,8 @@
       "sourceUrl": "https://juniv.edu/teachers/afmaslam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. আবু ফয়েজ মোঃ আসলাম"
     },
     {
       "id": "zoology-ismotzool",
@@ -7374,7 +7643,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ismotzool",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. ইসমত আরা"
     },
     {
       "id": "zoology-mmhkhan",
@@ -7385,7 +7655,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mmhkhan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ মনিরুল হাসান খান"
     },
     {
       "id": "zoology-monwar",
@@ -7396,7 +7667,8 @@
       "sourceUrl": "https://juniv.edu/teachers/monwar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ মনোয়ার হোসেন"
     },
     {
       "id": "zoology-golam-mostafa",
@@ -7418,7 +7690,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kjaman",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ কামরুজ্জামান"
     },
     {
       "id": "zoology-mansurulju",
@@ -7429,7 +7702,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mansurulju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ মানছুরুল হক"
     },
     {
       "id": "zoology-bsajeda",
@@ -7440,7 +7714,8 @@
       "sourceUrl": "https://juniv.edu/teachers/bsajeda",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "সাজেদা বেগম"
     },
     {
       "id": "zoology-bkabirul",
@@ -7474,7 +7749,8 @@
       "sourceUrl": "https://juniv.edu/teachers/maaziz",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোহাম্মদ আব্দুল আজিজ"
     },
     {
       "id": "zoology-bakibillah29",
@@ -7485,7 +7761,8 @@
       "sourceUrl": "https://juniv.edu/teachers/bakibillah29",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ বাকী বিল্লাহ"
     },
     {
       "id": "zoology-enamul",
@@ -7508,7 +7785,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mkhasan",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ কামরুল হাসান"
     },
     {
       "id": "zoology-arazzak",
@@ -7519,7 +7797,8 @@
       "sourceUrl": "https://juniv.edu/teachers/arazzak",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোঃ আব্দুর রাজ্জাক"
     },
     {
       "id": "zoology-feerozmm",
@@ -7530,7 +7809,8 @@
       "sourceUrl": "https://juniv.edu/teachers/feerozmm",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "ড. মোহাম্মদ মোস্তফা ফিরোজ"
     },
     {
       "id": "zoology-lipi-ju05",
@@ -7541,7 +7821,8 @@
       "sourceUrl": "https://juniv.edu/teachers/lipi_ju05",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ"
+      "departmentNameBn": "প্রাণিবিদ্যা বিভাগ",
+      "nameBn": "তাহমিনা আক্তার"
     },
     {
       "id": "zoology-sabira-sultana",
@@ -7640,7 +7921,8 @@
       "sourceUrl": "https://juniv.edu/teachers/cgk",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "চৌধুরী গোলাম কিবরিয়া"
     },
     {
       "id": "iba-kmz",
@@ -7651,7 +7933,8 @@
       "sourceUrl": "https://juniv.edu/teachers/kmz",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "ড. কে এম জাহিদুল ইসলাম"
     },
     {
       "id": "iba-mdmotaher",
@@ -7662,7 +7945,8 @@
       "sourceUrl": "https://juniv.edu/teachers/mdmotaher",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "ড. মোঃ মোতাহার হোসেন"
     },
     {
       "id": "iba-baktiar",
@@ -7673,7 +7957,8 @@
       "sourceUrl": "https://juniv.edu/teachers/baktiar",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "ড. মোঃ বখতিয়ার রানা"
     },
     {
       "id": "iba-ikhtiar",
@@ -7695,7 +7980,8 @@
       "sourceUrl": "https://juniv.edu/teachers/ireen",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "ড. আইরিন আখতার"
     },
     {
       "id": "iba-jaim-jas",
@@ -7706,7 +7992,8 @@
       "sourceUrl": "https://juniv.edu/teachers/jaim.jas",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "ড. জাসমিন জাইম"
     },
     {
       "id": "iba-arefink",
@@ -7717,7 +8004,8 @@
       "sourceUrl": "https://juniv.edu/teachers/arefink",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "কামরুল আরেফিন"
     },
     {
       "id": "iba-bulbul-ju",
@@ -7728,7 +8016,8 @@
       "sourceUrl": "https://juniv.edu/teachers/bulbul_ju",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "মোহাম্মদ নাজমুল ইসলাম"
     },
     {
       "id": "iba-rafiul",
@@ -7739,7 +8028,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rafiul",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন"
+      "departmentNameBn": "ইনস্টিটিউট অব বিজনেস অ্যাডমিনিস্ট্রেশন",
+      "nameBn": "ড. শেখ মোহাম্মদ রাফিউল হক"
     },
     {
       "id": "iba-firoz007bd",
@@ -7872,7 +8162,8 @@
       "sourceUrl": "https://juniv.edu/teachers/shamimreza",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব কম্প্যারেটিভ লিটারেচার অ্যান্ড কালচার"
+      "departmentNameBn": "ইনস্টিটিউট অব কম্প্যারেটিভ লিটারেচার অ্যান্ড কালচার",
+      "nameBn": "ড. মো. রেজাউল ইসলাম"
     },
     {
       "id": "iclc-hamim-hkh",
@@ -7985,7 +8276,8 @@
       "sourceUrl": "https://juniv.edu/teachers/sazzad",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি"
+      "departmentNameBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি",
+      "nameBn": "ড. মোঃ সাজ্জাদুর রহমান"
     },
     {
       "id": "iit-sislam",
@@ -8044,7 +8336,8 @@
       "sourceUrl": "https://juniv.edu/teachers/patwary",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি"
+      "departmentNameBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি",
+      "nameBn": "মোঃ ফজলুল করিম পাটোয়ারী"
     },
     {
       "id": "iit-yousuf",
@@ -8079,7 +8372,8 @@
       "sourceUrl": "https://juniv.edu/teachers/rmiit",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি"
+      "departmentNameBn": "ইনস্টিটিউট অব ইনফরমেশন টেকনোলজি",
+      "nameBn": "ড. রাশেদ মজুমদার"
     },
     {
       "id": "iit-manan-noor",
@@ -8167,7 +8461,8 @@
       "sourceUrl": "https://juniv.edu/teachers/s.t.islam",
       "lastVerifiedAt": "2026-12-28",
       "active": true,
-      "departmentNameBn": "ইনস্টিটিউট অব রিমোট সেন্সিং অ্যান্ড জিআইএস"
+      "departmentNameBn": "ইনস্টিটিউট অব রিমোট সেন্সিং অ্যান্ড জিআইএস",
+      "nameBn": "ড. শেখ তৌহিদুল ইসলাম"
     },
     {
       "id": "irsgis-munir",

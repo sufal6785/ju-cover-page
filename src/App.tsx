@@ -19,16 +19,10 @@ import {
   X,
 } from 'lucide-react';
 import { type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  createDefaultCoverDocument,
-  formatDesignation,
-  formatUnitHeader,
-  JU_UNITS,
-} from './core/defaults';
+import { createDefaultCoverDocument, formatUnitHeader, JU_UNITS } from './core/defaults';
 import {
   COVER_TYPES,
   type CoverDocument,
-  type CoverLanguage,
   type CoverType,
   type FontFamilyChoice,
   type LogoMode,
@@ -79,6 +73,17 @@ const COVER_TYPE_LABELS: Record<CoverType, string> = {
   'thesis-project': 'Thesis / Project',
 };
 
+const INPUT_CLASS =
+  'mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 hover:border-teal-600 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-teal-500 dark:focus:border-teal-500 dark:focus:ring-teal-500/25';
+
+const LABEL_CLASS = 'block text-xs font-medium text-slate-700 dark:text-slate-300';
+
+const SEGMENT_ACTIVE =
+  'border-teal-900 bg-teal-900 text-white shadow-2xs dark:border-teal-600 dark:bg-teal-700';
+
+const SEGMENT_IDLE =
+  'border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-700/80';
+
 export function App() {
   const [doc, setDoc] = useState<CoverDocument>(() => createDefaultCoverDocument('cse'));
   const [workspace, setWorkspace] = useState<LocalWorkspaceV1>(() => createEmptyWorkspace());
@@ -103,6 +108,7 @@ export function App() {
       // Ignore storage restrictions
     }
   }, [darkMode]);
+
   const [inAppBannerOpen, setInAppBannerOpen] = useState(() => isInAppBrowser());
   const [toast, setToast] = useState<{ kind: 'ok' | 'warn' | 'err'; text: string } | null>(null);
   const [busyExport, setBusyExport] = useState<'pdf' | 'docx' | null>(null);
@@ -177,6 +183,11 @@ export function App() {
       const decoded = decodeShareLink(window.location.hash);
       if (decoded.status === 'ok') {
         nextDoc = applySharePayload(nextDoc, decoded.payload);
+        // Keep UI cleanly in English until multi-language cover templates launch
+        nextDoc = {
+          ...nextDoc,
+          options: { ...nextDoc.options, coverLanguage: 'en' },
+        };
         showToast(
           'ok',
           `Loaded shared cover${decoded.payload.courseCode ? ` for ${decoded.payload.courseCode}` : ''} — your student profile was kept.`,
@@ -212,28 +223,13 @@ export function App() {
   };
 
   const handleUnitChange = (unitId: UnitId) => {
-    const header = formatUnitHeader(unitId, doc.options.coverLanguage);
+    const header = formatUnitHeader(unitId);
     setDoc((prev) => ({
       ...prev,
       unitId,
       teachers: prev.teachers.map((t, idx) =>
         idx === 0 ? { name: '', designation: '', unitName: header } : t,
       ),
-    }));
-  };
-
-  const handleLanguageChange = (nextLang: CoverLanguage) => {
-    setDoc((prev) => ({
-      ...prev,
-      teachers: prev.teachers.map((t) => ({
-        ...t,
-        designation: t.designation ? formatDesignation(t.designation, nextLang) : '',
-        unitName:
-          t.unitName === formatUnitHeader(prev.unitId, prev.options.coverLanguage)
-            ? formatUnitHeader(prev.unitId, nextLang)
-            : t.unitName,
-      })),
-      options: { ...prev.options, coverLanguage: nextLang },
     }));
   };
 
@@ -291,15 +287,6 @@ export function App() {
       showToast('err', 'Please fill the highlighted required fields before exporting.');
       return;
     }
-    if (doc.options.coverLanguage === 'bn') {
-      await recordExportHistory();
-      showToast(
-        'ok',
-        'Opening Print / Save as PDF for crisp Bangla conjuncts (select "Save as PDF"). Or click DOCX for an editable Word file.',
-      );
-      window.setTimeout(() => window.print(), 250);
-      return;
-    }
     setBusyExport('pdf');
     try {
       const { exportCoverToPdf } = await import('./exporters/pdf-exporter');
@@ -310,7 +297,7 @@ export function App() {
       await recordExportHistory();
 
       if (shareInstead && (await tryShareFile(res.blob, res.filename, doc.title || 'JU Cover'))) {
-        showToast('ok', `Shared ${res.filename} (${res.tier.id}, 1 page).`);
+        showToast('ok', `Shared ${res.filename} (1 page A4).`);
         return;
       }
 
@@ -318,13 +305,13 @@ export function App() {
       if (res.overflowed) {
         showToast(
           'warn',
-          `Exported ${res.filename}, though extreme text length overflowed ${res.pageCount} pages. Shorten title or group list.`,
+          `Exported ${res.filename}, though long text overflowed ${res.pageCount} pages. Try shortening the title or group list.`,
         );
       } else {
-        showToast('ok', `Downloaded ${res.filename} (A4, 1 page, fit tier ${res.tier.id}).`);
+        showToast('ok', `Downloaded ${res.filename} (1-page A4).`);
       }
     } catch {
-      showToast('err', 'PDF generation failed. You can also try the Print / Save as PDF button.');
+      showToast('err', 'PDF generation failed. Try Print → Save as PDF as a fallback.');
     } finally {
       setBusyExport(null);
     }
@@ -362,9 +349,9 @@ export function App() {
     }
     try {
       await navigator.clipboard.writeText(result.url);
-      showToast('ok', 'Class link copied (contains zero student PII).');
+      showToast('ok', 'Class link copied (no personal student info included).');
     } catch {
-      showToast('warn', 'Clipboard blocked. Share link length is valid and ready.');
+      showToast('warn', 'Clipboard blocked. Share link is ready to copy.');
     }
   };
 
@@ -376,7 +363,7 @@ export function App() {
       const next = { ...workspace, customLogoDataUrl: dataUrl };
       await persistWorkspace(next);
       setDoc((prev) => ({ ...prev, options: { ...prev.options, logoMode: 'upload' } }));
-      showToast('ok', 'Custom logo saved locally in this browser (never uploaded).');
+      showToast('ok', 'Custom logo saved locally in this browser.');
     } catch (err) {
       showToast('err', err instanceof Error ? err.message : 'Logo upload failed.');
     } finally {
@@ -416,7 +403,7 @@ export function App() {
   const unitCourseHistory = workspace.courseHistory.filter((c) => c.unitId === doc.unitId);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-24 transition-colors duration-150 lg:pb-8 dark:bg-slate-950">
+    <div className="min-h-screen bg-slate-50 pb-24 text-slate-900 transition-colors duration-150 lg:pb-10 dark:bg-slate-950 dark:text-slate-100">
       <header className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
@@ -432,7 +419,7 @@ export function App() {
                 JU Cover Page Generator
               </h1>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Offline-ready · Zero tracking · A4 PDF &amp; DOCX
+                Offline-ready · A4 PDF &amp; DOCX
               </p>
             </div>
           </div>
@@ -443,14 +430,14 @@ export function App() {
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               title={darkMode ? 'Light mode' : 'Dark mode'}
               onClick={() => setDarkMode((prev) => !prev)}
-              className="inline-flex cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white p-2 text-slate-700 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white p-2 text-slate-700 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-700"
             >
               {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-500 dark:hover:bg-slate-700"
             >
               <Info className="h-3.5 w-3.5 text-teal-800 dark:text-teal-400" />
               <span>About</span>
@@ -460,7 +447,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-500 dark:hover:bg-slate-700"
               >
                 <Link2 className="h-3.5 w-3.5" />
                 Copy Class Link
@@ -468,7 +455,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-500 dark:hover:bg-slate-700"
               >
                 <Printer className="h-3.5 w-3.5" />
                 Print
@@ -477,7 +464,7 @@ export function App() {
                 type="button"
                 disabled={busyExport !== null}
                 onClick={handleExportDocx}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-teal-800 bg-white px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-50 disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-teal-800 bg-white px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-50 disabled:opacity-50 dark:border-teal-500 dark:bg-slate-800 dark:text-teal-300 dark:hover:bg-teal-950/60"
               >
                 <FileText className="h-3.5 w-3.5" />
                 {busyExport === 'docx' ? 'Building…' : 'Download DOCX'}
@@ -486,7 +473,7 @@ export function App() {
                 type="button"
                 disabled={busyExport !== null}
                 onClick={() => handleExportPdf(false)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-teal-900 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-teal-900 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-teal-800 disabled:opacity-50 dark:bg-teal-700 dark:hover:bg-teal-600"
               >
                 <Download className="h-3.5 w-3.5" />
                 {busyExport === 'pdf' ? 'Generating…' : 'Download PDF'}
@@ -498,12 +485,11 @@ export function App() {
 
       {inAppBannerOpen ? (
         <div className="no-print mx-auto mt-3 max-w-7xl px-4">
-          <div className="flex items-start justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-100">
             <div className="flex gap-2">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
               <p>
-                You appear to be inside an in-app browser (Messenger/Facebook/Instagram). If PDF or
-                DOCX downloads fail, tap the menu (⋮) and choose{' '}
+                Opened inside an in-app browser? If downloads fail, tap menu (⋮) and choose{' '}
                 <strong>Open in Chrome / Safari</strong>.
               </p>
             </div>
@@ -511,7 +497,7 @@ export function App() {
               type="button"
               aria-label="Dismiss in-app browser banner"
               onClick={() => setInAppBannerOpen(false)}
-              className="rounded p-1 hover:bg-amber-100"
+              className="rounded p-1 hover:bg-amber-100 dark:hover:bg-amber-900/60"
             >
               <X className="h-4 w-4" />
             </button>
@@ -524,14 +510,14 @@ export function App() {
           <div
             className={`flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium shadow-lg ${
               toast.kind === 'ok'
-                ? 'border-teal-200 bg-teal-50 text-teal-950'
+                ? 'border-teal-200 bg-teal-50 text-teal-950 dark:border-teal-700 dark:bg-teal-950 dark:text-teal-100'
                 : toast.kind === 'warn'
-                  ? 'border-amber-300 bg-amber-50 text-amber-950'
-                  : 'border-rose-300 bg-rose-50 text-rose-950'
+                  ? 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100'
+                  : 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950 dark:text-rose-100'
             }`}
           >
             {toast.kind === 'ok' ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" />
             ) : (
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             )}
@@ -540,14 +526,13 @@ export function App() {
         </div>
       ) : null}
 
-      <main className="mx-auto mt-4 grid max-w-7xl grid-cols-1 gap-6 px-4 lg:grid-cols-12">
-        {/* Left: 4-section Editor */}
+      <main className="mx-auto mt-5 grid max-w-7xl grid-cols-1 gap-6 px-4 lg:grid-cols-12">
+        {/* Left: Editor */}
         <div className="no-print space-y-4 lg:col-span-5">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="space-y-3.5">
               <SelectField
-                className="sm:col-span-2"
-                label="Department / Institute (All 38 JU Units)"
+                label="Department / Institute"
                 name="unitId"
                 value={doc.unitId}
                 groups={unitGroups}
@@ -556,18 +541,18 @@ export function App() {
                 onChange={(v) => handleUnitChange(v as UnitId)}
               />
 
-              <fieldset className="sm:col-span-2">
-                <legend className="text-xs font-semibold text-slate-700">Cover Page Type</legend>
-                <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              <fieldset>
+                <legend className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Cover Type
+                </legend>
+                <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                   {COVER_TYPES.map((ct) => (
                     <button
                       key={ct}
                       type="button"
                       onClick={() => updateDoc('coverType', ct)}
-                      className={`cursor-pointer rounded-md border px-2 py-1.5 text-xs font-medium transition ${
-                        doc.coverType === ct
-                          ? 'border-teal-900 bg-teal-900 text-white'
-                          : 'border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:bg-slate-50'
+                      className={`cursor-pointer rounded-md border px-2 py-2 text-xs font-medium transition ${
+                        doc.coverType === ct ? SEGMENT_ACTIVE : SEGMENT_IDLE
                       }`}
                     >
                       {COVER_TYPE_LABELS[ct]}
@@ -575,55 +560,23 @@ export function App() {
                   ))}
                 </div>
               </fieldset>
-
-              <fieldset className="sm:col-span-2">
-                <legend className="text-xs font-semibold text-slate-700">Cover Language</legend>
-                <div className="mt-1 grid grid-cols-2 gap-2">
-                  {(
-                    [
-                      { id: 'en', label: 'English (Direct 1-Page PDF + DOCX)' },
-                      { id: 'bn', label: 'বাংলা (Print-to-PDF + DOCX)' },
-                    ] as Array<{ id: CoverLanguage; label: string }>
-                  ).map((lang) => (
-                    <button
-                      key={lang.id}
-                      type="button"
-                      onClick={() => handleLanguageChange(lang.id)}
-                      className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold transition ${
-                        doc.options.coverLanguage === lang.id
-                          ? 'border-teal-900 bg-teal-900 text-white'
-                          : 'border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:bg-slate-50'
-                      }`}
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
-                </div>
-                {doc.options.coverLanguage === 'bn' ? (
-                  <p className="mt-1.5 rounded-md bg-teal-50 px-2.5 py-1.5 text-[11px] text-teal-950 ring-1 ring-teal-200">
-                    Bangla mode uses self-hosted <strong>Noto Serif Bengali</strong> with HarfBuzz
-                    shaping — click <strong>Download PDF</strong> to open Print / Save as PDF, or{' '}
-                    <strong>DOCX</strong> for an editable Word file.
-                  </p>
-                ) : null}
-              </fieldset>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <nav
               aria-label="Editor sections"
-              className="grid grid-cols-4 border-b border-slate-200"
+              className="grid grid-cols-4 border-b border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-950/40"
             >
               {tabs.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`flex flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-semibold transition sm:flex-row sm:justify-center sm:gap-1.5 sm:text-xs ${
+                  className={`flex cursor-pointer flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-semibold transition sm:flex-row sm:justify-center sm:gap-1.5 sm:text-xs ${
                     activeTab === id
-                      ? 'border-b-2 border-teal-900 bg-teal-50/40 text-teal-900'
-                      : 'text-slate-600 hover:bg-slate-50'
+                      ? 'border-b-2 border-teal-900 bg-white text-teal-900 dark:border-teal-400 dark:bg-slate-900 dark:text-teal-300'
+                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -639,10 +592,8 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => updateDoc('submissionMode', 'individual')}
-                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold ${
-                        doc.submissionMode === 'individual'
-                          ? 'border-teal-900 bg-teal-900 text-white'
-                          : 'border-slate-300 bg-white text-slate-700'
+                      className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold ${
+                        doc.submissionMode === 'individual' ? SEGMENT_ACTIVE : SEGMENT_IDLE
                       }`}
                     >
                       <User className="h-3.5 w-3.5" />
@@ -651,10 +602,8 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => updateDoc('submissionMode', 'group')}
-                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold ${
-                        doc.submissionMode === 'group'
-                          ? 'border-teal-900 bg-teal-900 text-white'
-                          : 'border-slate-300 bg-white text-slate-700'
+                      className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold ${
+                        doc.submissionMode === 'group' ? SEGMENT_ACTIVE : SEGMENT_IDLE
                       }`}
                     >
                       <Users className="h-3.5 w-3.5" />
@@ -664,7 +613,7 @@ export function App() {
 
                   {doc.submissionMode === 'individual' ? (
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <label className="block text-xs font-medium text-slate-700 sm:col-span-2">
+                      <label className={`${LABEL_CLASS} sm:col-span-2`}>
                         Name *
                         <input
                           type="text"
@@ -672,15 +621,15 @@ export function App() {
                           value={doc.studentName}
                           onChange={(e) => updateDoc('studentName', sanitizeText(e.target.value))}
                           placeholder="Full name"
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                          className={INPUT_CLASS}
                         />
                         {errorFor('studentName') ? (
-                          <span className="mt-1 block text-xs text-rose-700">
+                          <span className="mt-1 block text-xs text-rose-700 dark:text-rose-400">
                             {errorFor('studentName')}
                           </span>
                         ) : null}
                       </label>
-                      <label className="block text-xs font-medium text-slate-700">
+                      <label className={LABEL_CLASS}>
                         Roll *
                         <input
                           type="text"
@@ -688,15 +637,15 @@ export function App() {
                           value={doc.classRoll}
                           onChange={(e) => updateDoc('classRoll', sanitizeText(e.target.value))}
                           placeholder="e.g. 2021-101"
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                          className={INPUT_CLASS}
                         />
                         {errorFor('classRoll') ? (
-                          <span className="mt-1 block text-xs text-rose-700">
+                          <span className="mt-1 block text-xs text-rose-700 dark:text-rose-400">
                             {errorFor('classRoll')}
                           </span>
                         ) : null}
                       </label>
-                      <label className="block text-xs font-medium text-slate-700">
+                      <label className={LABEL_CLASS}>
                         Registration No.
                         <input
                           type="text"
@@ -706,10 +655,10 @@ export function App() {
                             updateDoc('registrationNo', sanitizeText(e.target.value))
                           }
                           placeholder="Optional"
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                          className={INPUT_CLASS}
                         />
                       </label>
-                      <label className="block text-xs font-medium text-slate-700">
+                      <label className={`${LABEL_CLASS} sm:col-span-2`}>
                         Session
                         <input
                           type="text"
@@ -717,7 +666,7 @@ export function App() {
                           value={doc.session}
                           onChange={(e) => updateDoc('session', sanitizeText(e.target.value))}
                           placeholder="e.g. 2021-22"
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                          className={INPUT_CLASS}
                         />
                       </label>
                       <YearSemesterPicker
@@ -727,7 +676,7 @@ export function App() {
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      <label className="block text-xs font-medium text-slate-700">
+                      <label className={LABEL_CLASS}>
                         Group Members * (one per line)
                         <textarea
                           rows={5}
@@ -737,10 +686,10 @@ export function App() {
                             updateDoc('groupText', sanitizeText(e.target.value, true))
                           }
                           placeholder={'1. Student Name (Roll 101)\n2. Student Name (Roll 102)'}
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                          className={INPUT_CLASS}
                         />
                         {errorFor('groupText') ? (
-                          <span className="mt-1 block text-xs text-rose-700">
+                          <span className="mt-1 block text-xs text-rose-700 dark:text-rose-400">
                             {errorFor('groupText')}
                           </span>
                         ) : null}
@@ -752,9 +701,9 @@ export function App() {
                     </div>
                   )}
 
-                  <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <p className="text-xs font-semibold text-slate-700">
-                      Local Profile (stored only on this device)
+                  <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Saved Profile (on this device)
                     </p>
                     <div className="flex gap-2">
                       <input
@@ -763,12 +712,12 @@ export function App() {
                         value={profileLabel}
                         onChange={(e) => setProfileLabel(e.target.value)}
                         placeholder="Profile label"
-                        className="flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                        className="flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
                       />
                       <button
                         type="button"
                         onClick={handleSaveProfile}
-                        className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                        className="cursor-pointer rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-teal-700 dark:hover:bg-teal-600"
                       >
                         Save
                       </button>
@@ -778,12 +727,12 @@ export function App() {
                         {workspace.profiles.map((p) => (
                           <div
                             key={p.id}
-                            className="flex items-center justify-between rounded bg-white px-2 py-1 text-xs ring-1 ring-slate-200"
+                            className="flex items-center justify-between rounded bg-white px-2.5 py-1.5 text-xs ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700"
                           >
                             <button
                               type="button"
                               onClick={() => handleLoadProfile(p.id)}
-                              className="text-left font-medium text-teal-900 hover:underline"
+                              className="cursor-pointer text-left font-medium text-teal-900 hover:underline dark:text-teal-300"
                             >
                               {p.label} — {p.studentName || p.classRoll || p.unitId.toUpperCase()}
                             </button>
@@ -791,7 +740,7 @@ export function App() {
                               type="button"
                               aria-label={`Delete profile ${p.label}`}
                               onClick={() => handleDeleteProfile(p.id)}
-                              className="text-slate-400 hover:text-rose-700"
+                              className="cursor-pointer text-slate-400 hover:text-rose-700 dark:hover:text-rose-400"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -807,7 +756,7 @@ export function App() {
                 <div className="space-y-3">
                   {unitCourseHistory.length > 0 ? (
                     <SelectField
-                      label="Reuse Recent Course (saved locally)"
+                      label="Recent Courses"
                       name="recent-course"
                       value=""
                       placeholder="-- Pick a recent course --"
@@ -829,7 +778,7 @@ export function App() {
                   ) : null}
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <label className="block text-xs font-medium text-slate-700">
+                    <label className={LABEL_CLASS}>
                       {doc.options.courseLabelMode} {doc.coverType !== 'thesis-project' ? '*' : ''}
                       <input
                         type="text"
@@ -837,15 +786,15 @@ export function App() {
                         value={doc.courseCode}
                         onChange={(e) => updateDoc('courseCode', sanitizeText(e.target.value))}
                         placeholder="e.g. CSE 3102"
-                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        className={INPUT_CLASS}
                       />
                       {errorFor('courseCode') ? (
-                        <span className="mt-1 block text-xs text-rose-700">
+                        <span className="mt-1 block text-xs text-rose-700 dark:text-rose-400">
                           {errorFor('courseCode')}
                         </span>
                       ) : null}
                     </label>
-                    <label className="block text-xs font-medium text-slate-700 sm:col-span-2">
+                    <label className={`${LABEL_CLASS} sm:col-span-2`}>
                       Course Title {doc.coverType !== 'thesis-project' ? '*' : ''}
                       <input
                         type="text"
@@ -853,10 +802,10 @@ export function App() {
                         value={doc.courseTitle}
                         onChange={(e) => updateDoc('courseTitle', sanitizeText(e.target.value))}
                         placeholder="Type course title"
-                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        className={INPUT_CLASS}
                       />
                       {errorFor('courseTitle') ? (
-                        <span className="mt-1 block text-xs text-rose-700">
+                        <span className="mt-1 block text-xs text-rose-700 dark:text-rose-400">
                           {errorFor('courseTitle')}
                         </span>
                       ) : null}
@@ -864,9 +813,9 @@ export function App() {
                   </div>
 
                   {doc.coverType !== 'thesis-project' ? (
-                    <label className="block text-xs font-medium text-slate-700">
+                    <label className={LABEL_CLASS}>
                       {doc.coverType === 'lab-report'
-                        ? 'Experiment No.'
+                        ? 'Lab Report No.'
                         : doc.coverType === 'report'
                           ? 'Report No.'
                           : 'Assignment No.'}
@@ -876,12 +825,12 @@ export function App() {
                         value={doc.itemNumber}
                         onChange={(e) => updateDoc('itemNumber', sanitizeText(e.target.value))}
                         placeholder="e.g. 01"
-                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        className={INPUT_CLASS}
                       />
                     </label>
                   ) : null}
 
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className={LABEL_CLASS}>
                     Title *
                     <textarea
                       rows={3}
@@ -889,45 +838,47 @@ export function App() {
                       value={doc.title}
                       onChange={(e) => updateDoc('title', sanitizeText(e.target.value, true))}
                       placeholder="Enter assignment, experiment, or thesis title"
-                      className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                      className={INPUT_CLASS}
                     />
                     {errorFor('title') ? (
-                      <span className="mt-1 block text-xs text-rose-700">{errorFor('title')}</span>
+                      <span className="mt-1 block text-xs text-rose-700 dark:text-rose-400">
+                        {errorFor('title')}
+                      </span>
                     ) : null}
                   </label>
 
                   {doc.coverType === 'report' || doc.coverType === 'thesis-project' ? (
-                    <label className="block text-xs font-medium text-slate-700">
+                    <label className={LABEL_CLASS}>
                       Subtitle (optional)
                       <input
                         type="text"
                         maxLength={200}
                         value={doc.subtitle}
                         onChange={(e) => updateDoc('subtitle', sanitizeText(e.target.value))}
-                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                        className={INPUT_CLASS}
                       />
                     </label>
                   ) : null}
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {doc.coverType === 'lab-report' ? (
-                      <label className="block text-xs font-medium text-slate-700">
+                      <label className={LABEL_CLASS}>
                         Date of Experiment
                         <input
                           type="date"
                           value={doc.dateOfExperiment}
                           onChange={(e) => updateDoc('dateOfExperiment', e.target.value)}
-                          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                          className={INPUT_CLASS}
                         />
                       </label>
                     ) : null}
-                    <label className="block text-xs font-medium text-slate-700">
+                    <label className={LABEL_CLASS}>
                       Date of Submission
                       <input
                         type="date"
                         value={doc.dateOfSubmission}
                         onChange={(e) => updateDoc('dateOfSubmission', e.target.value)}
-                        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                        className={INPUT_CLASS}
                       />
                     </label>
                   </div>
@@ -941,12 +892,11 @@ export function App() {
                       doc.coverType === 'thesis-project' ? 'Supervisor *' : 'Primary Teacher *'
                     }
                     unitId={doc.unitId}
-                    language={doc.options.coverLanguage}
                     value={
                       doc.teachers[0] ?? {
                         name: '',
                         designation: '',
-                        unitName: formatUnitHeader(doc.unitId, doc.options.coverLanguage),
+                        unitName: formatUnitHeader(doc.unitId),
                       }
                     }
                     onChange={(next) => {
@@ -962,7 +912,6 @@ export function App() {
                     <TeacherPicker
                       label="Second Teacher (optional)"
                       unitId={doc.unitId}
-                      language={doc.options.coverLanguage}
                       value={doc.teachers[1]}
                       onChange={(next) => {
                         setDoc((prev) => ({
@@ -1000,7 +949,7 @@ export function App() {
                           ],
                         }))
                       }
-                      className="w-full rounded-md border border-dashed border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-900"
+                      className="w-full cursor-pointer rounded-md border border-dashed border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-300"
                     >
                       + Add Second Teacher / Co-Supervisor
                     </button>
@@ -1011,21 +960,27 @@ export function App() {
               {activeTab === 'options' ? (
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <span className="block text-xs font-semibold text-slate-700">Template</span>
+                    <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Template
+                    </span>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {TEMPLATE_DEFINITIONS.map((t) => (
                         <button
                           key={t.id}
                           type="button"
                           onClick={() => updateDoc('templateId', t.id as TemplateId)}
-                          className={`rounded-lg border p-3 text-left transition ${
+                          className={`cursor-pointer rounded-lg border p-3 text-left transition ${
                             doc.templateId === t.id
-                              ? 'border-teal-900 bg-teal-50/60 ring-1 ring-teal-900'
-                              : 'border-slate-200 bg-white hover:bg-slate-50'
+                              ? 'border-teal-900 bg-teal-50/70 ring-1 ring-teal-900 dark:border-teal-500 dark:bg-teal-950/50 dark:ring-teal-500'
+                              : 'border-slate-200 bg-white hover:border-teal-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-teal-500 dark:hover:bg-slate-800'
                           }`}
                         >
-                          <p className="text-xs font-bold text-slate-900">{t.name}</p>
-                          <p className="mt-0.5 text-[11px] text-slate-600">{t.description}</p>
+                          <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                            {t.name}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+                            {t.description}
+                          </p>
                         </button>
                       ))}
                     </div>
@@ -1033,7 +988,7 @@ export function App() {
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <fieldset>
-                      <legend className="mb-1 text-xs font-semibold text-slate-700">
+                      <legend className="mb-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
                         Print Style
                       </legend>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -1053,9 +1008,7 @@ export function App() {
                               }))
                             }
                             className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
-                              doc.options.printMode === pm.id
-                                ? 'border-teal-900 bg-teal-900 text-white'
-                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                              doc.options.printMode === pm.id ? SEGMENT_ACTIVE : SEGMENT_IDLE
                             }`}
                           >
                             {pm.label}
@@ -1065,8 +1018,8 @@ export function App() {
                     </fieldset>
 
                     <fieldset>
-                      <legend className="mb-1 text-xs font-semibold text-slate-700">
-                        Font Family (English)
+                      <legend className="mb-1 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Font Family
                       </legend>
                       <div className="grid grid-cols-2 gap-1.5">
                         {(
@@ -1085,9 +1038,7 @@ export function App() {
                               }))
                             }
                             className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
-                              doc.options.fontFamily === ff.id
-                                ? 'border-teal-900 bg-teal-900 text-white'
-                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                              doc.options.fontFamily === ff.id ? SEGMENT_ACTIVE : SEGMENT_IDLE
                             }`}
                           >
                             {ff.label}
@@ -1099,7 +1050,9 @@ export function App() {
 
                   {doc.options.printMode === 'color' ? (
                     <fieldset className="space-y-1.5">
-                      <legend className="text-xs font-semibold text-slate-700">Accent Color</legend>
+                      <legend className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Accent Color
+                      </legend>
                       <div className="flex flex-wrap items-center gap-2">
                         {ACCENT_SWATCHES.map((sw) => {
                           const isSelected = doc.options.accentColor === sw.hex;
@@ -1117,8 +1070,8 @@ export function App() {
                               }
                               className={`h-7 w-7 cursor-pointer rounded-full border-2 transition ${
                                 isSelected
-                                  ? 'scale-110 border-slate-900 ring-2 ring-teal-500/40'
-                                  : 'border-white shadow-sm ring-1 ring-slate-300'
+                                  ? 'scale-110 border-slate-900 ring-2 ring-teal-500/40 dark:border-white'
+                                  : 'border-white shadow-sm ring-1 ring-slate-300 dark:border-slate-800 dark:ring-slate-600'
                               }`}
                               style={{ backgroundColor: sw.hex }}
                             />
@@ -1134,7 +1087,7 @@ export function App() {
                               options: { ...prev.options, accentColor: e.target.value },
                             }))
                           }
-                          className="h-7 w-9 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
+                          className="h-7 w-9 cursor-pointer rounded border border-slate-300 bg-white p-0.5 dark:border-slate-600 dark:bg-slate-800"
                         />
                         {doc.options.accentColor ? (
                           <button
@@ -1145,7 +1098,7 @@ export function App() {
                                 options: { ...prev.options, accentColor: undefined },
                               }))
                             }
-                            className="cursor-pointer text-[11px] font-medium text-slate-500 underline hover:text-slate-800"
+                            className="cursor-pointer text-[11px] font-medium text-slate-500 underline hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
                           >
                             Reset
                           </button>
@@ -1155,13 +1108,13 @@ export function App() {
                   ) : null}
 
                   <div className="space-y-2">
-                    <span className="block text-xs font-semibold text-slate-700">
-                      University Logo Option
+                    <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      University Logo
                     </span>
                     <div className="grid grid-cols-3 gap-2">
                       {(
                         [
-                          { id: 'site', label: 'Site Emblem' },
+                          { id: 'site', label: 'JU Emblem' },
                           { id: 'upload', label: 'Upload Logo' },
                           { id: 'none', label: 'No Logo' },
                         ] as Array<{ id: LogoMode; label: string }>
@@ -1179,10 +1132,8 @@ export function App() {
                               options: { ...prev.options, logoMode: opt.id },
                             }));
                           }}
-                          className={`rounded-md border px-2 py-2 text-xs font-semibold ${
-                            doc.options.logoMode === opt.id
-                              ? 'border-teal-900 bg-teal-900 text-white'
-                              : 'border-slate-300 bg-white text-slate-700'
+                          className={`cursor-pointer rounded-md border px-2 py-2 text-xs font-semibold ${
+                            doc.options.logoMode === opt.id ? SEGMENT_ACTIVE : SEGMENT_IDLE
                           }`}
                         >
                           {opt.label}
@@ -1196,23 +1147,24 @@ export function App() {
                       onChange={handleLogoUpload}
                       className="hidden"
                     />
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400">
                       <button
                         type="button"
                         onClick={() => logoInputRef.current?.click()}
-                        className="inline-flex items-center gap-1 font-medium text-teal-800 underline"
+                        className="inline-flex cursor-pointer items-center gap-1 font-medium text-teal-800 underline dark:text-teal-400"
                       >
                         <Upload className="h-3 w-3" />
-                        {workspace.customLogoDataUrl ? 'Replace uploaded logo' : 'Choose logo file'}
+                        {workspace.customLogoDataUrl ? 'Replace logo' : 'Choose image file'}
                       </button>
-                      <span>PNG/JPG/WebP, stored locally only.</span>
+                      <span>PNG, JPG, or WebP</span>
                     </div>
                   </div>
 
-                  <div className="space-y-2 text-xs text-slate-700">
-                    <label className="flex items-center gap-2">
+                  <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                    <label className="flex cursor-pointer items-center gap-2">
                       <input
                         type="checkbox"
+                        className="accent-teal-800 dark:accent-teal-500"
                         checked={doc.options.showBorder}
                         onChange={(e) =>
                           setDoc((prev) => ({
@@ -1221,11 +1173,12 @@ export function App() {
                           }))
                         }
                       />
-                      Show page border frame
+                      Show page border
                     </label>
-                    <label className="flex items-center gap-2">
+                    <label className="flex cursor-pointer items-center gap-2">
                       <input
                         type="checkbox"
+                        className="accent-teal-800 dark:accent-teal-500"
                         checked={doc.options.showWatermark}
                         onChange={(e) =>
                           setDoc((prev) => ({
@@ -1234,11 +1187,12 @@ export function App() {
                           }))
                         }
                       />
-                      Show faint watermark (when logo image is loaded)
+                      Show emblem watermark
                     </label>
-                    <label className="flex items-center gap-2">
+                    <label className="flex cursor-pointer items-center gap-2">
                       <input
                         type="checkbox"
+                        className="accent-teal-800 dark:accent-teal-500"
                         checked={doc.options.showAssessmentTable}
                         onChange={(e) =>
                           setDoc((prev) => ({
@@ -1247,7 +1201,7 @@ export function App() {
                           }))
                         }
                       />
-                      Include CO/PO &amp; marks assessment table
+                      Include CO/PO marks table
                     </label>
                     <SelectField
                       label="Course label style"
@@ -1270,18 +1224,18 @@ export function App() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3">
+                  <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
                     <button
                       type="button"
                       onClick={handleExportBackup}
-                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                       Export Backup JSON
                     </button>
                     <button
                       type="button"
                       onClick={() => backupInputRef.current?.click()}
-                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                     >
                       Import Backup JSON
                     </button>
@@ -1299,10 +1253,10 @@ export function App() {
           </div>
 
           {validation.warnings.length > 0 ? (
-            <div className="space-y-1 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <div className="space-y-1 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200">
               {validation.warnings.map((w) => (
                 <p key={`${w.field}-${w.message}`} className="flex items-start gap-1.5">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
                   <span>{w.message}</span>
                 </p>
               ))}
@@ -1336,7 +1290,7 @@ export function App() {
               <X className="h-5 w-5" />
             </button>
           </div>
-          <div className="flex-1 overflow-auto rounded-lg bg-slate-100 p-3">
+          <div className="flex-1 overflow-auto rounded-lg bg-slate-100 p-3 dark:bg-slate-800">
             <CoverPreview
               doc={doc}
               siteLogoDataUrl={SITE_LOGO_DATA_URL}
@@ -1375,12 +1329,12 @@ export function App() {
       ) : null}
 
       {/* Mobile sticky bottom action bar */}
-      <div className="no-print fixed right-0 bottom-0 left-0 z-20 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:hidden">
+      <div className="no-print fixed right-0 bottom-0 left-0 z-20 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:hidden dark:border-slate-800 dark:bg-slate-900/95">
         <div className="grid grid-cols-3 gap-2">
           <button
             type="button"
             onClick={() => setShowMobilePreview(true)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 py-2.5 text-xs font-semibold text-slate-800"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 py-2.5 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             <Eye className="h-4 w-4" />
             Preview A4
@@ -1389,7 +1343,7 @@ export function App() {
             type="button"
             disabled={busyExport !== null}
             onClick={handleExportDocx}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-teal-800 bg-white px-2 py-2.5 text-xs font-semibold text-teal-900"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-teal-800 bg-white px-2 py-2.5 text-xs font-semibold text-teal-900 dark:border-teal-500 dark:bg-slate-800 dark:text-teal-300"
           >
             <FileText className="h-4 w-4" />
             DOCX
@@ -1398,7 +1352,7 @@ export function App() {
             type="button"
             disabled={busyExport !== null}
             onClick={() => handleExportPdf(false)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-teal-900 px-2 py-2.5 text-xs font-semibold text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-teal-900 px-2 py-2.5 text-xs font-semibold text-white dark:bg-teal-700"
           >
             <Download className="h-4 w-4" />
             {busyExport === 'pdf' ? '…' : 'PDF'}
@@ -1407,7 +1361,7 @@ export function App() {
       </div>
 
       {/* Persistent unofficial disclaimer (C-06) + About & Offline guide link */}
-      <footer className="no-print mx-auto mt-8 max-w-7xl border-t border-slate-200 px-4 pt-4 text-center text-xs text-slate-500">
+      <footer className="no-print mx-auto mt-8 max-w-7xl border-t border-slate-200 px-4 pt-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
         <p>
           Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar
           University. All data stays locally in your browser.
@@ -1416,7 +1370,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setAboutOpen(true)}
-            className="cursor-pointer font-medium text-teal-800 underline underline-offset-2 hover:text-teal-950"
+            className="cursor-pointer font-medium text-teal-800 underline underline-offset-2 hover:text-teal-950 dark:text-teal-400 dark:hover:text-teal-300"
           >
             About &amp; How to Use Offline
           </button>
@@ -1425,7 +1379,7 @@ export function App() {
             href="https://github.com/sufal6785/ju-cover-page"
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900"
+            className="font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             GitHub
           </a>

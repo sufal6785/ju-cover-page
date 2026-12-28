@@ -11,8 +11,7 @@ A free, open-source, offline-capable Progressive Web App (PWA) for generating pr
 ## Features
 
 - **All 38 JU Departments & Institutes:** Every department across all 6 faculties plus all 4 standalone institutes (`IBA`, `ICLC`, `IIT`, `IRS`), grouped cleanly by faculty.
-- **736 Official Faculty Members (from `juniv.edu` & `development.juniv.edu`):** Selecting your department automatically filters the faculty dropdown to your department only (includes **115 verified Bangla spellings** and Bangla names for all 38 units).
-- **English & বাংলা Cover Modes:** Switch cover language to **বাংলা** using self-hosted **Noto Serif Bengali** (zero external CDN), HarfBuzz-shaped browser Print/Save as PDF, and editable `.docx` export.
+- **736 Official Faculty Members (from `juniv.edu` & `development.juniv.edu`):** Selecting your department automatically filters the faculty dropdown to your department only. Verified Bangla spellings (`410/736` faculty + all 38 units) are preserved in `data/*.json` for future department-specific Bangla templates.
 - **Print & Visual Customization:** Color / **B&W Print** toggle (saves print-shop cost!), 5 accent color swatches + custom color picker, **Serif / Modern Sans** font toggle, and **Day / Night UI** mode.
 - **Non-Departmental Course & External Faculty Support:** Toggle **Non-Departmental Course / External Faculty** to pick a teacher from any other JU department/institute, or choose **External / Other University** to type manually.
 - **4 Cover Types:** Lab Report, Assignment, Report, and Thesis / Project (`Lab Report #01`, `Assignment #01`, etc.).
@@ -30,7 +29,7 @@ A free, open-source, offline-capable Progressive Web App (PWA) for generating pr
 
 ## How to Use Offline (Install as an App / PWA)
 
-Open [https://sufal6785.github.io/ju-cover-page/](https://sufal6785.github.io/ju-cover-page/) **once** while connected to the internet. The Service Worker automatically caches the app shell, emblem, fonts, all 38 departments, and all 736 faculty members. After that, the entire app (including PDF & `.docx` generation) works **100% offline** — even in airplane mode.
+Open [https://sufal6785.github.io/ju-cover-page/](https://sufal6785.github.io/ju-cover-page/) **once** while connected to the internet. The Service Worker automatically caches the app shell, emblem, all 38 departments, and all 736 faculty members. After that, the entire app (including PDF & `.docx` generation) works **100% offline** — even in airplane mode.
 
 - **Android (Chrome):**
   1. Open the live URL in **Chrome** (not Messenger/Facebook's in-app browser).

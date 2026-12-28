@@ -46,11 +46,9 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
   const accent = vm.accentColor;
   const isBw = vm.printMode === 'bw';
   const sheetFontFamily =
-    vm.language === 'bn'
-      ? '"Noto Serif Bengali", "Times New Roman", serif'
-      : vm.fontFamily === 'sans'
-        ? 'ui-sans-serif, system-ui, -apple-system, sans-serif'
-        : '"Times New Roman", Times, Georgia, serif';
+    vm.fontFamily === 'sans'
+      ? 'ui-sans-serif, system-ui, -apple-system, sans-serif'
+      : '"Times New Roman", Times, Georgia, serif';
 
   const renderAcceptedJuLayout = () => {
     const logoDim = Math.round(tier.logoSizePt * 1.12);
@@ -420,9 +418,10 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
 
   return (
     <section aria-label="Live A4 cover page preview" className="w-full">
-      <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
+      <div className="mb-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
         <span>
-          A4 Preview · Auto-fit tier: <strong className="text-slate-700">{tier.id}</strong>
+          A4 Preview · Auto-fit tier:{' '}
+          <strong className="text-slate-700 dark:text-slate-200">{tier.id}</strong>
         </span>
         <span>210 × 297 mm</span>
       </div>
@@ -430,7 +429,7 @@ export function CoverPreview({ doc, siteLogoDataUrl, customLogoDataUrl }: CoverP
       {/* Responsive outer wrapper matching scaled A4 height — zero clipping at any screen width */}
       <div
         ref={frameRef}
-        className="print-wrapper-reset mx-auto w-full max-w-[620px] overflow-hidden bg-white shadow-lg ring-1 ring-slate-200"
+        className="print-wrapper-reset mx-auto w-full max-w-[620px] overflow-hidden bg-white shadow-lg ring-1 ring-slate-200 dark:shadow-slate-950/60 dark:ring-slate-700"
         style={{ height: `${Math.round(A4_HEIGHT_PX * scale)}px` }}
       >
         <div
