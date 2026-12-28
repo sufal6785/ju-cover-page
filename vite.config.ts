@@ -12,10 +12,18 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'manifest.webmanifest'],
+      includeAssets: [
+        'favicon.ico',
+        'favicon-48x48.png',
+        'favicon-96x96.png',
+        'apple-touch-icon.png',
+        'icon-192.png',
+        'icon-512.png',
+        'manifest.webmanifest',
+      ],
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,ttf,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,ico,svg,png,woff2,ttf,json,webmanifest}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
       },
