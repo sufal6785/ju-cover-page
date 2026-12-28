@@ -13,7 +13,7 @@ Before writing or modifying any code, verify all six rules (`PROJECT_DETAILS.md`
 
 - [ ] **C-01 No roll-number parser:** Never derive unit, batch, session, or section from any roll or registration number. Plain text + loose validation only.
 - [ ] **C-02 No hardcoded course catalog:** Never bundle course codes/titles. Course fields are user-typed and reused only via local history/presets or share links.
-- [ ] **C-03 English + optional Bangla cover mode:** English is the default. Bangla cover mode uses a self-hosted `Noto Serif Bengali` font (zero external CDNs) and HarfBuzz-shaped browser Print/Save as PDF + editable `.docx` (never `@react-pdf/renderer` for Bangla conjuncts).
+- [ ] **C-03 English UI (Bangla data preserved):** Active UI/export is English-only for now to keep covers clean; verified Bangla spellings remain stored in `data/units.json` (`headerLineBn`) and `data/teachers.json` (`nameBn`, `departmentNameBn`) for future templates. Never route Bangla conjuncts through `@react-pdf/renderer`.
 - [ ] **C-04 Privacy-first:** Zero analytics, zero ads, zero third-party CDNs, zero runtime network calls carrying user data. All fonts/assets self-hosted; CSP enforced.
 - [ ] **C-05 Clean-room:** Never copy code, templates, logos, or assets from the RUET reference repos.
 - [ ] **C-06 Unofficial tool:** Preserve the visible *"Unofficial student-built tool. Not affiliated with or endorsed by Jahangirnagar University."* disclaimer and follow Section 13 logo rules.

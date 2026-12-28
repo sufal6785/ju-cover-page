@@ -195,7 +195,10 @@ export function SelectField({
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
-      <span id={labelId} className="mb-1 block select-none text-xs font-medium text-slate-700">
+      <span
+        id={labelId}
+        className="mb-1 block select-none text-xs font-medium text-slate-700 dark:text-slate-300"
+      >
         {label}
       </span>
       <input type="hidden" name={name ?? fieldId} value={value} />
@@ -214,21 +217,25 @@ export function SelectField({
           if (open) setQuery('');
         }}
         onKeyDown={handleKeyDown}
-        className={`flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-md border bg-white px-3 py-2 text-left text-sm transition-all duration-150 ease-out hover:border-teal-600 hover:bg-slate-50/70 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20 disabled:cursor-not-allowed disabled:opacity-60 ${
-          open ? 'border-teal-700 ring-2 ring-teal-700/20' : 'border-slate-300'
+        className={`flex w-full cursor-pointer select-none items-center justify-between gap-2 rounded-md border bg-white px-3 py-2 text-left text-sm transition-all duration-150 ease-out hover:border-teal-600 hover:bg-slate-50/70 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-800 dark:hover:border-teal-500 dark:hover:bg-slate-700/70 dark:focus:border-teal-500 ${
+          open
+            ? 'border-teal-700 ring-2 ring-teal-700/20 dark:border-teal-500 dark:ring-teal-500/25'
+            : 'border-slate-300 dark:border-slate-700'
         } ${buttonClassName}`}
       >
         <span
           className={`min-w-0 flex-1 truncate ${
-            selectedOption ? 'text-slate-900' : 'text-slate-400'
+            selectedOption
+              ? 'text-slate-900 dark:text-slate-100'
+              : 'text-slate-400 dark:text-slate-500'
           }`}
         >
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-150 ${
-            open ? 'rotate-180 text-teal-800' : ''
+          className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-150 dark:text-slate-400 ${
+            open ? 'rotate-180 text-teal-800 dark:text-teal-400' : ''
           }`}
         />
       </button>
@@ -238,14 +245,14 @@ export function SelectField({
           id={listboxId}
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl ring-1 ring-slate-900/5"
+          className="absolute right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl ring-1 ring-slate-900/5 dark:border-slate-700 dark:bg-slate-800 dark:ring-black/30"
         >
           {searchable ? (
-            <div className="border-b border-slate-100 bg-slate-50 p-2">
+            <div className="border-b border-slate-100 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-900/70">
               <div className="relative">
                 <Search
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                 />
                 <input
                   ref={searchRef}
@@ -258,7 +265,7 @@ export function SelectField({
                   onKeyDown={handleKeyDown}
                   placeholder={searchPlaceholder}
                   aria-label="Filter options"
-                  className="w-full rounded-md border border-slate-200 bg-white py-1.5 pr-2.5 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-md border border-slate-200 bg-white py-1.5 pr-2.5 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-teal-500"
                 />
               </div>
             </div>
@@ -266,12 +273,14 @@ export function SelectField({
 
           <div ref={listRef} className="max-h-64 overflow-y-auto py-1">
             {flatVisibleOptions.length === 0 ? (
-              <p className="px-3 py-3 text-center text-xs text-slate-500">No matches found</p>
+              <p className="px-3 py-3 text-center text-xs text-slate-500 dark:text-slate-400">
+                No matches found
+              </p>
             ) : (
               filteredGroups.map((group) => (
                 <div key={group.label || '__flat__'}>
                   {group.label ? (
-                    <div className="sticky top-0 bg-slate-50/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 backdrop-blur-xs">
+                    <div className="sticky top-0 bg-slate-50/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 backdrop-blur-xs dark:bg-slate-900/95 dark:text-slate-400">
                       {group.label}
                     </div>
                   ) : null}
@@ -291,22 +300,25 @@ export function SelectField({
                         onKeyDown={handleKeyDown}
                         className={`flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm transition-colors duration-100 ${
                           isSelected
-                            ? 'bg-teal-50 font-semibold text-teal-950'
+                            ? 'bg-teal-50 font-semibold text-teal-950 dark:bg-teal-900/40 dark:text-teal-200'
                             : isActive
-                              ? 'bg-slate-100 text-slate-900'
-                              : 'text-slate-700'
+                              ? 'bg-slate-100 text-slate-900 dark:bg-slate-700/70 dark:text-slate-100'
+                              : 'text-slate-700 dark:text-slate-200'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
                           <p className="truncate">{opt.label}</p>
                           {opt.sublabel ? (
-                            <p className="truncate text-[11px] font-normal text-slate-500">
+                            <p className="truncate text-[11px] font-normal text-slate-500 dark:text-slate-400">
                               {opt.sublabel}
                             </p>
                           ) : null}
                         </div>
                         {isSelected ? (
-                          <Check className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+                          <Check
+                            className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400"
+                            aria-hidden="true"
+                          />
                         ) : null}
                       </div>
                     );

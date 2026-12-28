@@ -45,12 +45,7 @@ function dataUrlToImageBytes(dataUrl: string): {
 
 function buildAcceptedJuChildren(vm: CoverViewModel): Array<Paragraph | Table> {
   const isBw = vm.printMode === 'bw';
-  const font =
-    vm.language === 'bn'
-      ? 'Noto Serif Bengali'
-      : vm.fontFamily === 'sans'
-        ? 'Calibri'
-        : 'Times New Roman';
+  const font = vm.fontFamily === 'sans' ? 'Calibri' : 'Times New Roman';
   const accentHex = vm.accentColor.replace('#', '');
   const teacherHex = isBw ? '111827' : '1E3A5F';
   const cellBg = isBw ? 'FFFFFF' : 'F3FAFA';

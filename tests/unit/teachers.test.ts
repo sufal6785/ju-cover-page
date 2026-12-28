@@ -41,4 +41,11 @@ describe('data/teachers.json catalog (all juniv.edu faculty)', () => {
     expect(econ.length).toBeGreaterThan(0);
     expect(econ.every((t) => t.departmentName === 'Department of Economics')).toBe(true);
   });
+
+  it('retains Bangla spelling data (nameBn & departmentNameBn) for future templates', () => {
+    const withDeptBn = TEACHERS_CATALOG.teachers.filter((t) => Boolean(t.departmentNameBn));
+    const withNameBn = TEACHERS_CATALOG.teachers.filter((t) => Boolean(t.nameBn));
+    expect(withDeptBn.length).toBe(TEACHERS_CATALOG.teachers.length);
+    expect(withNameBn.length).toBeGreaterThanOrEqual(400);
+  });
 });

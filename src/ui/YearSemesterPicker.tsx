@@ -111,7 +111,7 @@ export function YearSemesterPicker({ value, onChange }: YearSemesterPickerProps)
             onChange={(e) => emit('other', e.target.value, semChoice, semCustom)}
             placeholder="e.g. MS, 5th Year"
             aria-label="Custom year"
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm transition-colors duration-150 hover:border-teal-600 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 hover:border-teal-600 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-teal-500 dark:focus:border-teal-500"
           />
         ) : null}
       </div>
@@ -120,7 +120,8 @@ export function YearSemesterPicker({ value, onChange }: YearSemesterPickerProps)
         <SelectField
           label={
             <>
-              Semester <span className="font-normal text-slate-400">(optional)</span>
+              Semester{' '}
+              <span className="font-normal text-slate-400 dark:text-slate-500">(optional)</span>
             </>
           }
           name="student-semester"
@@ -138,7 +139,7 @@ export function YearSemesterPicker({ value, onChange }: YearSemesterPickerProps)
             onChange={(e) => emit(yearChoice, yearCustom, 'other', e.target.value)}
             placeholder="e.g. Final Semester"
             aria-label="Custom semester"
-            className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm transition-colors duration-150 hover:border-teal-600 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+            className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 hover:border-teal-600 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-teal-500 dark:focus:border-teal-500"
           />
         ) : null}
       </div>

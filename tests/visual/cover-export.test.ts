@@ -227,32 +227,34 @@ describe('golden visual & regression fixtures (TC-BUG-01..07)', () => {
     expect(docxRes.filename).toBe('CSE_CSE-156_LabReport_01.docx');
   });
 
-  it('8. bangla-and-bw-print: builds Bangla labels, B&W accent, and valid Bangla DOCX', async () => {
-    const doc = createDefaultCoverDocument('bangla');
-    doc.coverType = 'lab-report';
+  it('8. ju-accepted-bw-print: exports crisp B&W print mode PDF and DOCX', async () => {
+    const doc = createDefaultCoverDocument('cse');
+    doc.coverType = 'assignment';
     doc.templateId = 'ju-accepted';
-    doc.itemNumber = '01';
-    doc.title = 'বাংলা সাহিত্যের ইতিহাস পর্যালোচনা';
-    doc.courseCode = 'BAN-201';
-    doc.courseTitle = 'বাংলা সাহিত্য';
+    doc.itemNumber = '02';
+    doc.title = 'Graph Traversal Algorithms';
+    doc.courseCode = 'CSE-204';
+    doc.courseTitle = 'Data Structures & Algorithms';
     doc.dateOfSubmission = '2026-12-28';
-    doc.studentName = 'মোঃ নমুনা শিক্ষার্থী';
-    doc.classRoll = '২০২৫-১০১';
+    doc.studentName = 'Example Student';
+    doc.classRoll = '2025-101';
     doc.teachers = [
       {
-        name: 'ড. মো. খালেদ হোসেন',
-        designation: 'অধ্যাপক',
-        unitName: 'বাংলা বিভাগ',
+        name: 'Dr. Jugal Krishna Das',
+        designation: 'Professor',
+        unitName: 'Department of Computer Science and Engineering',
       },
     ];
-    doc.options.coverLanguage = 'bn';
     doc.options.printMode = 'bw';
 
     const vm = buildCoverViewModel(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
-    expect(vm.compactItemHeading).toBe('ল্যাব রিপোর্ট #০১');
-    expect(vm.unitHeader).toBe('বাংলা বিভাগ');
+    expect(vm.compactItemHeading).toBe('Assignment #02');
+    expect(vm.printMode).toBe('bw');
     expect(vm.accentColor).toBe('#111827');
-    expect(vm.tableHeaders.sl).toBe('ক্রমিক');
+
+    const pdfRes = await exportCoverToPdf(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
+    expect(pdfRes.pageCount).toBe(1);
+    expect(pdfRes.overflowed).toBe(false);
 
     const docxRes = await exportCoverToDocx(doc, { siteLogoDataUrl: SITE_LOGO_DATA_URL });
     expect(docxRes.bytes[0]).toBe(0x50);

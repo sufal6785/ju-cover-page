@@ -91,11 +91,11 @@ export function validateCoverDocument(doc: CoverDocument): PreflightResult {
     ...doc.teachers.map((t) => `${t.name} ${t.designation} ${t.unitName}`),
   ].join(' ');
 
-  if (doc.options.coverLanguage !== 'bn' && hasNonLatinScript(combinedText)) {
+  if (hasNonLatinScript(combinedText)) {
     warnings.push({
       field: 'script',
       message:
-        'Non-Latin characters detected. Switch Cover Language to বাংলা (Bangla) for crisp HarfBuzz-shaped printing and .docx export.',
+        'Non-Latin text may not render properly in direct PDF export. Use Print or Download DOCX instead.',
     });
   }
 
